@@ -1,0 +1,202 @@
+{
+  "model": "RandomForestClassifier (Spark MLlib)",
+  "generated_at": "2026-12-22 17:39:42",
+  "training_seconds": 26.61,
+  "dataset": {
+    "source_rows_clean": 34130,
+    "feature_windows": 32802,
+    "feature_positives": 360,
+    "train_rows": 16790,
+    "test_rows": 16012,
+    "train_positives": 30,
+    "test_positives": 330,
+    "train_positive_rate": 0.001787,
+    "test_positive_rate": 0.02061,
+    "split": {
+      "strategy": "temporal_dates",
+      "train_dates": [
+        "2026-12-22"
+      ],
+      "test_dates": [
+        "2026-12-23"
+      ],
+      "requested_train_days": 5
+    },
+    "features": [
+      "temperature_mean_30m",
+      "temperature_std_30m",
+      "temperature_max_30m",
+      "temperature_range_30m",
+      "vibration_mean_30m",
+      "vibration_std_30m",
+      "vibration_max_30m",
+      "vibration_range_30m",
+      "pression_mean_30m",
+      "pression_std_30m",
+      "pression_max_30m",
+      "pression_range_30m"
+    ]
+  },
+  "label": {
+    "name": "panne_30min",
+    "definition": "panne commence dans [window_end, window_end + 30 min)",
+    "horizon_minutes": 30,
+    "excluded": "fenêtres contenant déjà une mesure panne=1"
+  },
+  "params": {
+    "numTrees": 100,
+    "maxDepth": 8,
+    "maxBins": 64,
+    "seed": 42,
+    "featureWindow": "30 minutes",
+    "featureSlide": "1 minute",
+    "minCount": 5,
+    "weight": {
+      "strategy": "sqrt_balanced_capped",
+      "counts": {
+        "0": 16760,
+        "1": 30
+      },
+      "positive_rate": 0.001787,
+      "weights": {
+        "0": 1.0009,
+        "1": 23.6573
+      },
+      "max_weight": 30.0
+    }
+  },
+  "metrics": {
+    "accuracy": 0.985074,
+    "precision": 0.989247,
+    "recall": 0.278788,
+    "f1": 0.434988,
+    "specificity": 0.999936,
+    "auc_roc": 0.880982,
+    "auc_pr": 0.831959,
+    "confusion_matrix": {
+      "tp": 92,
+      "fp": 1,
+      "fn": 238,
+      "tn": 15681
+    }
+  },
+  "thresholds": [
+    {
+      "threshold": 0.2,
+      "tp": 149,
+      "fp": 9,
+      "fn": 181,
+      "tn": 15673,
+      "accuracy": 0.988134,
+      "precision": 0.943038,
+      "recall": 0.451515,
+      "f1": 0.610656,
+      "specificity": 0.999426
+    },
+    {
+      "threshold": 0.3,
+      "tp": 130,
+      "fp": 1,
+      "fn": 200,
+      "tn": 15681,
+      "accuracy": 0.987447,
+      "precision": 0.992366,
+      "recall": 0.393939,
+      "f1": 0.563991,
+      "specificity": 0.999936
+    },
+    {
+      "threshold": 0.5,
+      "tp": 92,
+      "fp": 1,
+      "fn": 238,
+      "tn": 15681,
+      "accuracy": 0.985074,
+      "precision": 0.989247,
+      "recall": 0.278788,
+      "f1": 0.434988,
+      "specificity": 0.999936
+    },
+    {
+      "threshold": 0.7,
+      "tp": 57,
+      "fp": 0,
+      "fn": 273,
+      "tn": 15682,
+      "accuracy": 0.98295,
+      "precision": 1.0,
+      "recall": 0.172727,
+      "f1": 0.294573,
+      "specificity": 1.0
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "temperature_max_30m",
+      "importance": 0.287805
+    },
+    {
+      "feature": "vibration_mean_30m",
+      "importance": 0.189483
+    },
+    {
+      "feature": "vibration_max_30m",
+      "importance": 0.150573
+    },
+    {
+      "feature": "pression_mean_30m",
+      "importance": 0.146327
+    },
+    {
+      "feature": "pression_max_30m",
+      "importance": 0.128435
+    },
+    {
+      "feature": "temperature_mean_30m",
+      "importance": 0.077197
+    },
+    {
+      "feature": "vibration_range_30m",
+      "importance": 0.015663
+    },
+    {
+      "feature": "pression_range_30m",
+      "importance": 0.002864
+    },
+    {
+      "feature": "temperature_range_30m",
+      "importance": 0.000956
+    },
+    {
+      "feature": "temperature_std_30m",
+      "importance": 0.000417
+    },
+    {
+      "feature": "pression_std_30m",
+      "importance": 0.000233
+    },
+    {
+      "feature": "vibration_std_30m",
+      "importance": 4.6e-05
+    }
+  ],
+  "predictions_summary": {
+    "total": 200,
+    "machines": 10,
+    "high_risk": 57,
+    "medium_risk": 70,
+    "low_risk": 73,
+    "high_risk_machines": [
+      "M002",
+      "M004",
+      "M006"
+    ],
+    "predicted_positives": 93,
+    "actual_positives": 189,
+    "top_prediction": {
+      "machine_id": "M006",
+      "probability": 0.9996,
+      "window_end": "2026-12-23 18:30:00"
+    }
+  }
+}
