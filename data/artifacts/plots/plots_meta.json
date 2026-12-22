@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-22 17:43:50",
+  "files": [
+    {
+      "name": "daily_activity.png",
+      "title": "Activité quotidienne"
+    },
+    {
+      "name": "threshold_exceedance.png",
+      "title": "Dépassements de seuils"
+    },
+    {
+      "name": "hourly_failure_profile.png",
+      "title": "Profil horaire des pannes"
+    },
+    {
+      "name": "benchmark_latency.png",
+      "title": "Latence du benchmark"
+    },
+    {
+      "name": "benchmark_storage.png",
+      "title": "Empreinte disque"
+    }
+  ]
+}
