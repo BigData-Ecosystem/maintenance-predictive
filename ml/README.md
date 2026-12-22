@@ -1,0 +1,108 @@
+# Machine Learning — prédiction de panne à 30 minutes (Spark MLlib)
+
+Package D : entraînement et évaluation d'un **RandomForestClassifier** Spark MLlib
+sur les mesures nettoyées par Pig (`data/clean` local ou `hdfs://namenode:9000/projet/clean`).
+
+## 1. Fenêtres et variables
+
+Les mesures sont agrégées par machine en **fenêtres glissantes de 30 minutes
+(pas de 1 minute)** — même contrat que le job Spark Structured Streaming pour
+que le modèle puisse être appliqué en flux :
+
+| Capteur | Variables (`{capteur}_{stat}_30m`) |
+|---|---|
+| température | `temperature_mean_30m`, `temperature_std_30m`, `temperature_max_30m`, `temperature_range_30m` |
+| vibration | `vibration_mean_30m`, `vibration_std_30m`, `vibration_max_30m`, `vibration_range_30m` |
+| pression | `pression_mean_30m`, `pression_std_30m`, `pression_max_30m`, `pression_range_30m` |
+
+`std` = écart-type population (`stddev_pop`), `range = max − min`.
+Seules les fenêtres complètes (début ≥ première mesure, fin ≤ dernière mesure,
+au moins 5 mesures) sont conservées.
+
+## 2. Étiquette supervisée
+
+`label = 1` si un épisode de panne **démarre** dans `[window_end, window_end + 30 min)`
+(transition `panne 0 → 1`), sinon `0`. Les fenêtres contenant déjà une mesure
+`panne = 1` sont exclues : le modèle apprend uniquement à anticiper une panne
+à partir de signaux encore sains.
+
+## 3. Split temporel et pondération
+
+- Split chronologique par date : **5 premiers jours en entraînement, 2 derniers en test**
+  sur le jeu complet 7 jours. Sur l'échantillon 2 jours : jour 1 / jour 2 (repli).
+- Les classes sont fortement déséquilibrées (pannes rares) : poids
+  `sqrt(total / classe)` estimés **sur le train uniquement**, plafonnés à
+  `--max-weight 30` (30 positifs / 16 790 fenêtres dans l'échantillon → poids
+  positif ≈ 23,7, négatif ≈ 1,0).
+
+## 4. Résultats sur l'échantillon (2 jours, 34 130 mesures propres)
+
+| Métrique | Valeur |
+|---|---|
+| Fenêtres 30 min | 32 802 (360 positives) |
+| Train / test | 16 790 (30 pos) / 16 012 (330 pos) |
+| AUC ROC | **0,881** |
+| AUC PR | **0,832** |
+| Exactitude | 0,985 |
+| Précision / Rappel / F1 (seuil 0,5) | 0,989 / 0,279 / 0,435 |
+| Matrice de confusion (0,5) | TP 92 · FP 1 · FN 238 · TN 15 681 |
+
+Seuils : à 0,3 → rappel 0,39 / précision 0,99 ; à 0,7 → rappel 0,17 / précision 1,0.
+
+> **Limite honnête de l'échantillon** : sur 2 jours l'entraînement ne contient
+> qu'un seul épisode de panne (30 fenêtres positives), d'où un rappel modéré.
+> Sur les 7 jours complets (200 pannes, split 5 j / 2 j), le nombre de positifs
+> d'entraînement est bien plus élevé et le rappel augmente. Le jeu de test
+> contient 7 machines en panne ; la meilleure fenêtre par machine prédite est
+> `M006` 99,96 %, `M002` 97,95 %, `M004` 97,95 % (labels réels = 1).
+
+Variables les plus importantes : `temperature_max_30m` (30 %),
+`vibration_mean_30m` (22 %), `temperature_mean_30m` (21 %),
+`vibration_max_30m` (13 %), `pression_max_30m` (6 %).
+
+## 5. Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `ml/features.py` | lecture CSV propre, fenêtres 30 min, label 30 min, pondération, split temporel |
+| `ml/spark_ml.py` | job Spark MLlib : Pipeline (VectorAssembler + RandomForest), évaluation, artefacts |
+| `ml/postprocess.py` | helpers purs Python (métriques, niveaux de risque, résumé prédictions) |
+| `data/artifacts/model_metrics.json` | métriques, seuils, importances, résumé des prédictions |
+| `data/artifacts/predictions.json` | top 200 fenêtres de test triées par probabilité (avec `actual_label`) |
+| `models/random_forest/` | PipelineModel sauvegardé (non versionné, créé par `run_ml.sh`) |
+| `backend/app/routers/naoufal.py` | `/api/model`, `/api/model/features`, `/api/predictions`, `/api/predictions/summary` |
+| `frontend/src/pages/Predictions.jsx` | tableau de bord : métriques, matrice de confusion, seuils, importances, prédictions |
+
+## 6. Exécution
+
+```bash
+# 1) Nettoyage Pig → data/clean (et HDFS /projet/clean)
+make pig
+
+# 2) Entraînement + évaluation dans le conteneur spark-jobs (image PySpark 3.5)
+bash deploy/scripts/run_ml.sh
+
+# Variantes
+TRAIN_DAYS=5 TREES=150 MAX_DEPTH=10 bash deploy/scripts/run_ml.sh
+ML_INPUT=hdfs://namenode:9000/projet/clean bash deploy/scripts/run_ml.sh
+```
+
+Le script monte le dépôt dans le conteneur `spark-jobs`, exécute
+`spark-submit --master local[2]` avec `spark.sql.session.timeZone=UTC` (pour que
+les dates de fenêtres correspondent aux timestamps), écrit le modèle dans
+`models/random_forest` et les JSON dans `data/artifacts/`, puis restaure le
+propriétaire des fichiers côté hôte.
+
+`make ml` lance ce script. Le modèle sauvegardé est ensuite chargé par
+`streaming/spark_streaming.py --model-path /app/models/random_forest` pour les
+prédictions en flux.
+
+## 7. Tests
+
+```bash
+python3 -m pytest -q tests/test_ml.py
+```
+
+Ils vérifient les helpers de post-traitement, la cohérence des artefacts
+committés (12 variables, matrice de confusion = taille du test, probabilités
+triées) et les 4 endpoints API (cas rempli et cas vide).
