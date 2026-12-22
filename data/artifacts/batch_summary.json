@@ -1,0 +1,45 @@
+{
+  "cleaning": {
+    "raw_rows": 34732,
+    "valid_rows": 34297,
+    "clean_rows": 34130,
+    "invalid_rows_removed": 435,
+    "duplicates_removed": 167,
+    "removed_rows_total": 602,
+    "clean_rate": 0.982667
+  },
+  "total_machine_days": 24,
+  "machines": 12,
+  "days": 2,
+  "panne_count": 1037,
+  "rows": 34130,
+  "worst_machine": {
+    "machine_id": "M002",
+    "panne_count": 117,
+    "temp_mean": 68.4855,
+    "temp_max": 104.74,
+    "vib_mean": 2.1685,
+    "vib_max": 9.633,
+    "pressure_mean": 4.836,
+    "pressure_min": 2.522,
+    "rows": 2841
+  },
+  "daily": [
+    {
+      "date": "2026-12-22",
+      "rows": 17081,
+      "panne_count": 101,
+      "temp_mean": 60.61541666666667,
+      "vib_mean": 2.0393333333333334,
+      "pressure_mean": 4.96075
+    },
+    {
+      "date": "2026-12-23",
+      "rows": 17049,
+      "panne_count": 936,
+      "temp_mean": 63.077,
+      "vib_mean": 2.5091666666666668,
+      "pressure_mean": 4.79525
+    }
+  ]
+}
