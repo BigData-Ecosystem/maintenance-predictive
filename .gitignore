@@ -35,3 +35,5 @@ spark-warehouse/
 .vscode/
 .DS_Store
 .env
+alerts_history.jsonl
+stream_predictions_history.jsonl
