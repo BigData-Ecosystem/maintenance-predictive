@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-22 17:44:12",
+  "benchmark_seconds": 15.35,
+  "dataset": {
+    "source": "/app/data/clean",
+    "rows": 34130,
+    "machines": 12,
+    "days": [
+      "2026-12-22",
+      "2026-12-23"
+    ],
+    "filtered_dt": "2026-12-22"
+  },
+  "runs": 3,
+  "formats": [
+    {
+      "format": "csv",
+      "label": "CSV brut (texte)",
+      "storage_bytes": 1525038,
+      "storage_kb": 1489.3,
+      "full_scan": {
+        "runs_ms": [
+          321.5,
+          275.5,
+          250.8
+        ],
+        "min_ms": 250.8,
+        "median_ms": 275.5,
+        "max_ms": 321.5,
+        "mean_ms": 282.6
+      },
+      "full_scan_days": 2,
+      "filtered_day": {
+        "runs_ms": [
+          304.4,
+          230.2,
+          229.4
+        ],
+        "min_ms": 229.4,
+        "median_ms": 230.2,
+        "max_ms": 304.4,
+        "mean_ms": 254.7
+      },
+      "filtered_day_machines": 12,
+      "filtered_dt": "2026-12-22",
+      "speedup_full_scan_vs_csv": 1.0,
+      "speedup_filtered_vs_csv": 1.0,
+      "storage_ratio_vs_csv": 1.0
+    },
+    {
+      "format": "parquet",
+      "label": "Parquet non partitionné",
+      "storage_bytes": 205999,
+      "storage_kb": 201.2,
+      "full_scan": {
+        "runs_ms": [
+          247.4,
+          197.2,
+          204.4
+        ],
+        "min_ms": 197.2,
+        "median_ms": 204.4,
+        "max_ms": 247.4,
+        "mean_ms": 216.3
+      },
+      "full_scan_days": 2,
+      "filtered_day": {
+        "runs_ms": [
+          215.1,
+          175.0,
+          253.0
+        ],
+        "min_ms": 175.0,
+        "median_ms": 215.1,
+        "max_ms": 253.0,
+        "mean_ms": 214.4
+      },
+      "filtered_day_machines": 12,
+      "filtered_dt": "2026-12-22",
+      "speedup_full_scan_vs_csv": 1.35,
+      "speedup_filtered_vs_csv": 1.07,
+      "storage_ratio_vs_csv": 0.135
+    },
+    {
+      "format": "parquet_partitioned",
+      "label": "Parquet partitionné par dt",
+      "storage_bytes": 289071,
+      "storage_kb": 282.3,
+      "full_scan": {
+        "runs_ms": [
+          161.5,
+          225.4,
+          169.2
+        ],
+        "min_ms": 161.5,
+        "median_ms": 169.2,
+        "max_ms": 225.4,
+        "mean_ms": 185.4
+      },
+      "full_scan_days": 2,
+      "filtered_day": {
+        "runs_ms": [
+          157.4,
+          146.5,
+          152.3
+        ],
+        "min_ms": 146.5,
+        "median_ms": 152.3,
+        "max_ms": 157.4,
+        "mean_ms": 152.1
+      },
+      "filtered_day_machines": 12,
+      "filtered_dt": "2026-12-22",
+      "speedup_full_scan_vs_csv": 1.63,
+      "speedup_filtered_vs_csv": 1.51,
+      "storage_ratio_vs_csv": 0.19
+    }
+  ],
+  "checksums": {
+    "csv": {
+      "full_measures": 34130,
+      "day_measures": 17081
+    },
+    "parquet": {
+      "full_measures": 34130,
+      "day_measures": 17081
+    },
+    "parquet_partitioned": {
+      "full_measures": 34130,
+      "day_measures": 17081
+    }
+  },
+  "consistent_results": true,
+  "notes": [
+    "Même machine Spark (local[2]), même session, warm-up puis mesures répétées.",
+    "full_scan : agrégation quotidienne sur toutes les lignes.",
+    "filtered_day : agrégation par machine restreinte à dt=2026-12-22 ; le Parquet partitionné ne lit que le dossier dt=2026-12-22 (partition pruning).",
+    "Les temps incluent l'analyse Spark, la lecture des fichiers et la collecte des résultats."
+  ]
+}
