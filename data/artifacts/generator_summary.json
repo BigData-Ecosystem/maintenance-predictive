@@ -1,0 +1,106 @@
+{
+  "mode": "full",
+  "schema": [
+    "machine_id",
+    "event_time",
+    "temperature",
+    "vibration",
+    "pression",
+    "panne"
+  ],
+  "source_dataset": "ziya07/smart-manufacturing-iot-cloud-monitoring-dataset",
+  "machines": 200,
+  "days": 7,
+  "interval_seconds": 10,
+  "start_time": "2026-12-22 00:00:00",
+  "expected_base_rows": 12096000,
+  "rows_total": 12156480,
+  "target_full_rows": 12096000,
+  "failure_events": 200,
+  "positive_panne_rows": 86299,
+  "duplicates_injected": 60480,
+  "missing_cells_injected": 151108,
+  "duplicate_rate": 0.005,
+  "missing_rate": 0.004,
+  "failure_rate_per_machine_day": 0.15,
+  "ensure_failures": false,
+  "seed": 42,
+  "generation_seconds": 83.58,
+  "files": {
+    "raw_01.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79762016,
+      "date": "2026-12-22"
+    },
+    "raw_02.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79761566,
+      "date": "2026-12-23"
+    },
+    "raw_03.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79762557,
+      "date": "2026-12-24"
+    },
+    "raw_04.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79761332,
+      "date": "2026-12-25"
+    },
+    "raw_05.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79762226,
+      "date": "2026-12-26"
+    },
+    "raw_06.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79761526,
+      "date": "2026-12-27"
+    },
+    "raw_07.csv": {
+      "rows_including_duplicates": 1736640,
+      "bytes": 79761013,
+      "date": "2026-12-28"
+    }
+  },
+  "baseline": {
+    "temperature": {
+      "normal_mean_c": 60.0,
+      "noise_std": 1.1
+    },
+    "vibration": {
+      "normal_mean_mm_s": 2.0,
+      "noise_std": 0.07
+    },
+    "pression": {
+      "normal_mean_bar": 5.0,
+      "noise_std": 0.055
+    }
+  },
+  "degradation": {
+    "ramp_duration_seconds": [
+      3600,
+      14400
+    ],
+    "failure_duration_seconds": [
+      1800,
+      7200
+    ],
+    "delta_ranges": {
+      "temperature": [
+        22.0,
+        38.0
+      ],
+      "vibration": [
+        4.5,
+        7.5
+      ],
+      "pression": [
+        1.6,
+        2.4
+      ]
+    },
+    "description": "Température et vibration montent progressivement, pression baisse, 1 à 4 h avant la panne"
+  },
+  "pull_request_label_definition": "panne commence dans les 30 prochaines minutes (hors lignes déjà en panne)"
+}

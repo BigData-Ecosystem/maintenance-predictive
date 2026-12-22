@@ -1,0 +1,47 @@
+# Générateur de données — Dataset #1 augmenté
+
+## Source
+Dataset #1 : `ziya07/smart-manufacturing-iot-cloud-monitoring-dataset` (CC0).
+Le profil extrait est dans `dataset1_profile.json` (100 000 lignes, 50 machines,
+colonnes `timestamp, machine_id, temperature, vibration, pressure...`).
+Ses plages absolues (vibration médiane ~50 avec valeurs négatives, pas de cadence
+régulière) ne correspondent pas à l'usine du projet ; le générateur garde la
+structure et les modes de panne comme référence, puis calibre les valeurs :
+
+| Mesure | État normal | Dégradation (1–4 h avant panne) | Panne (`panne=1`) |
+|---|---|---|---|
+| Température | ~60 °C | +22 à +38 °C | plateau dégradé |
+| Vibration | ~2 mm/s | +4,5 à +7,5 mm/s | plateau dégradé |
+| Pression | ~5 bar | −1,6 à −2,4 bar | plateau dégradé |
+
+Le générateur ajoute aussi des **doublons** (0,5 %), des **valeurs manquantes**
+(0,4 % des cellules capteur) et mélange l'ordre des lignes.
+
+## Sortie historique (batch)
+```bash
+# Jeu complet : 200 machines x 7 jours x 10 s = 12 096 000 lignes
+python3 generator/generate.py --machines 200 --days 7 --interval 10 \
+  --output data/raw --mode full --summary data/artifacts/generator_summary.json
+
+# Échantillon de développement
+python3 generator/generate.py --machines 12 --days 2 --interval 60 \
+  --output data/sample/raw --mode sample --ensure-failures \
+  --summary data/artifacts/generator_summary_sample.json
+```
+
+Colonnes CSV : `machine_id, event_time, temperature, vibration, pression, panne`.
+
+## Flux en direct
+```bash
+python3 generator/stream.py --output data/stream --machines 5 --steps 120 \
+  --batch-seconds 0.5 --target-machine M001
+```
+Les fichiers sont d'abord écrits en `.csv.tmp` puis renommés atomiquement en `.csv`.
+Le scénario démo fait dégrader `M001` (température/vibration/pression) puis tomber en panne.
+Des doublons, valeurs manquantes et mesures en retard (> watermark 10 min) sont injectés.
+
+## Profilage de Dataset #1
+```bash
+python3 generator/profile_dataset.py /chemin/smart_manufacturing_data.csv \
+  --output generator/dataset1_profile.json
+```
