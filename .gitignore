@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime data (large / generated)
+data/raw/
+data/stream/
+data/clean/
+data/stats/
+data/warehouse/
+data/checkpoints/
+data/runtime/
+data/logs/
+data/generated/
+data/live/
+models/
+*.log
+*.tmp
+
+# Spark / Hadoop local
+metastore_db/
+derby.log
+spark-warehouse/
+.idea/
+.vscode/
+.DS_Store
+.env
