@@ -1,0 +1,108 @@
+{
+  "source_dataset": "ziya07/smart-manufacturing-iot-cloud-monitoring-dataset",
+  "source_url": "https://www.kaggle.com/datasets/ziya07/smart-manufacturing-iot-cloud-monitoring-dataset",
+  "license": "CC0: Public Domain",
+  "rows": 100000,
+  "machines": 50,
+  "columns": [
+    "timestamp",
+    "machine_id",
+    "temperature",
+    "vibration",
+    "humidity",
+    "pressure",
+    "energy_consumption",
+    "machine_status",
+    "anomaly_flag",
+    "predicted_remaining_life",
+    "failure_type",
+    "downtime_risk",
+    "maintenance_required"
+  ],
+  "time_range": {
+    "start": "2025-01-01 00:00:00",
+    "end": "2025-03-11 10:39:00"
+  },
+  "label_distribution": {
+    "maintenance_required_1": 19697,
+    "maintenance_required_0": 80303,
+    "maintenance_required_rate": 0.197,
+    "failure_type_counts": {
+      "Normal": 91899,
+      "Vibration Issue": 3129,
+      "Overheating": 1989,
+      "Pressure Drop": 1969,
+      "Electrical Fault": 1014
+    }
+  },
+  "sensor_stats": {
+    "temperature": {
+      "min": 35.55,
+      "p05": 58.5,
+      "p50": 75.06,
+      "p95": 91.52,
+      "max": 121.94,
+      "mean": 75.016,
+      "std": 10.032
+    },
+    "vibration": {
+      "min": -17.09,
+      "p05": 25.43,
+      "p50": 49.96,
+      "p95": 74.77,
+      "max": 113.8,
+      "mean": 50.012,
+      "std": 14.985
+    },
+    "pressure": {
+      "min": 1.0,
+      "p05": 1.2,
+      "p50": 3.01,
+      "p95": 4.8,
+      "max": 5.0,
+      "mean": 3.0,
+      "std": 1.152
+    }
+  },
+  "why_not_direct_copy": "Dataset #1 fournit le schema (timestamp, machine_id, temperature, vibration, pressure, libelles de panne) et les types de pannes, mais ses plages de vibration (mediane ~50, valeurs negatives) et sa cadence irreguliere (~35 min de mediane) ne correspondent pas a l'usine du projet (vibration ~2 mm/s, mesure toutes les 10 s, 7 jours).",
+  "calibration_for_project": {
+    "normal_ranges": {
+      "temperature_c": {
+        "mean": 60.0,
+        "std": 3.0,
+        "noise_std": 1.1
+      },
+      "vibration_mm_s": {
+        "mean": 2.0,
+        "std": 0.15,
+        "noise_std": 0.07
+      },
+      "pression_bar": {
+        "mean": 5.0,
+        "std": 0.12,
+        "noise_std": 0.055
+      }
+    },
+    "degradation": {
+      "ramp": "1 a 4 heures avant la panne",
+      "temperature_increase_c": [
+        22.0,
+        38.0
+      ],
+      "vibration_increase_mm_s": [
+        4.5,
+        7.5
+      ],
+      "pressure_drop_bar": [
+        1.6,
+        2.4
+      ]
+    },
+    "failure_duration": "30 min a 2 heures (panne=1)",
+    "alert_thresholds": {
+      "temperature_avg_c": 85,
+      "vibration_mm_s": 7,
+      "pressure_low_bar": 3.2
+    }
+  }
+}
