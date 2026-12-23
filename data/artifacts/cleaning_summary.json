@@ -1,9 +1,9 @@
 {
-  "raw_rows": 34732,
+  "raw_rows": 34717,
   "valid_rows": 34297,
   "clean_rows": 34130,
-  "invalid_rows_removed": 435,
+  "invalid_rows_removed": 420,
   "duplicates_removed": 167,
-  "removed_rows_total": 602,
-  "clean_rate": 0.982667
+  "removed_rows_total": 587,
+  "clean_rate": 0.983092
 }
