@@ -1,12 +1,33 @@
 {
   "schema": "maintenance-predictive.model-manifest/v1",
-  "generated_at": "2026-12-23 10:19:45",
+  "generated_at": "2026-12-23 11:47:08",
   "model": {
     "type": "RandomForestClassifier (Spark MLlib)",
-    "path": "models/random_forest",
-    "persisted": false,
-    "kind": "absent",
-    "files": []
+    "path": "/app/models/random_forest",
+    "persisted": true,
+    "kind": "directory",
+    "files": [
+      "metadata/._SUCCESS.crc",
+      "metadata/.part-00000.crc",
+      "metadata/_SUCCESS",
+      "metadata/part-00000",
+      "stages/0_VectorAssembler_8c498738b218/metadata/._SUCCESS.crc",
+      "stages/0_VectorAssembler_8c498738b218/metadata/.part-00000.crc",
+      "stages/0_VectorAssembler_8c498738b218/metadata/_SUCCESS",
+      "stages/0_VectorAssembler_8c498738b218/metadata/part-00000",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/data/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/data/.part-00000-90faf380-71fe-45bd-a85f-49ac9bded0e5-c000.snappy.parquet.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/data/_SUCCESS",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/data/part-00000-90faf380-71fe-45bd-a85f-49ac9bded0e5-c000.snappy.parquet",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/.part-00000.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/_SUCCESS",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/part-00000",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/.part-00000-45c8e28b-44ab-4a5b-b95d-e27438d631a9-c000.snappy.parquet.crc",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/_SUCCESS",
+      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/part-00000-45c8e28b-44ab-4a5b-b95d-e27438d631a9-c000.snappy.parquet"
+    ]
   },
   "feature_contract": {
     "features": [
@@ -53,16 +74,17 @@
           "0": 1.0009,
           "1": 23.6573
         },
-        "max_weight": 30.0
+        "max_weight": 30.0,
+        "formula": "min(max_weight, sqrt(total / class_count))"
       }
     },
     "source_rows_clean": 34130,
-    "feature_windows": 32802,
-    "feature_positives": 360,
+    "feature_windows": 33712,
+    "feature_positives": 120,
     "train_rows": 16790,
     "train_positives": 30,
-    "test_rows": 16012,
-    "test_positives": 330,
+    "test_rows": 16922,
+    "test_positives": 90,
     "split": {
       "strategy": "temporal_dates",
       "train_dates": [
@@ -76,124 +98,124 @@
   },
   "evaluation": {
     "metrics": {
-      "accuracy": 0.985074,
-      "precision": 0.989247,
-      "recall": 0.278788,
-      "f1": 0.434988,
-      "specificity": 0.999936,
-      "auc_roc": 0.880982,
-      "auc_pr": 0.831959,
+      "accuracy": 0.995391,
+      "precision": 1.0,
+      "recall": 0.133333,
+      "f1": 0.235294,
+      "specificity": 1.0,
+      "auc_roc": 0.999213,
+      "auc_pr": 0.92785,
       "confusion_matrix": {
-        "tp": 92,
-        "fp": 1,
-        "fn": 238,
-        "tn": 15681
+        "tp": 12,
+        "fp": 0,
+        "fn": 78,
+        "tn": 16832
       }
     },
     "confusion_matrix": {
-      "tp": 92,
-      "fp": 1,
-      "fn": 238,
-      "tn": 15681
+      "tp": 12,
+      "fp": 0,
+      "fn": 78,
+      "tn": 16832
     },
     "thresholds": [
       {
         "threshold": 0.2,
-        "tp": 149,
-        "fp": 9,
-        "fn": 181,
-        "tn": 15673,
-        "accuracy": 0.988134,
-        "precision": 0.943038,
-        "recall": 0.451515,
-        "f1": 0.610656,
-        "specificity": 0.999426
+        "tp": 59,
+        "fp": 0,
+        "fn": 31,
+        "tn": 16832,
+        "accuracy": 0.998168,
+        "precision": 1.0,
+        "recall": 0.655556,
+        "f1": 0.791947,
+        "specificity": 1.0
       },
       {
         "threshold": 0.3,
-        "tp": 130,
-        "fp": 1,
-        "fn": 200,
-        "tn": 15681,
-        "accuracy": 0.987447,
-        "precision": 0.992366,
-        "recall": 0.393939,
-        "f1": 0.563991,
-        "specificity": 0.999936
+        "tp": 51,
+        "fp": 0,
+        "fn": 39,
+        "tn": 16832,
+        "accuracy": 0.997695,
+        "precision": 1.0,
+        "recall": 0.566667,
+        "f1": 0.723405,
+        "specificity": 1.0
       },
       {
         "threshold": 0.5,
-        "tp": 92,
-        "fp": 1,
-        "fn": 238,
-        "tn": 15681,
-        "accuracy": 0.985074,
-        "precision": 0.989247,
-        "recall": 0.278788,
-        "f1": 0.434988,
-        "specificity": 0.999936
+        "tp": 12,
+        "fp": 0,
+        "fn": 78,
+        "tn": 16832,
+        "accuracy": 0.995391,
+        "precision": 1.0,
+        "recall": 0.133333,
+        "f1": 0.235294,
+        "specificity": 1.0
       },
       {
         "threshold": 0.7,
-        "tp": 57,
+        "tp": 12,
         "fp": 0,
-        "fn": 273,
-        "tn": 15682,
-        "accuracy": 0.98295,
+        "fn": 78,
+        "tn": 16832,
+        "accuracy": 0.995391,
         "precision": 1.0,
-        "recall": 0.172727,
-        "f1": 0.294573,
+        "recall": 0.133333,
+        "f1": 0.235294,
         "specificity": 1.0
       }
     ],
     "feature_importance": [
       {
-        "feature": "temperature_max_30m",
-        "importance": 0.287805
-      },
-      {
-        "feature": "vibration_mean_30m",
-        "importance": 0.189483
-      },
-      {
-        "feature": "vibration_max_30m",
-        "importance": 0.150573
-      },
-      {
         "feature": "pression_mean_30m",
-        "importance": 0.146327
+        "importance": 0.365617
       },
       {
         "feature": "pression_max_30m",
-        "importance": 0.128435
+        "importance": 0.25059
+      },
+      {
+        "feature": "vibration_max_30m",
+        "importance": 0.123592
+      },
+      {
+        "feature": "vibration_mean_30m",
+        "importance": 0.075209
       },
       {
         "feature": "temperature_mean_30m",
-        "importance": 0.077197
+        "importance": 0.073269
+      },
+      {
+        "feature": "temperature_max_30m",
+        "importance": 0.07283
       },
       {
         "feature": "vibration_range_30m",
-        "importance": 0.015663
+        "importance": 0.015411
       },
       {
         "feature": "pression_range_30m",
-        "importance": 0.002864
-      },
-      {
-        "feature": "temperature_range_30m",
-        "importance": 0.000956
-      },
-      {
-        "feature": "temperature_std_30m",
-        "importance": 0.000417
-      },
-      {
-        "feature": "pression_std_30m",
-        "importance": 0.000233
+        "importance": 0.014593
       },
       {
         "feature": "vibration_std_30m",
-        "importance": 4.6e-05
+        "importance": 0.003664
+      },
+      {
+        "feature": "pression_std_30m",
+        "importance": 0.00266
+      },
+      {
+        "feature": "temperature_std_30m",
+        "importance": 0.001501
+      },
+      {
+        "feature": "temperature_range_30m",
+        "importance": 0.001062
       }
     ]
   },
@@ -211,14 +233,14 @@
   "artifacts": {
     "metrics": {
       "name": "model_metrics.json",
-      "path": "data/artifacts/model_metrics.json",
-      "sha256": "d7d1eda798350be7d647428aa94734af0b704b418b8838c15222b649df034202",
+      "path": "/app/data/artifacts/model_metrics.json",
+      "sha256": "0cef1eede1067658bba1370e2712347fb673bc8a7fc8bbaedd6843a341a6bf31",
       "present": true
     },
     "predictions": {
       "name": "predictions.json",
-      "path": "data/artifacts/predictions.json",
-      "sha256": "99d300b601c630a33afc32d26fcb783c55ce52ad78210a2868f9088910cc3293",
+      "path": "/app/data/artifacts/predictions.json",
+      "sha256": "a2f09284dafde80a864ddd0327b9ad34c5ccc85969809d82d2dcf1ec4a785ff1",
       "present": true
     }
   }

@@ -1,17 +1,17 @@
 {
   "model": "RandomForestClassifier (Spark MLlib)",
-  "generated_at": "2026-12-22 17:39:42",
-  "training_seconds": 26.61,
+  "generated_at": "2026-12-23 11:47:08",
+  "training_seconds": 45.19,
   "dataset": {
     "source_rows_clean": 34130,
-    "feature_windows": 32802,
-    "feature_positives": 360,
+    "feature_windows": 33712,
+    "feature_positives": 120,
     "train_rows": 16790,
-    "test_rows": 16012,
+    "test_rows": 16922,
     "train_positives": 30,
-    "test_positives": 330,
+    "test_positives": 90,
     "train_positive_rate": 0.001787,
-    "test_positive_rate": 0.02061,
+    "test_positive_rate": 0.005319,
     "split": {
       "strategy": "temporal_dates",
       "train_dates": [
@@ -62,140 +62,139 @@
         "0": 1.0009,
         "1": 23.6573
       },
-      "max_weight": 30.0
+      "max_weight": 30.0,
+      "formula": "min(max_weight, sqrt(total / class_count))"
     }
   },
   "metrics": {
-    "accuracy": 0.985074,
-    "precision": 0.989247,
-    "recall": 0.278788,
-    "f1": 0.434988,
-    "specificity": 0.999936,
-    "auc_roc": 0.880982,
-    "auc_pr": 0.831959,
+    "accuracy": 0.995391,
+    "precision": 1.0,
+    "recall": 0.133333,
+    "f1": 0.235294,
+    "specificity": 1.0,
+    "auc_roc": 0.999213,
+    "auc_pr": 0.92785,
     "confusion_matrix": {
-      "tp": 92,
-      "fp": 1,
-      "fn": 238,
-      "tn": 15681
+      "tp": 12,
+      "fp": 0,
+      "fn": 78,
+      "tn": 16832
     }
   },
   "thresholds": [
     {
       "threshold": 0.2,
-      "tp": 149,
-      "fp": 9,
-      "fn": 181,
-      "tn": 15673,
-      "accuracy": 0.988134,
-      "precision": 0.943038,
-      "recall": 0.451515,
-      "f1": 0.610656,
-      "specificity": 0.999426
+      "tp": 59,
+      "fp": 0,
+      "fn": 31,
+      "tn": 16832,
+      "accuracy": 0.998168,
+      "precision": 1.0,
+      "recall": 0.655556,
+      "f1": 0.791947,
+      "specificity": 1.0
     },
     {
       "threshold": 0.3,
-      "tp": 130,
-      "fp": 1,
-      "fn": 200,
-      "tn": 15681,
-      "accuracy": 0.987447,
-      "precision": 0.992366,
-      "recall": 0.393939,
-      "f1": 0.563991,
-      "specificity": 0.999936
+      "tp": 51,
+      "fp": 0,
+      "fn": 39,
+      "tn": 16832,
+      "accuracy": 0.997695,
+      "precision": 1.0,
+      "recall": 0.566667,
+      "f1": 0.723405,
+      "specificity": 1.0
     },
     {
       "threshold": 0.5,
-      "tp": 92,
-      "fp": 1,
-      "fn": 238,
-      "tn": 15681,
-      "accuracy": 0.985074,
-      "precision": 0.989247,
-      "recall": 0.278788,
-      "f1": 0.434988,
-      "specificity": 0.999936
+      "tp": 12,
+      "fp": 0,
+      "fn": 78,
+      "tn": 16832,
+      "accuracy": 0.995391,
+      "precision": 1.0,
+      "recall": 0.133333,
+      "f1": 0.235294,
+      "specificity": 1.0
     },
     {
       "threshold": 0.7,
-      "tp": 57,
+      "tp": 12,
       "fp": 0,
-      "fn": 273,
-      "tn": 15682,
-      "accuracy": 0.98295,
+      "fn": 78,
+      "tn": 16832,
+      "accuracy": 0.995391,
       "precision": 1.0,
-      "recall": 0.172727,
-      "f1": 0.294573,
+      "recall": 0.133333,
+      "f1": 0.235294,
       "specificity": 1.0
     }
   ],
   "feature_importance": [
     {
-      "feature": "temperature_max_30m",
-      "importance": 0.287805
-    },
-    {
-      "feature": "vibration_mean_30m",
-      "importance": 0.189483
-    },
-    {
-      "feature": "vibration_max_30m",
-      "importance": 0.150573
-    },
-    {
       "feature": "pression_mean_30m",
-      "importance": 0.146327
+      "importance": 0.365617
     },
     {
       "feature": "pression_max_30m",
-      "importance": 0.128435
+      "importance": 0.25059
+    },
+    {
+      "feature": "vibration_max_30m",
+      "importance": 0.123592
+    },
+    {
+      "feature": "vibration_mean_30m",
+      "importance": 0.075209
     },
     {
       "feature": "temperature_mean_30m",
-      "importance": 0.077197
+      "importance": 0.073269
+    },
+    {
+      "feature": "temperature_max_30m",
+      "importance": 0.07283
     },
     {
       "feature": "vibration_range_30m",
-      "importance": 0.015663
+      "importance": 0.015411
     },
     {
       "feature": "pression_range_30m",
-      "importance": 0.002864
-    },
-    {
-      "feature": "temperature_range_30m",
-      "importance": 0.000956
-    },
-    {
-      "feature": "temperature_std_30m",
-      "importance": 0.000417
-    },
-    {
-      "feature": "pression_std_30m",
-      "importance": 0.000233
+      "importance": 0.014593
     },
     {
       "feature": "vibration_std_30m",
-      "importance": 4.6e-05
+      "importance": 0.003664
+    },
+    {
+      "feature": "pression_std_30m",
+      "importance": 0.00266
+    },
+    {
+      "feature": "temperature_std_30m",
+      "importance": 0.001501
+    },
+    {
+      "feature": "temperature_range_30m",
+      "importance": 0.001062
     }
   ],
   "predictions_summary": {
     "total": 200,
-    "machines": 10,
-    "high_risk": 57,
-    "medium_risk": 70,
-    "low_risk": 73,
+    "machines": 3,
+    "high_risk": 12,
+    "medium_risk": 3,
+    "low_risk": 185,
     "high_risk_machines": [
-      "M002",
-      "M004",
       "M006"
     ],
-    "predicted_positives": 93,
-    "actual_positives": 189,
+    "predicted_positives": 12,
+    "actual_positives": 90,
     "top_prediction": {
       "machine_id": "M006",
-      "probability": 0.9996,
+      "probability": 0.9994,
       "window_end": "2026-12-23 18:30:00"
     }
   }

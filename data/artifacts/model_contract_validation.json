@@ -1,0 +1,282 @@
+{
+  "schema": "maintenance-predictive.contract-validation/v1",
+  "valid": true,
+  "checks_total": 22,
+  "checks_passed": 22,
+  "checks": [
+    {
+      "name": "manifest.present",
+      "ok": true,
+      "detail": "model_manifest.json"
+    },
+    {
+      "name": "manifest.schema",
+      "ok": true,
+      "detail": "schema='maintenance-predictive.model-manifest/v1'"
+    },
+    {
+      "name": "features.exact_contract",
+      "ok": true,
+      "detail": "features=12 attendu=12"
+    },
+    {
+      "name": "features.count",
+      "ok": true,
+      "detail": "feature_count=12"
+    },
+    {
+      "name": "features.window",
+      "ok": true,
+      "detail": "feature_window='30 minutes'"
+    },
+    {
+      "name": "features.slide",
+      "ok": true,
+      "detail": "feature_slide='1 minute'"
+    },
+    {
+      "name": "features.min_count_positive",
+      "ok": true,
+      "detail": "min_count=5"
+    },
+    {
+      "name": "label.name",
+      "ok": true,
+      "detail": "name='panne_30min'"
+    },
+    {
+      "name": "label.horizon_minutes",
+      "ok": true,
+      "detail": "horizon_minutes=30"
+    },
+    {
+      "name": "label.definition_30min",
+      "ok": true,
+      "detail": "definition='panne commence dans [window_end, window_end + 30 min)'"
+    },
+    {
+      "name": "split.strategy",
+      "ok": true,
+      "detail": "strategy=temporal_dates"
+    },
+    {
+      "name": "split.has_train_test",
+      "ok": true,
+      "detail": "train=['2026-12-22'] test=['2026-12-23']"
+    },
+    {
+      "name": "split.dates_disjoint",
+      "ok": true,
+      "detail": "train=['2026-12-22'] test=['2026-12-23']"
+    },
+    {
+      "name": "split.temporal_order",
+      "ok": true,
+      "detail": "max(train)=2026-12-22 min(test)=2026-12-23"
+    },
+    {
+      "name": "weights.present",
+      "ok": true,
+      "detail": "params.weight"
+    },
+    {
+      "name": "weights.formula_matches",
+      "ok": true,
+      "detail": "observé=(1.0009, 23.6573) attendu=(1.0009, 23.6573)"
+    },
+    {
+      "name": "weights.counts_match_train_rows",
+      "ok": true,
+      "detail": "counts=16790 train_rows=16790"
+    },
+    {
+      "name": "metrics.features_exact_contract",
+      "ok": true,
+      "detail": "features=12"
+    },
+    {
+      "name": "metrics.feature_importance_complete",
+      "ok": true,
+      "detail": "names=12"
+    },
+    {
+      "name": "metrics.feature_importance_sums_to_one",
+      "ok": true,
+      "detail": "sum=0.999998"
+    },
+    {
+      "name": "metrics.confusion_matches_test_rows",
+      "ok": true,
+      "detail": "cm=16922 test_rows=16922"
+    },
+    {
+      "name": "metrics.split_matches_manifest",
+      "ok": true,
+      "detail": "metrics=temporal_dates"
+    }
+  ],
+  "failed": [],
+  "issues": [],
+  "contract": {
+    "schema": "maintenance-predictive.feature-contract/v1",
+    "features": [
+      "temperature_mean_30m",
+      "temperature_std_30m",
+      "temperature_max_30m",
+      "temperature_range_30m",
+      "vibration_mean_30m",
+      "vibration_std_30m",
+      "vibration_max_30m",
+      "vibration_range_30m",
+      "pression_mean_30m",
+      "pression_std_30m",
+      "pression_max_30m",
+      "pression_range_30m"
+    ],
+    "feature_count": 12,
+    "definitions": [
+      {
+        "name": "temperature_mean_30m",
+        "sensor": "temperature",
+        "stat": "mean",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "AVG(temperature) over the 30-minute window"
+      },
+      {
+        "name": "temperature_std_30m",
+        "sensor": "temperature",
+        "stat": "std",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "STDDEV_POP(temperature) over the 30-minute window"
+      },
+      {
+        "name": "temperature_max_30m",
+        "sensor": "temperature",
+        "stat": "max",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(temperature) over the 30-minute window"
+      },
+      {
+        "name": "temperature_range_30m",
+        "sensor": "temperature",
+        "stat": "range",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(temperature) - MIN(temperature) over the 30-minute window"
+      },
+      {
+        "name": "vibration_mean_30m",
+        "sensor": "vibration",
+        "stat": "mean",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "AVG(vibration) over the 30-minute window"
+      },
+      {
+        "name": "vibration_std_30m",
+        "sensor": "vibration",
+        "stat": "std",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "STDDEV_POP(vibration) over the 30-minute window"
+      },
+      {
+        "name": "vibration_max_30m",
+        "sensor": "vibration",
+        "stat": "max",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(vibration) over the 30-minute window"
+      },
+      {
+        "name": "vibration_range_30m",
+        "sensor": "vibration",
+        "stat": "range",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(vibration) - MIN(vibration) over the 30-minute window"
+      },
+      {
+        "name": "pression_mean_30m",
+        "sensor": "pression",
+        "stat": "mean",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "AVG(pression) over the 30-minute window"
+      },
+      {
+        "name": "pression_std_30m",
+        "sensor": "pression",
+        "stat": "std",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "STDDEV_POP(pression) over the 30-minute window"
+      },
+      {
+        "name": "pression_max_30m",
+        "sensor": "pression",
+        "stat": "max",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(pression) over the 30-minute window"
+      },
+      {
+        "name": "pression_range_30m",
+        "sensor": "pression",
+        "stat": "range",
+        "window": "30 minutes",
+        "slide": "1 minute",
+        "definition": "MAX(pression) - MIN(pression) over the 30-minute window"
+      }
+    ],
+    "sensors": [
+      "temperature",
+      "vibration",
+      "pression"
+    ],
+    "stats": [
+      "mean",
+      "std",
+      "max",
+      "range"
+    ],
+    "feature_window": "30 minutes",
+    "feature_slide": "1 minute",
+    "min_count": 5,
+    "label": {
+      "name": "panne_30min",
+      "horizon_minutes": 30,
+      "horizon_seconds": 1800,
+      "definition": "panne commence dans [window_end, window_end + 30 min)",
+      "transition": "panne passe de 0/NULL à 1",
+      "excluded": "fenêtres contenant déjà une mesure panne=1"
+    },
+    "split": {
+      "strategy": "temporal_dates",
+      "default_train_days": 5,
+      "remaining_days": "test",
+      "single_date_fallback": "chronological_70_30",
+      "leakage_free": true
+    },
+    "weights": {
+      "strategy": "sqrt_balanced_capped",
+      "formula": "min(max_weight, sqrt(total / class_count))",
+      "estimated_on": "train split only",
+      "default_max_weight": 30.0
+    },
+    "risk_levels": {
+      "élevé": 0.7,
+      "moyen": 0.4,
+      "faible": 0.0
+    },
+    "deployment": {
+      "default_threshold": 0.5,
+      "feature_window": "30 minutes",
+      "feature_slide": "1 minute",
+      "label_horizon_minutes": 30
+    }
+  }
+}

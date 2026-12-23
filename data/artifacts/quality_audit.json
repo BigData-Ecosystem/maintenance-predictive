@@ -1,12 +1,12 @@
 {
   "schema": "maintenance-predictive.quality-audit/v1",
-  "generated_at": "2026-12-23 10:50:32",
+  "generated_at": "2026-12-23 11:48:19",
   "mode": "sample",
   "engine": "local",
   "valid": true,
   "checks_total": 21,
   "checks_passed": 21,
-  "checks_skipped": 2,
+  "checks_skipped": 0,
   "checks": [
     {
       "name": "summary.present",
@@ -55,7 +55,7 @@
       "ok": true,
       "status": "ok",
       "skipped": false,
-      "detail": "failure_events=12 positive_panne_rows=1055"
+      "detail": "failure_events=4 positive_panne_rows=374"
     },
     {
       "name": "summary.files_dates",
@@ -67,9 +67,9 @@
     {
       "name": "summary.calibration",
       "ok": true,
-      "status": "skipped",
-      "skipped": true,
-      "detail": "calibration absente du résumé (ancien artefact) — contrôle ignoré"
+      "status": "ok",
+      "skipped": false,
+      "detail": "calibrated=True rows=34732 failure_rows=374"
     },
     {
       "name": "summary.file_bytes",
@@ -81,9 +81,9 @@
     {
       "name": "summary.file_sha256",
       "ok": true,
-      "status": "skipped",
-      "skipped": true,
-      "detail": "sha256 absents du résumé (ancien artefact) — contrôle ignoré"
+      "status": "ok",
+      "skipped": false,
+      "detail": "2 sha256 vérifié(s)"
     },
     {
       "name": "summary.file_rows",
@@ -139,7 +139,7 @@
       "ok": true,
       "status": "ok",
       "skipped": false,
-      "detail": "invalid_panne=0 failure_rows=1055 expected=1055"
+      "detail": "invalid_panne=0 failure_rows=374 expected=374"
     },
     {
       "name": "raw.duplicate_rate",
@@ -176,37 +176,41 @@
     "expected_base_rows": 34560,
     "rows_total": 34732,
     "target_full_rows": 12096000,
-    "failure_events": 12,
-    "positive_panne_rows": 1055,
+    "failure_events": 4,
+    "positive_panne_rows": 374,
     "duplicates_injected": 172,
     "missing_cells_injected": 438,
     "duplicate_rate": 0.005,
     "missing_rate": 0.004,
     "failure_rate_per_machine_day": 0.15,
-    "ensure_failures": true,
+    "ensure_failures": false,
     "seed": 42,
-    "generation_seconds": 0.19,
+    "generation_seconds": 0.23,
     "files": {
       "raw_01.csv": {
         "rows_including_duplicates": 17366,
         "bytes": 797682,
-        "date": "2026-12-22"
+        "date": "2026-12-22",
+        "sha256": "4ef59639b979111b063f0c631e6c161106a8b9b38f11445131b9af4a1afdd642",
+        "failure_rows": 101
       },
       "raw_02.csv": {
         "rows_including_duplicates": 17366,
-        "bytes": 797697,
-        "date": "2026-12-23"
+        "bytes": 797693,
+        "date": "2026-12-23",
+        "sha256": "daca98b9396dddbb0c2bed367880a56107667557d85f8b4d5cd4ecee671dccfb",
+        "failure_rows": 273
       }
     },
-    "calibration_present": false,
-    "calibration_calibrated": false,
-    "has_calibration": false,
-    "has_file_sha256": false
+    "calibration_present": true,
+    "calibration_calibrated": true,
+    "has_calibration": true,
+    "has_file_sha256": true
   },
   "raw": {
     "files": 2,
     "rows": 34732,
-    "bytes": 1595379,
+    "bytes": 1595375,
     "duplicates": 167,
     "missing_cells": 438,
     "missing_sensor_cells": 423,
@@ -226,7 +230,7 @@
     },
     "invalid_panne": 0,
     "malformed_rows": 0,
-    "failure_rows": 1055,
+    "failure_rows": 374,
     "machines": [
       "M001",
       "M002",
@@ -282,7 +286,7 @@
       {
         "name": "raw_02.csv",
         "rows": 17366,
-        "bytes": 797697,
+        "bytes": 797693,
         "duplicates": 85,
         "missing_cells": 233,
         "missing_sensor_cells": 227,
@@ -300,10 +304,10 @@
           "pression": 0
         },
         "invalid_panne": 0,
-        "failure_rows": 954,
+        "failure_rows": 273,
         "header_ok": true,
         "malformed_rows": 0,
-        "sha256": "fa7ddffa7350670102cbbf24e27579a8637613fb8cbb58d51800ef16bf44c63b"
+        "sha256": "daca98b9396dddbb0c2bed367880a56107667557d85f8b4d5cd4ecee671dccfb"
       }
     ]
   },
@@ -315,14 +319,14 @@
       "header_ok": true
     },
     "raw_02.csv": {
-      "bytes": 797697,
-      "sha256": "fa7ddffa7350670102cbbf24e27579a8637613fb8cbb58d51800ef16bf44c63b",
+      "bytes": 797693,
+      "sha256": "daca98b9396dddbb0c2bed367880a56107667557d85f8b4d5cd4ecee671dccfb",
       "rows": 17366,
       "header_ok": true
     }
   },
   "sources": {
-    "summary": "data/artifacts/generator_summary_sample.json",
-    "raw_dir": "data/sample/raw"
+    "summary": "/app/data/artifacts/generator_summary.json",
+    "raw_dir": "/app/data/sample/raw"
   }
 }

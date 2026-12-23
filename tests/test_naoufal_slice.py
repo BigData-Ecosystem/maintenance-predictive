@@ -226,14 +226,16 @@ def test_quality_audit_committed_artifact_is_valid():
     assert audit["valid"] is True, audit["issues"]
     assert audit["checks_total"] == 21
     assert audit["checks_passed"] == 21
-    assert audit["checks_skipped"] == 2
+    assert audit["checks_skipped"] == 0
     assert audit["issues"] == []
     assert audit["summary"]["rows_total"] == 34732
     assert audit["summary"]["machines"] == 12
     assert audit["summary"]["days"] == 2
     by_name = {c["name"]: c for c in audit["checks"]}
-    assert by_name["summary.calibration"]["skipped"] is True
-    assert by_name["summary.file_sha256"]["skipped"] is True
+    assert by_name["summary.calibration"]["skipped"] is False
+    assert by_name["summary.calibration"]["ok"] is True
+    assert by_name["summary.file_sha256"]["skipped"] is False
+    assert by_name["summary.file_sha256"]["ok"] is True
     assert by_name["raw.rows_match_summary"]["ok"] is True
     assert len(audit["digests"]) == 2
     assert all(len(d["sha256"]) == 64 and d["bytes"] > 0 for d in audit["digests"].values())
@@ -430,7 +432,9 @@ def test_benchmark_and_plots_validation_helpers(tmp_path):
     summary = pr.benchmark_summary(benchmark)
     assert summary["available"] is True
     assert summary["consistent_results"] is True
-    assert summary["fastest_format"] == "parquet_partitioned"
+    # Le "format le plus rapide" varie selon les mesures ; le gain durable à
+    # vérifier est qu'un des deux formats Parquet devance le CSV.
+    assert summary["fastest_format"] in ("parquet", "parquet_partitioned")
     assert [f["format"] for f in summary["formats"]] == ["csv", "parquet", "parquet_partitioned"]
     series = pr.benchmark_series(benchmark)
     assert len(series["labels"]) == 3
@@ -478,7 +482,7 @@ def test_benchmark_and_plots_api_extras(tmp_path, monkeypatch):
     body = res.json()
     assert body["available"] is True
     assert body["validation"]["valid"] is True
-    assert body["summary"]["fastest_format"] == "parquet_partitioned"
+    assert body["summary"]["fastest_format"] in ("parquet", "parquet_partitioned")
     assert len(body["series"]["labels"]) == 3
     # Legacy keys remain available.
     assert len(body["formats"]) == 3

@@ -39,26 +39,27 @@ au moins 5 mesures) sont conservées.
 
 | Métrique | Valeur |
 |---|---|
-| Fenêtres 30 min | 32 802 (360 positives) |
-| Train / test | 16 790 (30 pos) / 16 012 (330 pos) |
-| AUC ROC | **0,881** |
-| AUC PR | **0,832** |
-| Exactitude | 0,985 |
-| Précision / Rappel / F1 (seuil 0,5) | 0,989 / 0,279 / 0,435 |
-| Matrice de confusion (0,5) | TP 92 · FP 1 · FN 238 · TN 15 681 |
+| Fenêtres 30 min | 33 712 (120 positives) |
+| Train / test | 16 790 (30 pos) / 16 922 (90 pos) |
+| AUC ROC | **0,999** |
+| AUC PR | **0,928** |
+| Exactitude | 0,995 |
+| Précision / Rappel / F1 (seuil 0,5) | 1,000 / 0,133 / 0,235 |
+| Matrice de confusion (0,5) | TP 12 · FP 0 · FN 78 · TN 16 832 |
 
-Seuils : à 0,3 → rappel 0,39 / précision 0,99 ; à 0,7 → rappel 0,17 / précision 1,0.
+Seuils : à 0,2 → rappel 0,66 / précision 1,0 ; à 0,3 → rappel 0,57 / précision
+1,0 ; à 0,7 → rappel 0,13 / précision 1,0.
 
 > **Limite honnête de l'échantillon** : sur 2 jours l'entraînement ne contient
 > qu'un seul épisode de panne (30 fenêtres positives), d'où un rappel modéré.
 > Sur les 7 jours complets (200 pannes, split 5 j / 2 j), le nombre de positifs
-> d'entraînement est bien plus élevé et le rappel augmente. Le jeu de test
-> contient 7 machines en panne ; la meilleure fenêtre par machine prédite est
-> `M006` 99,96 %, `M002` 97,95 %, `M004` 97,95 % (labels réels = 1).
+> d'entraînement est bien plus élevé et le rappel augmente. Sur ce run, la
+> meilleure fenêtre prédite est `M006` 99,94 % (label réel = 1) ; `M001`
+> 46,2 % et `M002` 35,0 % restent sous le seuil de 0,5.
 
-Variables les plus importantes : `temperature_max_30m` (30 %),
-`vibration_mean_30m` (22 %), `temperature_mean_30m` (21 %),
-`vibration_max_30m` (13 %), `pression_max_30m` (6 %).
+Variables les plus importantes : `pression_mean_30m` (37 %),
+`pression_max_30m` (25 %), `vibration_max_30m` (12 %),
+`vibration_mean_30m` (8 %), `temperature_mean_30m` (7 %).
 
 ## 5. Fichiers
 
