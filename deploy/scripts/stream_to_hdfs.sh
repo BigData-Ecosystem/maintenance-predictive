@@ -1,32 +1,35 @@
 #!/usr/bin/env bash
-# Copie les fichiers de flux complets (data/stream/*.csv) vers HDFS /projet/stream.
+# Pousse les fichiers de flux complets (data/stream/*.csv) vers HDFS /projet/stream.
+# Logique dans tools/ingest.py push-stream (manifeste, staging, vérification SHA-256).
 set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
 
 STREAM_DIR="${1:-data/stream}"
 NAMENODE_CONTAINER="${NAMENODE_CONTAINER:-mp-namenode}"
-SENT_DIR="data/runtime/stream_sent"
-mkdir -p "$SENT_DIR"
-
-docker exec "$NAMENODE_CONTAINER" bash -c 'hdfs dfs -mkdir -p /projet/stream && hdfs dfs -chmod -R 777 /projet'
-
-# --loop pour surveiller en continu
+SENT_DIR="${STREAM_SENT_DIR:-data/runtime/stream_sent}"
 LOOP=0
-if [ "${2:-}" = "--watch" ]; then LOOP=1; fi
+if [ "${2:-}" = "--watch" ] || [ "${2:-}" = "--loop" ]; then LOOP=1; fi
+
+if ! docker ps --format '{{.Names}}' | grep -q "^${NAMENODE_CONTAINER}$"; then
+  echo "Le conteneur ${NAMENODE_CONTAINER} n'est pas démarré. Lancez: docker compose up -d" >&2
+  exit 1
+fi
 
 process_once() {
-  for f in "$STREAM_DIR"/*.csv; do
-    [ -e "$f" ] || continue
-    base=$(basename "$f")
-    docker exec "$NAMENODE_CONTAINER" bash -c 'rm -rf /tmp/mp_stream_upload && mkdir -p /tmp/mp_stream_upload'
-    docker cp "$f" "${NAMENODE_CONTAINER}:/tmp/mp_stream_upload/${base}"
-    docker exec "$NAMENODE_CONTAINER" bash -c "hdfs dfs -put -f /tmp/mp_stream_upload/${base} /projet/stream/${base} && rm -rf /tmp/mp_stream_upload"
-    mv "$f" "$SENT_DIR/${base}"
-    echo "[stream_to_hdfs] envoyé ${base}"
-  done
+  PYTHONDONTWRITEBYTECODE=1 python3 tools/ingest.py push-stream \
+    --stream-dir "$STREAM_DIR" \
+    --hdfs-dir /projet/stream \
+    --container "$NAMENODE_CONTAINER" \
+    --sent-dir "$SENT_DIR"
 }
 
 if [ "$LOOP" -eq 1 ]; then
-  while true; do process_once; sleep 1; done
+  while true; do
+    process_once || true
+    sleep 1
+  done
 else
   process_once
 fi
