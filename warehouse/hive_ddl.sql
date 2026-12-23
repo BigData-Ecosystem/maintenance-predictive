@@ -1,7 +1,15 @@
--- Entrepôt Hive de la plateforme de maintenance prédictive.
+-- Entrepôt Hive de la plateforme de maintenance prédictive (contrat V3).
 -- Exécution : beeline -u jdbc:hive2://hiveserver2:10000 -f warehouse/hive_ddl.sql
 -- Les chemins HDFS correspondent à la sortie de Pig (/projet/clean) et au
 -- volume Parquet construit par warehouse/build_warehouse.py.
+--
+-- Contrat de schéma :
+--   clean_parquet : machine_id, event_time, temperature, vibration, pression,
+--                   panne + partition dt (yyyy-MM-dd)
+--   machine_daily : 10 colonnes agrégées machine x jour (rows, panne_rows,
+--                   moyennes/max/min capteurs)
+-- Toute évolution de colonne doit être répercutée dans warehouse/contract.py,
+-- warehouse/build_warehouse.py et les tests tests/test_warehouse.py.
 
 CREATE DATABASE IF NOT EXISTS maintenance;
 USE maintenance;

@@ -34,6 +34,7 @@ Le DDL Hive est dans `warehouse/hive_ddl.sql` (base `maintenance`, tables
 |---|---|
 | `warehouse/hive_ddl.sql` | DDL Hive : base, table externe CSV, Parquet partitionné `dt`, agrégat `machine_daily` |
 | `warehouse/queries.sql` | 6 requêtes nommées avec métadonnées `-- @name/@title/@description` |
+| `warehouse/contract.py` | contrat pur Python du résumé : normalisation des totaux/partitions/tables, validation logique, vue API |
 | `warehouse/common.py` | helpers purs Python : parsing des requêtes nommées, sérialisation JSON, tailles |
 | `warehouse/build_warehouse.py` | job Spark : écrit `data/warehouse/parquet/...` et les artefacts `warehouse_summary.json`, `queries_results.json` |
 | `warehouse/benchmark.py` | job Spark : compare CSV, Parquet non partitionné et Parquet partitionné → `benchmark.json` |
@@ -112,7 +113,8 @@ chargé le CSV nettoyé dans HDFS ; les scripts basculent automatiquement entre
 
 ## 6. API & interface
 
-- `GET /api/warehouse/summary` : totaux, tables, partitions, stockage, résumé requêtes.
+- `GET /api/warehouse/summary` : totaux, tables, partitions, stockage, résumé requêtes, contrat de schéma et bloc `validation` (`valid`, `checks`, `issues`). Les totaux dérivables sont recalculés depuis les partitions si absents.
+- `GET /api/warehouse/contract` : description statique du contrat (`partition_key`, tables requises, colonnes, champs de totaux).
 - `GET /api/warehouse/queries?name=daily_overview` : résultats et SQL des requêtes.
 - `GET /api/warehouse/benchmark` : latences, tailles, speedups, checksums.
 - `GET /api/warehouse/plots` et `GET /api/warehouse/plots/<fichier>.png` : figures PNG.
@@ -127,5 +129,6 @@ python3 -m pytest -q tests/test_warehouse.py
 
 Vérifient le parsing des requêtes SQL nommées, la cohérence des artefacts
 committés (partitions = total, requêtes exécutées, checksums du benchmark,
-fichiers PNG valides), et les endpoints API (y compris le service des images
+fichiers PNG valides), le contrat `warehouse/contract.py` (totaux dérivés,
+colonnes DDL, validation) et les endpoints API (y compris le service des images
 et le rejet des traversées de chemin).
