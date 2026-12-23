@@ -7,6 +7,13 @@ COPY backend/requirements.txt /srv/backend/requirements.txt
 RUN pip install --no-cache-dir -r /srv/backend/requirements.txt
 
 COPY backend /srv/backend
+# Modules racine importés par les routers API (contrats, audit qualité,
+# features ML, inférence streaming, contrat/plots entrepôt).
+COPY tools /srv/tools
+COPY generator /srv/generator
+COPY streaming /srv/streaming
+COPY warehouse /srv/warehouse
+COPY ml /srv/ml
 WORKDIR /srv/backend
 
 EXPOSE 8000
