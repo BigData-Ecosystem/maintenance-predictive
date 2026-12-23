@@ -202,6 +202,38 @@ def refresh_summary(output_dir: str) -> dict:
     return summary
 
 
+def _open_hbase_connection(
+    host: str,
+    port: int,
+    timeout_ms: int,
+    connection_factory: Any = None,
+) -> Any:
+    """Open a happybase/Thrift connection (or an injected test double)."""
+    if connection_factory is None:
+        import happybase  # type: ignore
+
+        connection_factory = happybase.Connection
+    try:
+        connection = connection_factory(host, port=int(port), timeout=int(timeout_ms))
+    except TypeError:
+        connection = connection_factory(host=host, port=int(port), timeout=int(timeout_ms))
+    opener = getattr(connection, "open", None)
+    if callable(opener):
+        opener()
+    return connection
+
+
+def encode_hbase_payload(columns: dict[str, Any]) -> dict[bytes, bytes]:
+    payload: dict[bytes, bytes] = {}
+    for col, val in columns.items():
+        if val is None:
+            continue
+        if isinstance(val, float):
+            val = round(val, 4)
+        payload[f"cf:{col}".encode("utf-8")] = str(val).encode("utf-8")
+    return payload
+
+
 def write_hbase_rows(
     host: str,
     port: int,
@@ -209,32 +241,32 @@ def write_hbase_rows(
     rows: Iterable[tuple[str, dict[str, Any]]],
     batch_size: int = 50,
     timeout_ms: int = 5000,
+    connection_factory: Any = None,
 ) -> bool:
     """Upsert rows into HBase via happybase/Thrift. Returns False if unavailable."""
     rows = list(rows)
     if not rows:
         return True
+    connection = None
     try:
-        import happybase  # type: ignore
-
-        connection = happybase.Connection(host, port=int(port), timeout=timeout_ms)
-        connection.open()
+        connection = _open_hbase_connection(
+            host, port, timeout_ms=timeout_ms, connection_factory=connection_factory
+        )
         table = connection.table(table_name)
         with table.batch(batch_size=batch_size) as batch:
             for key, columns in rows:
-                payload = {}
-                for col, val in columns.items():
-                    if val is None:
-                        continue
-                    if isinstance(val, float):
-                        val = round(val, 4)
-                    payload[f"cf:{col}".encode("utf-8")] = str(val).encode("utf-8")
-                batch.put(str(key).encode("utf-8"), payload)
-        connection.close()
+                batch.put(str(key).encode("utf-8"), encode_hbase_payload(columns))
         return True
     except Exception as exc:  # pragma: no cover - depends on live HBase
         print(f"[hbase] écriture ignorée ({table_name}): {exc}", flush=True)
         return False
+    finally:
+        closer = getattr(connection, "close", None)
+        if callable(closer):
+            try:
+                closer()
+            except Exception:  # noqa: BLE001 - ignore close failures
+                pass
 
 
 def build_alert_record(row: dict) -> dict:
@@ -281,3 +313,123 @@ def build_alert_record(row: dict) -> dict:
         "window_start_ms": start_ms,
         "window_end_ms": end_ms,
     }
+
+def state_hbase_row(state: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Build (row_key, columns) for the machine_state table."""
+    epoch_ms = _to_ms(state.get("event_time") or state.get("updated_at") or 0)
+    key = hbase_row_key(str(state["machine_id"]), epoch_ms)
+    return key, {
+        "event_time": iso_from_value(state.get("event_time", "")),
+        "temperature": round(float(state.get("temperature") or 0.0), 3),
+        "vibration": round(float(state.get("vibration") or 0.0), 3),
+        "pression": round(float(state.get("pression") or 0.0), 3),
+        "panne": int(state.get("panne") or 0),
+    }
+
+
+def alert_hbase_row(alert: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Build (row_key, columns) for the alerts table."""
+    key = str(alert.get("key") or hbase_row_key(
+        str(alert["machine_id"]), _to_ms(alert.get("window_end") or alert.get("alert_time") or 0)
+    ))
+    columns = {
+        "machine_id": alert.get("machine_id"),
+        "window_start": alert.get("window_start"),
+        "window_end": alert.get("window_end"),
+        "alert_time": alert.get("alert_time"),
+        "severity": alert.get("severity"),
+        "alert_type": alert.get("alert_type"),
+        "message": alert.get("message"),
+        "avg_temperature": alert.get("avg_temperature"),
+        "max_temperature": alert.get("max_temperature"),
+        "avg_vibration": alert.get("avg_vibration"),
+        "max_vibration": alert.get("max_vibration"),
+        "avg_pression": alert.get("avg_pression"),
+        "min_pression": alert.get("min_pression"),
+        "max_panne": alert.get("max_panne"),
+        "count": alert.get("count"),
+        "source": alert.get("source"),
+    }
+    return key, columns
+
+
+def prediction_hbase_row(prediction: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Build (row_key, columns) for the predictions table."""
+    key = str(prediction.get("key") or hbase_row_key(
+        str(prediction["machine_id"]),
+        _to_ms(prediction.get("window_end") or prediction.get("window_start") or 0),
+    ))
+    columns = {
+        "machine_id": prediction.get("machine_id"),
+        "window_start": prediction.get("window_start"),
+        "window_end": prediction.get("window_end"),
+        "probability": prediction.get("probability"),
+        "prediction": prediction.get("prediction"),
+        "risk_level": prediction.get("risk_level"),
+        "actual_label": prediction.get("actual_label"),
+        "count": prediction.get("count"),
+    }
+    return key, columns
+
+
+def persist_stream_batch(
+    output_dir: str,
+    alerts: list[dict[str, Any]] | None = None,
+    states: list[dict[str, Any]] | None = None,
+    predictions: list[dict[str, Any]] | None = None,
+    hbase_host: str = "hbase",
+    hbase_port: int = 9090,
+    use_hbase: bool = True,
+    tables: dict[str, str] | None = None,
+    connection_factory: Any = None,
+    timeout_ms: int = 5000,
+    batch_size: int = 50,
+) -> dict[str, Any]:
+    """Persist streaming outputs to HBase (when enabled) and JSON fallbacks.
+
+    JSON fallbacks are always written so the FastAPI service keeps working if
+    HBase/Thrift is temporarily unavailable. Returns per-table status.
+    """
+    mapping = {"alerts": "alerts", "state": "machine_state", "predictions": "predictions"}
+    if tables:
+        mapping.update(tables)
+    alerts = list(alerts or [])
+    states = list(states or [])
+    predictions = list(predictions or [])
+    result: dict[str, Any] = {
+        "alerts": {"count": len(alerts), "hbase": None},
+        "state": {"count": len(states), "hbase": None},
+        "predictions": {"count": len(predictions), "hbase": None},
+    }
+    if alerts:
+        upsert_alerts(output_dir, alerts)
+        if use_hbase:
+            result["alerts"]["hbase"] = write_hbase_rows(
+                hbase_host, hbase_port, mapping["alerts"],
+                [alert_hbase_row(a) for a in alerts],
+                batch_size=batch_size, timeout_ms=timeout_ms,
+                connection_factory=connection_factory,
+            )
+    if states:
+        update_live_state(output_dir, states)
+        if use_hbase:
+            result["state"]["hbase"] = write_hbase_rows(
+                hbase_host, hbase_port, mapping["state"],
+                [state_hbase_row(s) for s in states],
+                batch_size=batch_size, timeout_ms=timeout_ms,
+                connection_factory=connection_factory,
+            )
+    if predictions:
+        upsert_predictions(output_dir, predictions)
+        if use_hbase:
+            result["predictions"]["hbase"] = write_hbase_rows(
+                hbase_host, hbase_port, mapping["predictions"],
+                [prediction_hbase_row(p) for p in predictions],
+                batch_size=batch_size, timeout_ms=timeout_ms,
+                connection_factory=connection_factory,
+            )
+    result["ok"] = all(
+        (not use_hbase) or (item["hbase"] in (None, True))
+        for item in (result["alerts"], result["state"], result["predictions"])
+    )
+    return result
