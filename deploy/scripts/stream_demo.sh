@@ -12,6 +12,8 @@ META="${STREAM_META:-data/runtime/stream_meta.json}"
 VALIDATE="${STREAM_VALIDATE:-0}"
 
 mkdir -p "$(dirname "$META")"
+# Démo reproductible : repart d'un répertoire de flux propre.
+rm -f "$OUT"/*.csv "$OUT"/*.tmp 2>/dev/null || true
 python3 generator/stream.py \
   --output "$OUT" \
   --machines "$MACHINES" \

@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.batch-export-verification/v1",
-  "generated_at": "2026-12-23 11:09:14",
+  "generated_at": "2026-12-23 11:42:46",
   "valid": true,
   "checks_total": 5,
   "checks_passed": 5,
@@ -23,7 +23,7 @@
     {
       "name": "manifest.counts_consistent",
       "ok": true,
-      "detail": "recalcul=17/17"
+      "detail": "recalcul=18/18"
     },
     {
       "name": "manifest.digest_matches_recomputed",
@@ -35,7 +35,7 @@
   "issues": [],
   "manifest_path": "data/artifacts/batch_export_manifest.json",
   "counts": {
-    "raw_rows": 34732,
+    "raw_rows": 34717,
     "valid_rows": 34297,
     "clean_rows": 34130
   },

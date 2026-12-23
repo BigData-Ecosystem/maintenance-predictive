@@ -84,7 +84,7 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
   `late_events_injected`, `failure_rows`), `files_detail` (lignes, octets,
   SHA-256 par fichier) et validation `--validate-dir` (20 contrôles, code 0/3).
 - **Export batch vérifié** (`mapreduce/export_hdfs_batch.py`) : chaque export
-  écrit `batch_export_manifest.json` (17 contrôles : comptages, cohérence
+  écrit `batch_export_manifest.json` (19 contrôles : comptages, cohérence
   logique, SHA-256, résumé recalculé) puis `batch_export_verification.json`
   (5 contrôles) ; `EXPORT_VERIFY_ONLY=1 bash deploy/scripts/export_batch_artifacts.sh`
   revérifie sans relancer HDFS.
@@ -103,13 +103,13 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 |---|---|---|
 | Génération | `make sample` / `make full` | 34 732 / 12 156 480 lignes |
 | Chargement HDFS | `make load-hdfs` | `/projet/raw`, arborescence `/projet/{clean,stats,warehouse,model,stream,checkpoint}` |
-| Nettoyage Pig | `make pig` | brut 34 732 → valides 34 297 → propres 34 130 (435 invalides, 167 doublons retirés, taux 98,27 %) + `data/clean/clean.csv` |
-| MapReduce | `make mapreduce` | 24 machine-jours, 12 machines, 2 jours, 1 037 lignes en panne, pire machine M002 |
-| Export artefacts | `bash deploy/scripts/export_batch_artifacts.sh` | `cleaning_summary.json`, `daily_stats.json/csv`, `batch_summary.json` + `batch_export_manifest.json` (17 contrôles) + `batch_export_verification.json` (5 contrôles) |
-| Entrepôt Parquet | `make warehouse` | `clean_parquet` 34 130 lignes / 2 partitions `dt` + `machine_daily` 24 lignes ; CSV 1 489 Ko → Parquet 282 Ko (**×5,28**) ; 6 requêtes SQL |
-| Benchmark | `make bench` | CSV 275,5 ms / Parquet 204,4 ms / Parquet partitionné 169,2 ms (full scan) ; jour filtré 230,2 → 215,1 → 152,3 ms ; `benchmark_validation.json` 13/13 ; 5 graphiques PNG |
-| MLlib Random Forest | `make ml` | 32 802 fenêtres 30 min (360 positives), split jour 1 / jour 2 : AUC ROC **0,881**, AUC PR **0,832**, exactitude 0,985, précision 0,989, rappel 0,279 (seuil 0,5) |
-| Temps réel | `make stream-all` | 45 fichiers / 5 machines : 9 alertes (8 critiques, 1 avertissement), M001 en panne dans HBase, prédictions 30 min si modèle présent ; `stream_manifest_validation.json` + `stream_validation.json` |
+| Nettoyage Pig | `make pig` | brut 34 717 → valides 34 297 → propres 34 130 (420 invalides, 167 doublons retirés, taux 98,31 %) + `data/clean/clean.csv` |
+| MapReduce | `make mapreduce` | 24 machine-jours, 12 machines, 2 jours, 368 mesures en panne, pire machine M002 (117 pannes) |
+| Export artefacts | `bash deploy/scripts/export_batch_artifacts.sh` | `cleaning_summary.json`, `daily_stats.json/csv`, `batch_summary.json` + `batch_export_manifest.json` (19 contrôles) + `batch_export_verification.json` (5 contrôles) |
+| Entrepôt Parquet | `make warehouse` | `clean_parquet` 34 130 lignes / 2 partitions `dt` (17 081 / 17 049) + `machine_daily` 24 lignes ; CSV 1 489 Ko → Parquet 254 Ko (**×5,99**) ; 6 requêtes SQL, build 22/22 + validation 31/31 |
+| Benchmark | `make bench` | CSV 603,8 ms / Parquet 314,5 ms / Parquet partitionné 339,4 ms (full scan) ; jour filtré 484,6 → 361,5 → 297,0 ms ; gains 1,92×/1,78× (full) et 1,63× (jour filtré) ; `benchmark_validation.json` 13/13 ; 5 graphiques PNG |
+| MLlib Random Forest | `make ml` | 33 712 fenêtres 30 min (120 positives), split jour 1 / jour 2 (train 16 790 / test 16 922) : AUC ROC **0,999**, AUC PR **0,928**, exactitude 0,995, précision 1,000, rappel 0,133 (seuil 0,5) |
+| Temps réel | `make stream-all` | 120 fichiers / 5 machines : 19 alertes (17 critiques, 2 avertissements), M001 en panne dans HBase, 5 prédictions 30 min (1 risque élevé) ; `stream_manifest_validation.json` + `stream_validation.json` (20/20) |
 
 Détails par package : `generator/README.md`, `pig/README.md`,
 `streaming/README.md`, `ml/README.md`, `warehouse/README.md`.

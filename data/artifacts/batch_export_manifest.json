@@ -1,9 +1,9 @@
 {
   "schema": "maintenance-predictive.batch-export/v1",
-  "generated_at": "2026-12-23 11:01:12",
-  "export_dir": "",
+  "generated_at": "2026-12-23 11:42:46",
+  "export_dir": "data/runtime/hdfs_export",
   "counts": {
-    "raw_rows": 34732,
+    "raw_rows": 34717,
     "valid_rows": 34297,
     "clean_rows": 34130
   },
@@ -12,34 +12,34 @@
     "cleaning_summary.json": {
       "exists": true,
       "bytes": 184,
-      "sha256": "3f8103efaf1172bc8eb6426efa30e9d6ea29e2506e7cd93c2512d2532d976883",
+      "sha256": "16c8c134fc52cc9e81cc97f1ad816350164c76d5213d486e9cca51615911938d",
       "rows": 1,
       "kind": "row_counts"
     },
     "daily_stats.json": {
       "exists": true,
-      "bytes": 7936,
-      "sha256": "37fbae69849f177e22ec052bff42f490c9fa3695a21d52a132aba18fbdfcb8f6",
+      "bytes": 7897,
+      "sha256": "9e29293a2898d7e18bb60dd4fad2765206badeffe1c3e7cd336bdc0bd9389a23",
       "rows": 24,
       "kind": "stats_rows"
     },
     "daily_stats.csv": {
       "exists": true,
-      "bytes": 2143,
-      "sha256": "09272840aff92303bd3f6df1a97d8f5007d7f9fd5ce41a40e7b5c053eb8990bd",
+      "bytes": 2104,
+      "sha256": "c38c31147a4dec663c3ea07c277e01e45984c12a3fda97d87db612ecda66e0a8",
       "rows": 24,
       "kind": "stats_rows"
     },
     "batch_summary.json": {
       "exists": true,
-      "bytes": 957,
-      "sha256": "a0451e156f0aa23594f534a03a5659bba742c1ebb3aa08396a915ed58b48db57",
+      "bytes": 968,
+      "sha256": "a4925896e361ff32e2fa2162a898acf7ba7c1dd22aac8edb44be22ff2569f009",
       "rows": 1,
       "kind": "summary"
     }
   },
-  "checks_total": 17,
-  "checks_passed": 17,
+  "checks_total": 19,
+  "checks_passed": 19,
   "checks": [
     {
       "name": "artifacts.cleaning_present",
@@ -64,17 +64,17 @@
     {
       "name": "counts.non_negative",
       "ok": true,
-      "detail": "raw=34732 valid=34297 clean=34130"
+      "detail": "raw=34717 valid=34297 clean=34130"
     },
     {
       "name": "counts.raw_valid_clean_order",
       "ok": true,
-      "detail": "raw=34732 >= valid=34297 >= clean=34130"
+      "detail": "raw=34717 >= valid=34297 >= clean=34130"
     },
     {
       "name": "counts.invalid_math",
       "ok": true,
-      "detail": "raw-valid=435 invalid_rows_removed=435"
+      "detail": "raw-valid=420 invalid_rows_removed=420"
     },
     {
       "name": "counts.duplicates_math",
@@ -84,22 +84,32 @@
     {
       "name": "counts.removed_total_math",
       "ok": true,
-      "detail": "raw-clean=602 removed_rows_total=602"
+      "detail": "raw-clean=587 removed_rows_total=587"
     },
     {
       "name": "counts.clean_rate",
       "ok": true,
-      "detail": "stored=0.982667 computed=0.982667"
+      "detail": "stored=0.983092 computed=0.983092"
     },
     {
       "name": "counts.cleaning_match_counts",
       "ok": true,
-      "detail": "cleaning=(34732,34297,34130) export=(34732,34297,34130)"
+      "detail": "cleaning=(34717,34297,34130) export=(34717,34297,34130)"
+    },
+    {
+      "name": "counts.export_files_match",
+      "ok": true,
+      "detail": "comptages HDFS exportés"
     },
     {
       "name": "stats.json_csv_same_rows",
       "ok": true,
       "detail": "json=24 csv=24 actual=24"
+    },
+    {
+      "name": "stats.rows_match_export",
+      "ok": true,
+      "detail": "export=24 artifact=24"
     },
     {
       "name": "stats.rows_equal_clean_rows",
@@ -119,7 +129,7 @@
     {
       "name": "batch.machines_days_pannes",
       "ok": true,
-      "detail": "batch=(12,2,1037,34130) stats=(12,2,1037,34130)"
+      "detail": "batch=(12,2,368,34130) stats=(12,2,368,34130)"
     },
     {
       "name": "batch.matches_recomputed_summary",

@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.benchmark-validation/v1",
-  "generated_at": "2026-12-23 11:09:30",
+  "generated_at": "2026-12-23 11:49:00",
   "valid": true,
   "checks_total": 13,
   "checks_passed": 13,
@@ -13,7 +13,7 @@
     {
       "name": "benchmark.schema",
       "ok": true,
-      "detail": "schema=None"
+      "detail": "schema='maintenance-predictive.benchmark/v1'"
     },
     {
       "name": "dataset.positive",

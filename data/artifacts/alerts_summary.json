@@ -1,24 +1,24 @@
 {
-  "total_alerts": 9,
-  "critical_alerts": 8,
-  "warning_alerts": 1,
+  "total_alerts": 19,
+  "critical_alerts": 17,
+  "warning_alerts": 2,
   "machines_alerted": 1,
   "top_machines": [
     {
       "machine_id": "M001",
-      "alerts": 9,
-      "critical": 8,
-      "last_alert": "2026-12-22 17:42:00"
+      "alerts": 19,
+      "critical": 17,
+      "last_alert": "2026-12-23 12:06:00"
     }
   ],
-  "latest_alert_time": "2026-12-22 17:42:00",
+  "latest_alert_time": "2026-12-23 12:06:00",
   "live_machines": 5,
   "machines_in_failure": 1,
   "failure_machines": [
     "M001"
   ],
-  "predictions": 0,
-  "high_risk_predictions": 0,
+  "predictions": 5,
+  "high_risk_predictions": 1,
   "thresholds": {
     "temperature_avg_c": 85.0,
     "vibration_mm_s": 7.0,
@@ -28,5 +28,5 @@
     "alert_slide_minutes": 1,
     "feature_window_minutes": 30
   },
-  "updated_at": "2026-12-22 17:30:49"
+  "updated_at": "2026-12-23 12:02:34"
 }

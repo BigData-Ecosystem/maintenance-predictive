@@ -1,8 +1,8 @@
 {
   "schema": "maintenance-predictive.feature-parity/v1",
   "validation_schema": "maintenance-predictive.feature-parity-validation/v1",
-  "generated_at": "2026-12-23 11:00:13",
-  "elapsed_seconds": 1.373,
+  "generated_at": "2026-12-23 11:49:23",
+  "elapsed_seconds": 2.65,
   "valid": true,
   "checks_total": 8,
   "checks_passed": 8,

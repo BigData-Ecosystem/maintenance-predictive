@@ -57,6 +57,8 @@ docker compose --profile jobs run --rm -T \
   -e MAX_FILES_PER_TRIGGER="${MAX_FILES_PER_TRIGGER:-5}" \
   spark-jobs bash -lc '
     set -uo pipefail
+    # Les workers Python de Spark doivent importer inference/ml/hbase_writer.
+    export PYTHONPATH="${PYTHONPATH:-}:/app:/app/streaming:/app/ml"
     if [ "${RESET_CHECKPOINTS:-0}" = "1" ]; then
       rm -rf "${CHECKPOINT_BASE}/state" "${CHECKPOINT_BASE}/alerts" "${CHECKPOINT_BASE}/predictions"
     fi

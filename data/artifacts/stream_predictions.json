@@ -1,0 +1,57 @@
+[
+  {
+    "key": "M001#8201970999999",
+    "machine_id": "M001",
+    "window_start": "2026-12-23 12:00:00",
+    "window_end": "2026-12-23 12:30:00",
+    "probability": 0.8419,
+    "prediction": 1,
+    "risk_level": "élevé",
+    "count": 10,
+    "source": "spark-mllib-streaming"
+  },
+  {
+    "key": "M002#8201970999999",
+    "machine_id": "M002",
+    "window_start": "2026-12-23 12:00:00",
+    "window_end": "2026-12-23 12:30:00",
+    "probability": 0.0,
+    "prediction": 0,
+    "risk_level": "faible",
+    "count": 10,
+    "source": "spark-mllib-streaming"
+  },
+  {
+    "key": "M004#8201970999999",
+    "machine_id": "M004",
+    "window_start": "2026-12-23 12:00:00",
+    "window_end": "2026-12-23 12:30:00",
+    "probability": 0.0,
+    "prediction": 0,
+    "risk_level": "faible",
+    "count": 10,
+    "source": "spark-mllib-streaming"
+  },
+  {
+    "key": "M003#8201970999999",
+    "machine_id": "M003",
+    "window_start": "2026-12-23 12:00:00",
+    "window_end": "2026-12-23 12:30:00",
+    "probability": 0.0,
+    "prediction": 0,
+    "risk_level": "faible",
+    "count": 10,
+    "source": "spark-mllib-streaming"
+  },
+  {
+    "key": "M005#8201970999999",
+    "machine_id": "M005",
+    "window_start": "2026-12-23 12:00:00",
+    "window_end": "2026-12-23 12:30:00",
+    "probability": 0.0,
+    "prediction": 0,
+    "risk_level": "faible",
+    "count": 9,
+    "source": "spark-mllib-streaming"
+  }
+]
