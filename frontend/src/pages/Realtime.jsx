@@ -14,14 +14,14 @@ const EMPTY = { state: { machines: [], status_counts: {}, thresholds: {} }, pred
 
 const STATUS_LABEL = { panne: "En panne", alerte: "Alerte", surveillance: "Surveillance", normal: "Normal" };
 
-export default function Realtime() {
+export default function Realtime({ active = true }) {
   const [data, setData] = useState(EMPTY);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [machine, setMachine] = useState("");
   const [minProb, setMinProb] = useState("0");
   const [lastRefresh, setLastRefresh] = useState("");
-  const { live, setLive, tick } = usePolling({ interval: 5000, initialLive: true });
+  const { live, setLive, tick } = usePolling({ interval: 5000, initialLive: true, enabled: active });
 
   const load = (silent = false) => {
     if (!silent) setLoading(true);

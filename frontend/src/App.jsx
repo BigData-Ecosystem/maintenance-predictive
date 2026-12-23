@@ -58,9 +58,21 @@ const FLAT = NAV_GROUPS.flatMap((g) => g.items);
 
 export default function App() {
   const [active, setActive] = useState("dashboard");
+  const [visited, setVisited] = useState(() => new Set([FLAT[0].id]));
   const [apiStatus, setApiStatus] = useState("checking");
   const current = FLAT.find((item) => item.id === active) || FLAT[0];
-  const Page = current.component;
+
+  const select = (id) => {
+    if (id === active) return;
+    setActive(id);
+    setVisited((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -91,7 +103,8 @@ export default function App() {
                   key={item.id}
                   type="button"
                   className={`nav-item ${item.id === active ? "active" : ""}`}
-                  onClick={() => setActive(item.id)}
+                  onClick={() => select(item.id)}
+                  aria-current={item.id === active ? "page" : undefined}
                 >
                   <span className="nav-icon">{item.icon}</span>
                   <span>{item.label}</span>
@@ -121,7 +134,20 @@ export default function App() {
           </div>
         </header>
         <section className="page-content">
-          <Page />
+          {FLAT.map((item) => {
+            const PageComponent = item.component;
+            const isActive = item.id === active;
+            if (!visited.has(item.id)) return null;
+            return (
+              <div
+                key={item.id}
+                className={`page-switch ${isActive ? "active" : ""}`}
+                hidden={!isActive}
+              >
+                <PageComponent active={isActive} />
+              </div>
+            );
+          })}
         </section>
       </main>
     </div>

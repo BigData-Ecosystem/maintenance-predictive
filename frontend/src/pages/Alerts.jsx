@@ -41,7 +41,7 @@ function riskTone(prob) {
   return "success";
 }
 
-export default function Alerts() {
+export default function Alerts({ active = true }) {
   const [data, setData] = useState(EMPTY);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -71,11 +71,11 @@ export default function Alerts() {
   }, []);
 
   useEffect(() => {
-    if (!live) return undefined;
+    if (!live || !active) return undefined;
     const id = setInterval(() => load(true), 5000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live]);
+  }, [live, active]);
 
   const summary = data.summary || {};
   const thresholds = data.thresholds || summary.thresholds || {};
