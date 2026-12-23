@@ -24,6 +24,7 @@ const FALLBACK = {
 
 export default function Overview() {
   const [data, setData] = useState(FALLBACK);
+  const [ingest, setIngest] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -35,6 +36,12 @@ export default function Overview() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   };
+
+  useEffect(() => {
+    apiGet("/api/ingest/status")
+      .then(setIngest)
+      .catch(() => setIngest({}));
+  }, []);
 
   useEffect(load, []);
 
@@ -248,6 +255,12 @@ export default function Overview() {
             <div className="kv-item">
               <div className="kv-label">Lignes propres</div>
               <div className="kv-value">{cleaning.clean_rows ? fmtNumber(cleaning.clean_rows) : "—"}</div>
+            </div>
+            <div className="kv-item">
+              <div className="kv-label">Fichiers ingérés HDFS</div>
+              <div className="kv-value">
+                {ingest.files ? `${fmtNumber(ingest.files)} · SHA-256 ${ingest.rows_contract_ok ? "vérifié" : "—"}` : "—"}
+              </div>
             </div>
           </div>
           {cleanRate !== null ? (
