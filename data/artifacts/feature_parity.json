@@ -1,0 +1,101 @@
+{
+  "schema": "maintenance-predictive.feature-parity/v1",
+  "validation_schema": "maintenance-predictive.feature-parity-validation/v1",
+  "generated_at": "2026-12-23 11:00:13",
+  "elapsed_seconds": 1.373,
+  "valid": true,
+  "checks_total": 8,
+  "checks_passed": 8,
+  "checks": [
+    {
+      "name": "parity.feature_contract",
+      "ok": true,
+      "detail": "features=12 contract=12"
+    },
+    {
+      "name": "parity.manifest",
+      "ok": true,
+      "detail": "valid=True checks=22/22"
+    },
+    {
+      "name": "parity.windows_present",
+      "ok": true,
+      "detail": "offline=16495 streaming=16495 rows=5000"
+    },
+    {
+      "name": "parity.window_keys",
+      "ok": true,
+      "detail": "missing=0 extra=0"
+    },
+    {
+      "name": "parity.values",
+      "ok": true,
+      "detail": "max_abs_diff=0.0 tol=1e-05 mismatches=0"
+    },
+    {
+      "name": "parity.vector_order",
+      "ok": true,
+      "detail": "16495 vecteurs alignés"
+    },
+    {
+      "name": "parity.window_bounds",
+      "ok": true,
+      "detail": "window_ms=1800000 erreurs=0"
+    },
+    {
+      "name": "parity.finite_values",
+      "ok": true,
+      "detail": "valeurs finies sur toutes les fenêtres"
+    }
+  ],
+  "failed": [],
+  "issues": [],
+  "params": {
+    "window_minutes": 30,
+    "slide_minutes": 1,
+    "min_count": 5,
+    "tolerance": 1e-05
+  },
+  "contract": {
+    "schema": "maintenance-predictive.feature-contract/v1",
+    "feature_count": 12,
+    "features": [
+      "temperature_mean_30m",
+      "temperature_std_30m",
+      "temperature_max_30m",
+      "temperature_range_30m",
+      "vibration_mean_30m",
+      "vibration_std_30m",
+      "vibration_max_30m",
+      "vibration_range_30m",
+      "pression_mean_30m",
+      "pression_std_30m",
+      "pression_max_30m",
+      "pression_range_30m"
+    ]
+  },
+  "comparison": {
+    "keys_match": true,
+    "windows_offline": 16495,
+    "windows_streaming": 16495,
+    "missing_windows": 0,
+    "extra_windows": 0,
+    "features_match": true,
+    "max_abs_diff": 0.0,
+    "tolerance": 1e-05,
+    "mismatches": []
+  },
+  "summary": {
+    "rows_valid": 5000,
+    "rows_invalid": 48,
+    "windows": 16495,
+    "machines": 12,
+    "feature_count": 12,
+    "max_abs_diff": 0.0
+  },
+  "sources": {
+    "input": "data/sample/raw",
+    "manifest": "data/artifacts/model_manifest.json",
+    "files": 2
+  }
+}

@@ -44,6 +44,11 @@ not assigned to a single frontend lead.
 | Naoufal | V4 Machine Learning | V1 quality audit · V2 Parquet warehouse build · V3 plots + benchmark API · V5 streaming inference |
 | Motee | V5 Real-time Streaming & HBase | V1 stream emitter · V2 HDFS export checks · V3 benchmark suite · V4 parity validator |
 
+## Implementation status
+All 25 slices (5 primaries + 20 peers) are implemented on `main`, each on its
+member branch with the member's Git identity, merged with `--no-ff`, and covered
+by `tests/test_<member>_slice.py` plus the package test suites (98 tests).
+
 ## What is new
 
 These nine modules are planned balancing slices and are tagged `(new)` in the

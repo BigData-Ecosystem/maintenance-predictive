@@ -52,14 +52,25 @@ par `/api/quality` dans le bloc `report` (les clés brutes `audit` et
 `warehouse_validation` restent inchangées). Sur les anciens résumés sans
 `calibration`/`sha256`, ces contrôles sont marqués `skipped`, pas en échec.
 
-## Flux en direct
+## Flux en direct — métadonnées et validation (Motee — slice V1)
 ```bash
 python3 generator/stream.py --output data/stream --machines 5 --steps 120 \
-  --batch-seconds 0.5 --target-machine M001
+  --batch-seconds 0.5 --target-machine M001 --metadata data/runtime/stream_meta.json
 ```
 Les fichiers sont d'abord écrits en `.csv.tmp` puis renommés atomiquement en `.csv`.
 Le scénario démo fait dégrader `M001` (température/vibration/pression) puis tomber en panne.
 Des doublons, valeurs manquantes et mesures en retard (> watermark 10 min) sont injectés.
+
+Le résumé JSON est lui aussi écrit atomiquement (`*.tmp` → remplacement) et
+contient les compteurs d'injection (`duplicates_injected`,
+`missing_cells_injected`, `late_events_injected`, `failure_rows`), la timeline
+et `files_detail` (nom, lignes, octets, SHA-256 par fichier). `STREAM_VALIDATE=1
+bash deploy/scripts/stream_demo.sh` ou `python3 generator/stream.py
+--validate-dir data/stream --metadata data/runtime/stream_meta.json
+--validation-output data/runtime/stream_validation.json` vérifient le flux
+(présence des CSV, absence de `.tmp`, schéma, lignes, doublons/manquants/retards,
+SHA-256 et réconciliation avec les métadonnées) en 20 contrôles avec code
+retour 0/3.
 
 ## Profilage de Dataset #1
 ```bash

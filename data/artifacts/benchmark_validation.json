@@ -1,0 +1,87 @@
+{
+  "schema": "maintenance-predictive.benchmark-validation/v1",
+  "generated_at": "2026-12-23 11:09:30",
+  "valid": true,
+  "checks_total": 13,
+  "checks_passed": 13,
+  "checks": [
+    {
+      "name": "benchmark.present",
+      "ok": true,
+      "detail": "benchmark.json"
+    },
+    {
+      "name": "benchmark.schema",
+      "ok": true,
+      "detail": "schema=None"
+    },
+    {
+      "name": "dataset.positive",
+      "ok": true,
+      "detail": "rows=34130 machines=12 days=2"
+    },
+    {
+      "name": "dataset.filtered_dt",
+      "ok": true,
+      "detail": "filtered_dt=2026-12-22 days=['2026-12-22', '2026-12-23']"
+    },
+    {
+      "name": "benchmark.runs",
+      "ok": true,
+      "detail": "runs=3"
+    },
+    {
+      "name": "formats.required",
+      "ok": true,
+      "detail": "formats=['csv', 'parquet', 'parquet_partitioned']"
+    },
+    {
+      "name": "checksums.full_measures",
+      "ok": true,
+      "detail": "full=[34130, 34130, 34130] rows=34130"
+    },
+    {
+      "name": "checksums.day_measures",
+      "ok": true,
+      "detail": "day=[17081, 17081, 17081]"
+    },
+    {
+      "name": "checksums.all_formats",
+      "ok": true,
+      "detail": "checksum_formats=['csv', 'parquet', 'parquet_partitioned']"
+    },
+    {
+      "name": "consistent_results",
+      "ok": true,
+      "detail": "declared=True computed=True"
+    },
+    {
+      "name": "formats.metrics",
+      "ok": true,
+      "detail": "3 formats"
+    },
+    {
+      "name": "formats.ratios",
+      "ok": true,
+      "detail": "ratios cohérents"
+    },
+    {
+      "name": "notes.present",
+      "ok": true,
+      "detail": "notes=4"
+    }
+  ],
+  "failed": [],
+  "issues": [],
+  "summary": {
+    "rows": 34130,
+    "machines": 12,
+    "days": 2,
+    "runs": 3,
+    "formats": [
+      "csv",
+      "parquet",
+      "parquet_partitioned"
+    ]
+  }
+}

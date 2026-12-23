@@ -296,6 +296,8 @@ def model_features() -> dict[str, Any]:
     contract = ml_features.feature_contract()
     manifest = read_json("model_manifest.json", {})
     manifest = manifest if isinstance(manifest, dict) else {}
+    parity = read_json("feature_parity.json", {})
+    parity = parity if isinstance(parity, dict) else {}
     deployment = (
         manifest.get("deployment")
         if isinstance(manifest.get("deployment"), dict)
@@ -314,6 +316,8 @@ def model_features() -> dict[str, Any]:
         "params": params,
         "split": dataset.get("split") or {},
         "manifest": manifest,
+        "parity": parity,
+        "parity_available": bool(parity.get("valid")),
     }
 
 
