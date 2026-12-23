@@ -170,7 +170,7 @@ def test_upload_to_hdfs_uses_staging_atomic_mv_and_remote_verification(tmp_path)
     joined = "\n".join(" ".join(call) for call in runner.calls)
     assert "docker cp" in joined
     assert "/projet/raw/.raw_01.csv.tmp" in joined
-    assert "hdfs dfs -mv -f" in joined
+    assert "hdfs dfs -mv" in joined
     assert "/projet/raw/raw_01.csv" in joined
     assert "hdfs dfs -stat" in joined and "hdfs dfs -cat" in joined
 

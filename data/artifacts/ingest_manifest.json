@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-23 11:38:44",
+  "schema": [
+    "machine_id",
+    "event_time",
+    "temperature",
+    "vibration",
+    "pression",
+    "panne"
+  ],
+  "column_types": {
+    "machine_id": "string",
+    "event_time": "timestamp(yyyy-MM-dd HH:mm:ss)",
+    "temperature": "double",
+    "vibration": "double",
+    "pression": "double",
+    "panne": "int(0|1)"
+  },
+  "bounds": {
+    "temperature": [
+      -20.0,
+      200.0
+    ],
+    "vibration": [
+      0.0,
+      100.0
+    ],
+    "pression": [
+      0.0,
+      20.0
+    ]
+  },
+  "raw_dir": "data/sample/raw",
+  "hdfs_dir": "/projet/raw",
+  "pattern": "raw_*.csv",
+  "files": [
+    {
+      "name": "raw_01.csv",
+      "bytes": 797682,
+      "rows": 17366,
+      "valid_rows": 17163,
+      "invalid_rows": 203,
+      "failure_rows": 101,
+      "machines": 12,
+      "dates": [
+        "2026-12-22"
+      ],
+      "sha256": "4ef59639b979111b063f0c631e6c161106a8b9b38f11445131b9af4a1afdd642",
+      "target": "/projet/raw/raw_01.csv",
+      "staged_target": "/projet/raw/.raw_01.csv.tmp"
+    },
+    {
+      "name": "raw_02.csv",
+      "bytes": 797693,
+      "rows": 17366,
+      "valid_rows": 17134,
+      "invalid_rows": 232,
+      "failure_rows": 268,
+      "machines": 12,
+      "dates": [
+        "2026-12-23"
+      ],
+      "sha256": "daca98b9396dddbb0c2bed367880a56107667557d85f8b4d5cd4ecee671dccfb",
+      "target": "/projet/raw/raw_02.csv",
+      "staged_target": "/projet/raw/.raw_02.csv.tmp"
+    }
+  ],
+  "summary": {
+    "files": 2,
+    "bytes": 1595375,
+    "rows": 34732,
+    "valid_rows": 34297,
+    "invalid_rows": 435,
+    "failure_rows": 369,
+    "machines": 12
+  },
+  "upload": {
+    "finished_at": "2026-12-23 11:39:09",
+    "ok": true,
+    "files": 2,
+    "bytes": 1595375,
+    "rows": 34732,
+    "verified_sha256": true
+  }
+}

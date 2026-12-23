@@ -333,7 +333,7 @@ def upload_to_hdfs(
             )
             commit_script = (
                 f"hdfs dfs -put -f {_q(temp_dir + '/' + name)} {_q(staged_remote)} && "
-                f"hdfs dfs -mv -f {_q(staged_remote)} {_q(final_remote)} && "
+                f"hdfs dfs -mv {_q(staged_remote)} {_q(final_remote)} && "
                 f"rm -rf {_q(temp_dir)}"
             )
             _run(
