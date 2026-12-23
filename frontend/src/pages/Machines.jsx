@@ -138,7 +138,7 @@ export default function Machines() {
                   onClick={() => setSelectedId(m.machine_id)}
                   style={{
                     cursor: "pointer",
-                    background: m.machine_id === selectedId ? "#eff6ff" : undefined,
+                    background: m.machine_id === selectedId ? "var(--primary-soft)" : undefined,
                   }}
                 >
                   <td className="mono"><strong>{m.machine_id}</strong></td>

@@ -129,7 +129,7 @@ export default function Alerts() {
   return (
     <div className="page">
       {withoutData && (
-        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
+        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
           <strong>Aucune donnée temps réel pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez le flux puis le job Spark Structured Streaming :{" "}
@@ -246,7 +246,7 @@ export default function Alerts() {
                       <StatusBadge status={alert.severity === "critique" ? "critique" : "avertissement"}>
                         {alert.severity}
                       </StatusBadge>
-                      <span style={{ fontWeight: 500, color: "#64748b", fontSize: 12 }}>
+                      <span style={{ fontWeight: 500, color: "var(--gray-500)", fontSize: 12 }}>
                         fenêtre {fmtTime(alert.window_start)} → {fmtTime(alert.window_end)}
                       </span>
                     </div>
@@ -299,18 +299,18 @@ export default function Alerts() {
                   <tr key={state.machine_id}>
                     <td className="mono">
                       <strong>{state.machine_id}</strong>
-                      <div style={{ fontSize: 10.5, color: "#94a3b8" }}>{fmtTime(state.event_time)}</div>
+                      <div style={{ fontSize: 10.5, color: "var(--gray-400)" }}>{fmtTime(state.event_time)}</div>
                     </td>
                     <td>
                       <StatusBadge status={state.status}>{STATUS_LABEL[state.status] || state.status}</StatusBadge>
                     </td>
-                    <td className="num" style={{ fontWeight: state.temperature > 85 ? 700 : 400, color: state.temperature > 85 ? "#dc2626" : undefined }}>
+                    <td className="num" style={{ fontWeight: state.temperature > 85 ? 700 : 400, color: state.temperature > 85 ? "var(--danger)" : undefined }}>
                       {Number(state.temperature).toFixed(1)}
                     </td>
-                    <td className="num" style={{ fontWeight: state.vibration > 7 ? 700 : 400, color: state.vibration > 7 ? "#dc2626" : undefined }}>
+                    <td className="num" style={{ fontWeight: state.vibration > 7 ? 700 : 400, color: state.vibration > 7 ? "var(--danger)" : undefined }}>
                       {Number(state.vibration).toFixed(2)}
                     </td>
-                    <td className="num" style={{ fontWeight: state.pression < 3.2 ? 700 : 400, color: state.pression < 3.2 ? "#dc2626" : undefined }}>
+                    <td className="num" style={{ fontWeight: state.pression < 3.2 ? 700 : 400, color: state.pression < 3.2 ? "var(--danger)" : undefined }}>
                       {Number(state.pression).toFixed(2)}
                     </td>
                     <td>
@@ -327,7 +327,7 @@ export default function Alerts() {
                             <span className={`badge badge-${riskTone(state.prediction_probability)}`}>
                               {(state.prediction_probability * 100).toFixed(0)} %
                             </span>
-                            <span style={{ color: "#64748b" }}>{state.prediction_risk}</span>
+                            <span style={{ color: "var(--gray-500)" }}>{state.prediction_risk}</span>
                           </div>
                           <div className="progress">
                             <div
@@ -339,7 +339,7 @@ export default function Alerts() {
                           </div>
                         </div>
                       ) : (
-                        <span style={{ color: "#94a3b8", fontSize: 12 }}>—</span>
+                        <span style={{ color: "var(--gray-400)", fontSize: 12 }}>—</span>
                       )}
                     </td>
                   </tr>

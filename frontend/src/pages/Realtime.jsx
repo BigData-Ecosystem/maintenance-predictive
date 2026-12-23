@@ -141,16 +141,16 @@ export default function Realtime() {
                 <tr key={s.machine_id}>
                   <td className="mono">
                     <strong>{s.machine_id}</strong>
-                    <div style={{ fontSize: 10.5, color: "#94a3b8" }}>{fmtTime(s.event_time)}</div>
+                    <div style={{ fontSize: 10.5, color: "var(--gray-400)" }}>{fmtTime(s.event_time)}</div>
                   </td>
                   <td><StatusBadge status={s.status}>{STATUS_LABEL[s.status] || s.status}</StatusBadge></td>
-                  <td className="num" style={{ fontWeight: Number(s.temperature) > (thresholds.temperature_avg_c ?? 85) ? 700 : 400, color: Number(s.temperature) > (thresholds.temperature_avg_c ?? 85) ? "#dc2626" : undefined }}>
+                  <td className="num" style={{ fontWeight: Number(s.temperature) > (thresholds.temperature_avg_c ?? 85) ? 700 : 400, color: Number(s.temperature) > (thresholds.temperature_avg_c ?? 85) ? "var(--danger)" : undefined }}>
                     {fmtNumber(s.temperature, 1)}
                   </td>
-                  <td className="num" style={{ fontWeight: Number(s.vibration) > (thresholds.vibration_mm_s ?? 7) ? 700 : 400, color: Number(s.vibration) > (thresholds.vibration_mm_s ?? 7) ? "#dc2626" : undefined }}>
+                  <td className="num" style={{ fontWeight: Number(s.vibration) > (thresholds.vibration_mm_s ?? 7) ? 700 : 400, color: Number(s.vibration) > (thresholds.vibration_mm_s ?? 7) ? "var(--danger)" : undefined }}>
                     {fmtNumber(s.vibration, 2)}
                   </td>
-                  <td className="num" style={{ fontWeight: Number(s.pression) < (thresholds.pressure_low_bar ?? 3.2) ? 700 : 400, color: Number(s.pression) < (thresholds.pressure_low_bar ?? 3.2) ? "#dc2626" : undefined }}>
+                  <td className="num" style={{ fontWeight: Number(s.pression) < (thresholds.pressure_low_bar ?? 3.2) ? 700 : 400, color: Number(s.pression) < (thresholds.pressure_low_bar ?? 3.2) ? "var(--danger)" : undefined }}>
                     {fmtNumber(s.pression, 2)}
                   </td>
                   <td>
@@ -161,14 +161,14 @@ export default function Realtime() {
                       <div>
                         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11.5, marginBottom: 4 }}>
                           <span className={`badge badge-${riskTone(s.prediction_probability)}`}>{(Number(s.prediction_probability) * 100).toFixed(0)} %</span>
-                          <span style={{ color: "#64748b" }}>{s.prediction_risk}</span>
+                          <span style={{ color: "var(--gray-500)" }}>{s.prediction_risk}</span>
                         </div>
                         <div className="progress">
                           <div className={`progress-bar ${riskTone(s.prediction_probability) === "danger" ? "danger" : riskTone(s.prediction_probability) === "warning" ? "warning" : ""}`} style={{ width: `${Math.min(100, Number(s.prediction_probability) * 100)}%` }} />
                         </div>
                       </div>
                     ) : (
-                      <span style={{ color: "#94a3b8", fontSize: 12 }}>—</span>
+                      <span style={{ color: "var(--gray-400)", fontSize: 12 }}>—</span>
                     )}
                   </td>
                 </tr>

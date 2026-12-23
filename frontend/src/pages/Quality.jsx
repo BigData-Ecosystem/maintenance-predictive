@@ -120,7 +120,7 @@ export default function Quality() {
                         <span className="badge badge-danger">échec</span>
                       )}
                     </td>
-                    <td style={{ color: "#64748b" }}>{c.detail || ""}</td>
+                    <td style={{ color: "var(--gray-500)" }}>{c.detail || ""}</td>
                   </tr>
                 ))}
                 {!(report.checks || []).length && (

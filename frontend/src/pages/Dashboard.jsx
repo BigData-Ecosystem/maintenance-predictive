@@ -72,7 +72,7 @@ export default function Dashboard() {
           </div>
         </div>
         {error && (
-          <p className="card-subtitle" style={{ marginTop: 10, color: "#b91c1c" }}>
+          <p className="card-subtitle" style={{ marginTop: 10, color: "var(--danger-dark)" }}>
             {error} — vérifiez que le backend est démarré (docker compose up -d backend).
           </p>
         )}

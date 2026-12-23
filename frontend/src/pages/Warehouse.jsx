@@ -102,7 +102,7 @@ export default function Warehouse() {
   if (!summary.available) {
     return (
       <div className="page">
-        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
+        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
           <strong>Entrepôt non construit pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez le nettoyage (<code>make pig</code>), puis :{" "}
@@ -342,8 +342,8 @@ export default function Warehouse() {
               <pre
                 className="mono"
                 style={{
-                  background: "#0f172a",
-                  color: "#e2e8f0",
+                  background: "var(--gray-900)",
+                  color: "var(--gray-200)",
                   padding: 12,
                   borderRadius: 8,
                   overflowX: "auto",
@@ -450,7 +450,7 @@ export default function Warehouse() {
                 <img
                   src={plot.url}
                   alt={plot.title}
-                  style={{ width: "100%", borderRadius: 10, border: "1px solid #e2e8f0", display: "block" }}
+                  style={{ width: "100%", borderRadius: 10, border: "1px solid var(--gray-200)", display: "block" }}
                 />
                 <figcaption className="card-subtitle" style={{ marginTop: 6, textAlign: "center" }}>
                   {plot.title} — <code>{plot.name}</code>

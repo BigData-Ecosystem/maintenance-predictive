@@ -87,7 +87,7 @@ export default function Benchmark() {
   if (!benchmark.formats?.length) {
     return (
       <div className="page">
-        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
+        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
           <strong>Benchmark non exécuté pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez <code>make warehouse</code> puis <code>make bench</code> (ou{" "}
@@ -327,7 +327,7 @@ export default function Benchmark() {
                 <img
                   src={plot.url}
                   alt={plot.title}
-                  style={{ width: "100%", borderRadius: 10, border: "1px solid #e2e8f0", display: "block" }}
+                  style={{ width: "100%", borderRadius: 10, border: "1px solid var(--gray-200)", display: "block" }}
                 />
                 <figcaption className="card-subtitle" style={{ marginTop: 6, textAlign: "center" }}>
                   {plot.title} — <code>{plot.name}</code>

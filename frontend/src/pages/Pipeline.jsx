@@ -133,7 +133,7 @@ export default function Pipeline() {
                     <td><strong>{step.name}</strong></td>
                     <td><span className="badge badge-neutral">{step.tool}</span></td>
                     <td className="mono">{step.owner}</td>
-                    <td style={{ color: "#64748b" }}>{step.detail}</td>
+                    <td style={{ color: "var(--gray-500)" }}>{step.detail}</td>
                   </tr>
                 ))}
               </tbody>

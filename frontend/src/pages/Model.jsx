@@ -118,7 +118,7 @@ export default function Model() {
                     <td className="mono"><strong>{d.name}</strong></td>
                     <td>{d.sensor}</td>
                     <td>{d.stat}</td>
-                    <td style={{ color: "#64748b", fontSize: 12 }}>{d.definition}</td>
+                    <td style={{ color: "var(--gray-500)", fontSize: 12 }}>{d.definition}</td>
                   </tr>
                 ))}
               </tbody>
@@ -224,7 +224,7 @@ export default function Model() {
                       <td>
                         <StatusBadge status={c.ok ? "ok" : "échec"}>{c.ok ? "ok" : "échec"}</StatusBadge>
                       </td>
-                      <td style={{ color: "#64748b" }}>{c.detail || ""}</td>
+                      <td style={{ color: "var(--gray-500)" }}>{c.detail || ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -257,7 +257,7 @@ export default function Model() {
                     <td>
                       <StatusBadge status={c.ok ? "ok" : "échec"}>{c.ok ? "ok" : "échec"}</StatusBadge>
                     </td>
-                    <td style={{ color: "#64748b" }}>{c.detail || ""}</td>
+                    <td style={{ color: "var(--gray-500)" }}>{c.detail || ""}</td>
                   </tr>
                 ))}
               </tbody>
