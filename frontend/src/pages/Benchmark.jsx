@@ -106,28 +106,28 @@ export default function Benchmark() {
           label="Lignes benchmarkées"
           value={fmtNumber(dataset.rows)}
           hint={`${fmtNumber(dataset.machines)} machines · ${(dataset.days || []).join(", ")} · filtre dt=${dataset.filtered_dt}`}
-          icon="▤"
+          icon="fa-th-large"
         />
         <StatCard
           label="Répétitions"
           value={fmtNumber(benchmark.runs)}
           hint="Mesures après warm-up, médiane retenue"
           tone="purple"
-          icon="⇄"
+          icon="fa-exchange-alt"
         />
         <StatCard
           label="Résultats cohérents"
           value={benchmark.consistent_results ? "Oui" : "Non"}
           hint={`full=${fmtNumber(consistency.full_measures?.[0])} · jour=${fmtNumber(consistency.day_measures?.[0])}`}
           tone={benchmark.consistent_results ? "success" : "danger"}
-          icon="✓"
+          icon="fa-check-circle"
         />
         <StatCard
           label="Durée du run"
           value={`${fmtNumber(benchmark.benchmark_seconds, 1)} s`}
           hint={`validation benchmark_validation.json ${benchmark.valid ? "13/13" : "—"}`}
           tone="warning"
-          icon="⏱"
+          icon="fa-stopwatch"
         />
       </div>
 

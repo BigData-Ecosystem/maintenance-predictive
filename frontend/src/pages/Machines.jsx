@@ -76,10 +76,10 @@ export default function Machines() {
   return (
     <div className="page">
       <div className="grid grid-4">
-        <StatCard label="Machines suivies" value={fmtNumber(summary.machines ?? payload.total)} hint="Agrégats MapReduce par machine et par jour" icon="⚙" />
-        <StatCard label="Lignes en panne" value={fmtNumber(summary.panne_rows)} hint="Somme des panne_count sur les machines filtrées" tone="danger" icon="⚠" />
-        <StatCard label="Température max" value={summary.max_temp != null ? `${Number(summary.max_temp).toFixed(1)} °C` : "—"} hint="Pic journalier observé" tone="warning" icon="🌡" />
-        <StatCard label="Vibration max" value={summary.max_vibration != null ? `${Number(summary.max_vibration).toFixed(2)} mm/s` : "—"} hint={`${summary.critical || 0} machine(s) critique(s)`} tone="purple" icon="◉" />
+        <StatCard label="Machines suivies" value={fmtNumber(summary.machines ?? payload.total)} hint="Agrégats MapReduce par machine et par jour" icon="fa-cogs" />
+        <StatCard label="Lignes en panne" value={fmtNumber(summary.panne_rows)} hint="Somme des panne_count sur les machines filtrées" tone="danger" icon="fa-exclamation-triangle" />
+        <StatCard label="Température max" value={summary.max_temp != null ? `${Number(summary.max_temp).toFixed(1)} °C` : "—"} hint="Pic journalier observé" tone="warning" icon="fa-thermometer-half" />
+        <StatCard label="Vibration max" value={summary.max_vibration != null ? `${Number(summary.max_vibration).toFixed(2)} mm/s` : "—"} hint={`${summary.critical || 0} machine(s) critique(s)`} tone="purple" icon="fa-wave-square" />
       </div>
 
       <div className="card">
@@ -168,9 +168,9 @@ export default function Machines() {
         <>
           <div className="grid grid-4">
             <StatCard label={`Machine ${selected.machine_id}`} value={<StatusBadge status={selected.status}>{selected.status}</StatusBadge>} hint={`Score de risque ${selected.risk_score}/100`} tone={selected.status === "critique" ? "danger" : selected.status === "surveillance" ? "warning" : "success"} />
-            <StatCard label="Température moyenne" value={`${selected.temp_mean.toFixed(1)} °C`} hint={`min ${selected.temp_min} · max ${selected.temp_max} °C`} icon="🌡" />
-            <StatCard label="Vibration moyenne" value={`${selected.vib_mean.toFixed(2)} mm/s`} hint={`min ${selected.vib_min} · max ${selected.vib_max} mm/s`} tone="purple" icon="◉" />
-            <StatCard label="Pression moyenne" value={`${selected.pressure_mean.toFixed(2)} bar`} hint={`min ${selected.pressure_min} · max ${selected.pressure_max} bar`} tone="warning" icon="▽" />
+            <StatCard label="Température moyenne" value={`${selected.temp_mean.toFixed(1)} °C`} hint={`min ${selected.temp_min} · max ${selected.temp_max} °C`} icon="fa-thermometer-half" />
+            <StatCard label="Vibration moyenne" value={`${selected.vib_mean.toFixed(2)} mm/s`} hint={`min ${selected.vib_min} · max ${selected.vib_max} mm/s`} tone="purple" icon="fa-wave-square" />
+            <StatCard label="Pression moyenne" value={`${selected.pressure_mean.toFixed(2)} bar`} hint={`min ${selected.pressure_min} · max ${selected.pressure_max} bar`} tone="warning" icon="fa-caret-square-down" />
           </div>
 
           <div className="grid grid-2">

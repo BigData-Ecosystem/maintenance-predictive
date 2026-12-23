@@ -146,7 +146,7 @@ export default function Alerts() {
           value={fmtNumber(summary.total_alerts ?? (data.alerts || []).length)}
           hint={`Fenêtres glissantes 5 min / pas 1 min · watermark ${thresholds.watermark_minutes ?? 10} min`}
           tone="warning"
-          icon="◉"
+          icon="fa-bell"
         />
         <StatCard
           label="Alertes critiques"
@@ -157,7 +157,7 @@ export default function Alerts() {
               : "Panne ou seuils fortement dépassés"
           }
           tone="danger"
-          icon="⚠"
+          icon="fa-exclamation-triangle"
         />
         <StatCard
           label="Machines suivies"
@@ -166,14 +166,14 @@ export default function Alerts() {
             summary.failure_machines?.length ? ` · ${summary.failure_machines.join(", ")}` : ""
           }`}
           tone="success"
-          icon="⚙"
+          icon="fa-cogs"
         />
         <StatCard
           label="Prédictions 30 min"
           value={fmtNumber(summary.predictions)}
           hint={`${fmtNumber(summary.high_risk_predictions)} à risque élevé (probabilité ≥ 0,7)`}
           tone="purple"
-          icon="◬"
+          icon="fa-chart-line"
         />
       </div>
 

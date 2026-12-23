@@ -128,28 +128,28 @@ export default function Warehouse() {
           value={fmtNumber(totals.measures)}
           hint={`${fmtNumber(totals.machines)} machines · ${fmtNumber(totals.days)} jour(s) · ${fmtNumber(totals.partitions)} partition(s) dt`}
           tone="success"
-          icon="▤"
+          icon="fa-th-large"
         />
         <StatCard
           label="Mesures en panne"
           value={fmtNumber(totals.failure_measures)}
           hint="Table Parquet partitionnée clean_parquet"
           tone="danger"
-          icon="⚠"
+          icon="fa-exclamation-triangle"
         />
         <StatCard
           label="Compression CSV → Parquet"
           value={`×${Number(storage.compression_ratio_parquet_vs_csv || 0).toFixed(2)}`}
           hint={`${fmtBytes(storage.clean_csv_bytes)} → ${fmtBytes(storage.clean_parquet_bytes)}`}
           tone="purple"
-          icon="◈"
+          icon="fa-gem"
         />
         <StatCard
           label="Requêtes SQL exécutées"
           value={fmtNumber(summary.queries?.length || 0)}
           hint="Hive / Spark SQL sur clean_parquet et machine_daily"
           tone="warning"
-          icon="⌘"
+          icon="fa-terminal"
         />
       </div>
 

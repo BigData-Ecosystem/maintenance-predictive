@@ -62,28 +62,28 @@ export default function Model() {
           value={manifest.schema ? "Présent" : "—"}
           hint={`${manifest.model?.type || "—"} · ${manifest.model?.kind || "—"}`}
           tone="success"
-          icon="▣"
+          icon="fa-cubes"
         />
         <StatCard
           label="Validation du contrat"
           value={validation.valid ? "Valide" : "Invalide"}
           hint={`${validation.checks_passed}/${validation.checks_total} contrôles`}
           tone={validation.valid ? "success" : "danger"}
-          icon="✓"
+          icon="fa-check-circle"
         />
         <StatCard
           label="Parité offline / streaming"
           value={parity.valid ? "Identique" : "Écart détecté"}
           hint={`${fmtNumber(comparison.windows_offline)} fenêtres · écart max ${comparison.max_abs_diff ?? "—"}`}
           tone={parity.valid ? "success" : "danger"}
-          icon="⇄"
+          icon="fa-exchange-alt"
         />
         <StatCard
           label="Seuil de déploiement"
           value={fmtNumber(deployment.default_threshold, 1)}
           hint={`Fenêtre ${deployment.feature_window} · pas ${deployment.feature_slide} · min_count ${contract.min_count}`}
           tone="purple"
-          icon="◬"
+          icon="fa-chart-line"
         />
       </div>
 

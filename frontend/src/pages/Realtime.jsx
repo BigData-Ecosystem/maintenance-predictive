@@ -76,28 +76,28 @@ export default function Realtime() {
           value={fmtNumber(summary.live_machines ?? states.length)}
           hint={`${fmtNumber(statusCounts.panne ?? 0)} en panne · ${fmtNumber(statusCounts.alerte ?? 0)} en alerte`}
           tone="success"
-          icon="⚙"
+          icon="fa-cogs"
         />
         <StatCard
           label="Alertes fenêtres 5 min"
           value={fmtNumber(summary.total_alerts)}
           hint={`${fmtNumber(summary.critical_alerts)} critiques · ${fmtNumber(summary.warning_alerts)} avertissements`}
           tone="warning"
-          icon="◉"
+          icon="fa-bell"
         />
         <StatCard
           label="Prédictions en flux"
           value={fmtNumber(summary.predictions ?? filteredPredictions.length)}
           hint={`${fmtNumber(summary.high_risk_predictions)} à risque élevé (≥ 0,7)`}
           tone="purple"
-          icon="◬"
+          icon="fa-chart-line"
         />
         <StatCard
           label="Watermark"
           value={`${fmtNumber(thresholds.watermark_minutes)} min`}
           hint={`Fenêtre alertes ${fmtNumber(thresholds.alert_window_minutes)} min / pas ${fmtNumber(thresholds.alert_slide_minutes)} min`}
           tone="info"
-          icon="⏱"
+          icon="fa-stopwatch"
         />
       </div>
 

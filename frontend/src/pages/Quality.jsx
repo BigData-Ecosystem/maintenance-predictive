@@ -55,27 +55,27 @@ export default function Quality() {
           value={report.valid ? "Valide" : "Invalide"}
           hint={`${report.checks_passed}/${report.checks_total} contrôles · ${report.checks_skipped || 0} ignoré(s)`}
           tone={report.valid ? "success" : "danger"}
-          icon="✓"
+          icon="fa-check-circle"
         />
         <StatCard
           label="Lignes auditées"
           value={fmtNumber(raw.rows ?? gen.rows_total)}
           hint={`${fmtNumber(raw.machines ?? gen.machines)} machines · ${fmtNumber(raw.dates ?? gen.days)} jour(s) · ${fmtNumber(raw.files ?? 0)} fichiers`}
-          icon="▤"
+          icon="fa-th-large"
         />
         <StatCard
           label="Calibration générateur"
           value={calibration.calibrated ? "Calibrée" : "—"}
           hint={calChecks.length ? `${calChecks.length} contrôles · ${calChecks.filter((c) => c.ok).length} conformes` : "Non disponible"}
           tone={calibration.calibrated ? "success" : "warning"}
-          icon="◈"
+          icon="fa-gem"
         />
         <StatCard
           label="Ingestion HDFS"
           value={ingest.ready ? "Prête" : "—"}
           hint={`${fmtNumber(ingest.files ?? 0)} fichier(s) · ${fmtNumber(ingest.rows ?? 0)} lignes · SHA-256 ${ingest.rows_contract_ok ? "vérifié" : "—"}`}
           tone={ingest.ready ? "success" : "warning"}
-          icon="⬆"
+          icon="fa-upload"
         />
       </div>
 

@@ -83,28 +83,28 @@ export default function Dashboard() {
           label="Lignes générées"
           value={fmtNumber(gen.rows_total)}
           hint={`${fmtNumber(gen.machines)} machines · ${fmtNumber(gen.days)} jour(s) · intervalle ${gen.interval_seconds} s`}
-          icon="▤"
+          icon="fa-th-large"
         />
         <StatCard
           label="Pannes simulées"
           value={fmtNumber(gen.failure_events)}
           hint={`${fmtNumber(gen.positive_panne_rows)} lignes en panne (${fmtPercent(gen.positive_panne_rows && gen.rows_total ? gen.positive_panne_rows / gen.rows_total : 0, 2)})`}
           tone="danger"
-          icon="⚠"
+          icon="fa-exclamation-triangle"
         />
         <StatCard
           label="Lignes propres (Pig)"
           value={fmtNumber(cleaning.clean_rows)}
           hint={`${fmtPercent(cleanRate, 1)} conservées sur ${fmtNumber(cleaning.raw_rows)}`}
           tone="success"
-          icon="✓"
+          icon="fa-check-circle"
         />
         <StatCard
           label="AUC ROC (MLlib)"
           value={Number(metrics.auc_roc ?? 0).toFixed(3)}
           hint={`${fmtNumber(stats.machine_days ?? stats.total_machine_days)} machine-jours · ${fmtNumber(alerts.total_alerts)} alertes temps réel`}
           tone="purple"
-          icon="◬"
+          icon="fa-chart-line"
         />
       </div>
 

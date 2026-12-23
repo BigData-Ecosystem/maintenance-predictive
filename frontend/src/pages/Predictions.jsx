@@ -126,28 +126,28 @@ export default function Predictions() {
           value={metrics.auc_roc != null ? Number(metrics.auc_roc).toFixed(3) : "—"}
           hint="Random Forest pondéré · split temporel"
           tone="success"
-          icon="◬"
+          icon="fa-chart-line"
         />
         <StatCard
           label="AUC PR"
           value={metrics.auc_pr != null ? Number(metrics.auc_pr).toFixed(3) : "—"}
           hint="Sensible au déséquilibre (classe panne rare)"
           tone="purple"
-          icon="◎"
+          icon="fa-dot-circle"
         />
         <StatCard
           label="Rappel (seuil 0,5)"
           value={fmtPct(metrics.recall)}
           hint={`Précision ${fmtPct(metrics.precision)} · F1 ${metrics.f1 != null ? Number(metrics.f1).toFixed(3) : "—"}`}
           tone="warning"
-          icon="⚑"
+          icon="fa-flag"
         />
         <StatCard
           label="Exactitude"
           value={fmtPct(metrics.accuracy)}
           hint={`${fmtNumber(dataset.test_rows)} fenêtres de test · ${fmtNumber(dataset.test_positives)} pannes`}
           tone="success"
-          icon="✓"
+          icon="fa-check-circle"
         />
       </div>
 
