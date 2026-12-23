@@ -36,10 +36,10 @@ Le DDL Hive est dans `warehouse/hive_ddl.sql` (base `maintenance`, tables
 | `warehouse/queries.sql` | 6 requêtes nommées avec métadonnées `-- @name/@title/@description` |
 | `warehouse/contract.py` | contrat pur Python du résumé : normalisation des totaux/partitions/tables, validation logique, vue API |
 | `warehouse/common.py` | helpers purs Python : parsing des requêtes nommées, sérialisation JSON, tailles |
-| `warehouse/build_warehouse.py` | job Spark : écrit `data/warehouse/parquet/...` et les artefacts `warehouse_summary.json`, `queries_results.json` |
+| `warehouse/build_warehouse.py` | job Spark : écrit `data/warehouse/parquet/...`, `warehouse_summary.json`, `queries_results.json` et `warehouse_build_validation.json` (15 contrôles résumé/requêtes + 7 contrôles de présence/entête PAR1 des partitions, code retour 3 si invalide) |
 | `warehouse/benchmark.py` | job Spark : compare CSV, Parquet non partitionné et Parquet partitionné → `benchmark.json` |
-| `warehouse/plot_results.py` | graphiques PNG (matplotlib, sans Spark) → `data/artifacts/plots/` |
-| `deploy/scripts/run_warehouse.sh` | lance `build_warehouse.py` dans l'image `spark-jobs` (compose ou `docker run`) |
+| `warehouse/plot_results.py` | helpers purs de synthèse/validation du benchmark et validation du dossier de graphiques ; graphiques PNG (matplotlib importé paresseusement, sans Spark) → `data/artifacts/plots/` |
+| `deploy/scripts/run_warehouse.sh` | lance `build_warehouse.py` puis `validate.py` dans l'image `spark-jobs` (compose ou `docker run`) et propage le code d'échec |
 | `deploy/scripts/run_benchmark.sh` | lance `benchmark.py` puis `plot_results.py` |
 | `data/artifacts/warehouse_summary.json` | totaux, partitions, tables, tailles, compression, résumé requêtes |
 | `data/artifacts/queries_results.json` | colonnes, lignes, SQL et temps d'exécution des 6 requêtes |
@@ -116,8 +116,8 @@ chargé le CSV nettoyé dans HDFS ; les scripts basculent automatiquement entre
 - `GET /api/warehouse/summary` : totaux, tables, partitions, stockage, résumé requêtes, contrat de schéma et bloc `validation` (`valid`, `checks`, `issues`). Les totaux dérivables sont recalculés depuis les partitions si absents.
 - `GET /api/warehouse/contract` : description statique du contrat (`partition_key`, tables requises, colonnes, champs de totaux).
 - `GET /api/warehouse/queries?name=daily_overview` : résultats et SQL des requêtes.
-- `GET /api/warehouse/benchmark` : latences, tailles, speedups, checksums.
-- `GET /api/warehouse/plots` et `GET /api/warehouse/plots/<fichier>.png` : figures PNG.
+- `GET /api/warehouse/benchmark` : latences, tailles, speedups, checksums, `summary` normalisé, `series` prêtes au graphique et `validation`.
+- `GET /api/warehouse/plots` et `GET /api/warehouse/plots/<fichier>.png` : figures PNG, validation des PNG et de `plots_meta.json`.
 - Page React `Warehouse` : cartes de synthèse, tables/partitions, graphiques de
   latence et de stockage, onglets de requêtes avec SQL repliable, galerie PNG.
 

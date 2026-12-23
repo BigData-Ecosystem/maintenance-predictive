@@ -1,0 +1,328 @@
+{
+  "schema": "maintenance-predictive.quality-audit/v1",
+  "generated_at": "2026-12-23 10:50:32",
+  "mode": "sample",
+  "engine": "local",
+  "valid": true,
+  "checks_total": 21,
+  "checks_passed": 21,
+  "checks_skipped": 2,
+  "checks": [
+    {
+      "name": "summary.present",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "generator_summary.json"
+    },
+    {
+      "name": "summary.schema",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "schema=['machine_id', 'event_time', 'temperature', 'vibration', 'pression', 'panne']"
+    },
+    {
+      "name": "summary.volume_declared",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "rows=34732 machines=12 days=2"
+    },
+    {
+      "name": "summary.files_count",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "files=2 days=2"
+    },
+    {
+      "name": "summary.files_rows_sum",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "sum_files=34732 rows_total=34732"
+    },
+    {
+      "name": "summary.rows_at_least_expected",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "rows_total=34732 expected_base_rows=34560"
+    },
+    {
+      "name": "summary.failure_counts",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "failure_events=12 positive_panne_rows=1055"
+    },
+    {
+      "name": "summary.files_dates",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "dates=['2026-12-22', '2026-12-23'] days=2"
+    },
+    {
+      "name": "summary.calibration",
+      "ok": true,
+      "status": "skipped",
+      "skipped": true,
+      "detail": "calibration absente du résumé (ancien artefact) — contrôle ignoré"
+    },
+    {
+      "name": "summary.file_bytes",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "2 fichier(s) vérifié(s)"
+    },
+    {
+      "name": "summary.file_sha256",
+      "ok": true,
+      "status": "skipped",
+      "skipped": true,
+      "detail": "sha256 absents du résumé (ancien artefact) — contrôle ignoré"
+    },
+    {
+      "name": "summary.file_rows",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "lignes conformes"
+    },
+    {
+      "name": "raw.present",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "files=2 rows=34732"
+    },
+    {
+      "name": "raw.rows_match_summary",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "raw_rows=34732 summary_rows=34732"
+    },
+    {
+      "name": "raw.schema",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "headers_ok=True malformed_rows=0"
+    },
+    {
+      "name": "raw.machine_ids",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "invalid=0 observed=12 expected=12"
+    },
+    {
+      "name": "raw.timestamps",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "invalid=0 missing=15 dates=['2026-12-22', '2026-12-23']"
+    },
+    {
+      "name": "raw.value_bounds",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "out_of_bounds={'temperature': 0, 'vibration': 0, 'pression': 0} invalid_numeric={'temperature': 0, 'vibration': 0, 'pression': 0}"
+    },
+    {
+      "name": "raw.panne_labels",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "invalid_panne=0 failure_rows=1055 expected=1055"
+    },
+    {
+      "name": "raw.duplicate_rate",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "observed=167 (0.0048) injected=172 limite=0.0200"
+    },
+    {
+      "name": "raw.missing_rate",
+      "ok": true,
+      "status": "ok",
+      "skipped": false,
+      "detail": "observed=438 injected=438 limite=715"
+    }
+  ],
+  "failed": [],
+  "issues": [],
+  "summary": {
+    "mode": "sample",
+    "schema": [
+      "machine_id",
+      "event_time",
+      "temperature",
+      "vibration",
+      "pression",
+      "panne"
+    ],
+    "source_dataset": "ziya07/smart-manufacturing-iot-cloud-monitoring-dataset",
+    "machines": 12,
+    "days": 2,
+    "interval_seconds": 60,
+    "start_time": "2026-12-22 00:00:00",
+    "expected_base_rows": 34560,
+    "rows_total": 34732,
+    "target_full_rows": 12096000,
+    "failure_events": 12,
+    "positive_panne_rows": 1055,
+    "duplicates_injected": 172,
+    "missing_cells_injected": 438,
+    "duplicate_rate": 0.005,
+    "missing_rate": 0.004,
+    "failure_rate_per_machine_day": 0.15,
+    "ensure_failures": true,
+    "seed": 42,
+    "generation_seconds": 0.19,
+    "files": {
+      "raw_01.csv": {
+        "rows_including_duplicates": 17366,
+        "bytes": 797682,
+        "date": "2026-12-22"
+      },
+      "raw_02.csv": {
+        "rows_including_duplicates": 17366,
+        "bytes": 797697,
+        "date": "2026-12-23"
+      }
+    },
+    "calibration_present": false,
+    "calibration_calibrated": false,
+    "has_calibration": false,
+    "has_file_sha256": false
+  },
+  "raw": {
+    "files": 2,
+    "rows": 34732,
+    "bytes": 1595379,
+    "duplicates": 167,
+    "missing_cells": 438,
+    "missing_sensor_cells": 423,
+    "missing_event_time": 15,
+    "missing_panne": 0,
+    "invalid_machine_id": 0,
+    "invalid_event_time": 0,
+    "out_of_bounds": {
+      "temperature": 0,
+      "vibration": 0,
+      "pression": 0
+    },
+    "invalid_numeric": {
+      "temperature": 0,
+      "vibration": 0,
+      "pression": 0
+    },
+    "invalid_panne": 0,
+    "malformed_rows": 0,
+    "failure_rows": 1055,
+    "machines": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M008",
+      "M009",
+      "M010",
+      "M011",
+      "M012"
+    ],
+    "dates": [
+      "2026-12-22",
+      "2026-12-23"
+    ],
+    "out_of_bounds_total": 0,
+    "invalid_numeric_total": 0,
+    "duplicate_rate": 0.004808,
+    "missing_rate": 0.012611,
+    "machines_count": 12,
+    "dates_count": 2,
+    "engine": "local",
+    "per_file": [
+      {
+        "name": "raw_01.csv",
+        "rows": 17366,
+        "bytes": 797682,
+        "duplicates": 82,
+        "missing_cells": 205,
+        "missing_sensor_cells": 196,
+        "missing_event_time": 9,
+        "invalid_machine_id": 0,
+        "invalid_event_time": 0,
+        "out_of_bounds": {
+          "temperature": 0,
+          "vibration": 0,
+          "pression": 0
+        },
+        "invalid_numeric": {
+          "temperature": 0,
+          "vibration": 0,
+          "pression": 0
+        },
+        "invalid_panne": 0,
+        "failure_rows": 101,
+        "header_ok": true,
+        "malformed_rows": 0,
+        "sha256": "4ef59639b979111b063f0c631e6c161106a8b9b38f11445131b9af4a1afdd642"
+      },
+      {
+        "name": "raw_02.csv",
+        "rows": 17366,
+        "bytes": 797697,
+        "duplicates": 85,
+        "missing_cells": 233,
+        "missing_sensor_cells": 227,
+        "missing_event_time": 6,
+        "invalid_machine_id": 0,
+        "invalid_event_time": 0,
+        "out_of_bounds": {
+          "temperature": 0,
+          "vibration": 0,
+          "pression": 0
+        },
+        "invalid_numeric": {
+          "temperature": 0,
+          "vibration": 0,
+          "pression": 0
+        },
+        "invalid_panne": 0,
+        "failure_rows": 954,
+        "header_ok": true,
+        "malformed_rows": 0,
+        "sha256": "fa7ddffa7350670102cbbf24e27579a8637613fb8cbb58d51800ef16bf44c63b"
+      }
+    ]
+  },
+  "digests": {
+    "raw_01.csv": {
+      "bytes": 797682,
+      "sha256": "4ef59639b979111b063f0c631e6c161106a8b9b38f11445131b9af4a1afdd642",
+      "rows": 17366,
+      "header_ok": true
+    },
+    "raw_02.csv": {
+      "bytes": 797697,
+      "sha256": "fa7ddffa7350670102cbbf24e27579a8637613fb8cbb58d51800ef16bf44c63b",
+      "rows": 17366,
+      "header_ok": true
+    }
+  },
+  "sources": {
+    "summary": "data/artifacts/generator_summary_sample.json",
+    "raw_dir": "data/sample/raw"
+  }
+}

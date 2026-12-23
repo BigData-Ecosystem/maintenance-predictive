@@ -64,14 +64,15 @@ Variables les plus importantes : `temperature_max_30m` (30 %),
 
 | Fichier | Rôle |
 |---|---|
-| `ml/features.py` | lecture CSV propre, fenêtres 30 min, label 30 min, pondération, split temporel |
+| `ml/features.py` | contrat de features partagé (pur Python) : définitions, vecteur, label 30 min, split/anti-fuite, poids de classes, validation de manifeste ; lecture CSV propre, fenêtres 30 min, pondération et split temporel Spark |
 | `ml/spark_ml.py` | job Spark MLlib : Pipeline (VectorAssembler + RandomForest), évaluation, artefacts |
 | `ml/score_batch.py` | scoring batch hors-ligne avec le PipelineModel sauvegardé (helpers purs + entrée Spark) → `batch_predictions.json`, `batch_scoring_summary.json` |
 | `ml/postprocess.py` | helpers purs Python (métriques, niveaux de risque, résumé prédictions) |
 | `data/artifacts/model_metrics.json` | métriques, seuils, importances, résumé des prédictions |
 | `data/artifacts/predictions.json` | top 200 fenêtres de test triées par probabilité (avec `actual_label`) |
 | `models/random_forest/` | PipelineModel sauvegardé (non versionné, créé par `run_ml.sh`) |
-| `backend/app/routers/naoufal.py` | `/api/model`, `/api/model/features`, `/api/predictions`, `/api/predictions/summary` |
+| `backend/app/routers/naoufal.py` | `/api/model` (+ `contract`, `manifest`, `validation`), `/api/model/features` (+ `feature_names`, `definitions`, `deployment`, `min_count`), `/api/predictions` (filtres/tri/pagination), `/api/predictions/summary` |
+| `data/artifacts/model_contract_validation.json` | rapport de validation du manifeste contre le contrat (écrit par `spark_ml.py`, 22 contrôles) |
 | `frontend/src/pages/Predictions.jsx` | tableau de bord : métriques, matrice de confusion, seuils, importances, prédictions |
 
 ## 6. Exécution
@@ -104,7 +105,12 @@ bash deploy/scripts/run_score_batch.sh
 SCORE_LIMIT=200 SCORE_THRESHOLD=0.5 bash deploy/scripts/run_score_batch.sh
 ```
 
-`score_batch.py` vérifie le contrat de features du manifeste modèle
+Le manifeste `model_manifest.json` inclut le bloc `feature_contract` et
+`deployment`. `validate_model_contract(manifest, metrics)` vérifie le schéma, les
+12 features exactes, la fenêtre 30 min / pas 1 min, le label 30 min, le split
+sans fuite, les poids de classes et la cohérence des métriques ; `spark_ml.py`
+écrit `model_contract_validation.json` et renvoie le code 3 si le contrat est
+invalide. `score_batch.py` vérifie le contrat de features du manifeste modèle
 (`model_manifest.json`), écrit `batch_predictions.json` trié par probabilité et
 `batch_scoring_summary.json` (comptes par niveau de risque, positifs prédits,
 matrice de confusion si `actual_label` est présent).

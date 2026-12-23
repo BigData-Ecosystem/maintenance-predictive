@@ -43,8 +43,10 @@ from features import (  # noqa: E402
     LABEL_HORIZON_SECONDS,
     add_weights,
     build_feature_dataset,
+    feature_contract,
     read_clean_csv,
     temporal_split,
+    validate_model_contract,
 )
 from model_manifest import write_model_manifest  # noqa: E402
 from postprocess import classification_metrics, risk_level, summarize_predictions  # noqa: E402
@@ -295,6 +297,24 @@ def main() -> int:
     print(
         f"[ml] manifeste modèle persisté: {manifest_path} "
         f"(model={manifest['model']['kind']}, features={manifest['feature_contract']['feature_count']})",
+        flush=True,
+    )
+    validation = validate_model_contract(manifest, metrics)
+    (artifacts_dir / "model_contract_validation.json").write_text(
+        json.dumps(validation, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    if not validation["valid"]:
+        print(
+            f"[ml] ERREUR: contrat de features invalide ({len(validation['issues'])} problème(s))",
+            file=sys.stderr,
+        )
+        for issue in validation["issues"]:
+            print(f"[ml]   - {issue}", file=sys.stderr)
+        spark.stop()
+        return 3
+    print(
+        f"[ml] contrat validé: {validation['checks_passed']}/{validation['checks_total']} contrôles "
+        f"· contrat={feature_contract()['schema']}",
         flush=True,
     )
     print(

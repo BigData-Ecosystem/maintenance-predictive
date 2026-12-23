@@ -34,6 +34,24 @@ Chaque résumé inclut un bloc `calibration` (moyennes normales/pannes, deltas d
 dégradation, `calibrated` booléen, statistiques par jour) et l'empreinte SHA-256
 de chaque fichier écrit.
 
+## Audit de qualité (Naoufal — slice V1)
+```bash
+# Moteur local (Python seul) ou spark (dans l'image spark-jobs)
+python3 generator/quality_audit.py --input data/sample/raw \
+  --summary data/artifacts/generator_summary_sample.json \
+  --output data/artifacts/quality_audit.json --engine local
+
+# Dans Docker (défaut spark) : make quality-audit
+bash deploy/scripts/run_quality_audit.sh
+```
+L'audit réconcilie le résumé générateur (`rows`, fichiers, dates, calibration),
+les CSV bruts (schéma, identifiants machines, bornes capteurs, timestamps,
+doublons, cellules manquantes) et les empreintes SHA-256 par fichier. Les
+contrôles sont observables dans `data/artifacts/quality_audit.json` et exposés
+par `/api/quality` dans le bloc `report` (les clés brutes `audit` et
+`warehouse_validation` restent inchangées). Sur les anciens résumés sans
+`calibration`/`sha256`, ces contrôles sont marqués `skipped`, pas en échec.
+
 ## Flux en direct
 ```bash
 python3 generator/stream.py --output data/stream --machines 5 --steps 120 \

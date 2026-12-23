@@ -33,6 +33,13 @@ INNER='
       --warehouse "$WAREHOUSE_DIR" \
       --artifacts "$WAREHOUSE_ARTIFACTS" \
       --queries "$WAREHOUSE_QUERIES" || status=$?
+    if [ "$status" -eq 0 ]; then
+      python3 /app/warehouse/validate.py \
+        --artifacts "$WAREHOUSE_ARTIFACTS" \
+        --warehouse "$WAREHOUSE_DIR" \
+        --ddl /app/warehouse/hive_ddl.sql \
+        --output "$WAREHOUSE_ARTIFACTS/warehouse_validation.json" || status=$?
+    fi
     chown -R "${HOST_UID}:${HOST_GID}" "$WAREHOUSE_DIR" "$WAREHOUSE_ARTIFACTS" 2>/dev/null || true
     exit "$status"
 '
