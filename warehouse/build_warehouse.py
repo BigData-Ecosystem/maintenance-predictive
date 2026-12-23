@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import json_safe_value, parse_sql_queries  # noqa: E402
+from common import parse_sql_queries, run_named_queries  # noqa: E402
 
 from pyspark.sql import DataFrame, SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
@@ -177,29 +177,14 @@ def main() -> int:
         for r in clean.groupBy("dt").agg(F.count("*").alias("measures")).orderBy("dt").collect()
     ]
 
-    query_results = []
     print(f"[warehouse] exécution des {len(queries)} requêtes…", flush=True)
-    for q in queries:
-        tq = time.perf_counter()
-        df = spark.sql(q["sql"])
-        rows = df.collect()
-        elapsed_ms = round((time.perf_counter() - tq) * 1000, 1)
-        columns = list(df.columns)
-        data = [[json_safe_value(row[c]) for c in columns] for row in rows[:200]]
-        query_results.append(
-            {
-                "name": q["name"],
-                "title": q["title"],
-                "description": q["description"],
-                "columns": columns,
-                "rows": data,
-                "row_count": len(rows),
-                "returned_rows": len(data),
-                "elapsed_ms": elapsed_ms,
-                "sql": q["sql"],
-            }
+    query_results = run_named_queries(spark, queries, max_rows=200)
+    for result in query_results:
+        print(
+            f"[warehouse]   - {result['name']}: {result['row_count']} ligne(s) "
+            f"en {result['elapsed_ms']} ms",
+            flush=True,
         )
-        print(f"[warehouse]   - {q['name']}: {len(rows)} ligne(s) en {elapsed_ms} ms", flush=True)
 
     clean_bytes = local_path_size(args.input)
     parquet_bytes = dir_size(clean_path)

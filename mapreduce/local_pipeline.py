@@ -45,13 +45,16 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     def is_header(r):
         return str(r.get("machine_id")) == "machine_id"
 
-    # emulate Pig: drop header, null or malformed identifiers/time
+    # Emulate pig/clean.pig exactly: drop header, null/malformed ids and times
+    mid = df["machine_id"].astype("string")
+    evt = df["event_time"].astype("string")
     not_header = df[
         df["machine_id"].notna()
-        & (df["machine_id"].astype(str) != "machine_id")
-        & (df["machine_id"].astype(str).str.len() >= 2)
+        & (mid != "machine_id")
+        & mid.str.match(r"^M[0-9]+$")
         & df["event_time"].notna()
-        & (df["event_time"].astype(str).str.len() >= 19)
+        & (evt.str.len() >= 19)
+        & evt.str.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}")
     ].copy()
     for c in ["temperature", "vibration", "pression", "panne"]:
         not_header[c] = pd.to_numeric(not_header[c], errors="coerce")
