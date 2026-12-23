@@ -30,9 +30,10 @@ Fonts load from the approved Google Fonts stylesheet (`Instrument Serif`,
 | White matrix cell     | Peer slice in that area                                                                                     |
 
 Every member has exactly **1 primary + 4 peer slices** and touches all five
-areas. Every area has exactly **1 primary + 4 peers**. Frontend work is
-deliberately excluded for now and will be sliced across all five members later,
-not assigned to a single frontend lead.
+areas. Every area has exactly **1 primary + 4 peers**. Frontend work is sliced
+across all five members with the same equal pattern — see
+`frontend-role-map.md` (11 views, 1 primary page + 1 secondary page + 1 dashboard
+section + 1 shared component per member; app shell kept as a shared kernel).
 
 ## Allocation at a glance
 
