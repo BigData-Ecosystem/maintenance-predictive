@@ -102,7 +102,7 @@ export default function Warehouse() {
   if (!summary.available) {
     return (
       <div className="page">
-        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
+        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
           <strong>Entrepôt non construit pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez le nettoyage (<code>make pig</code>), puis :{" "}
@@ -128,28 +128,28 @@ export default function Warehouse() {
           value={fmtNumber(totals.measures)}
           hint={`${fmtNumber(totals.machines)} machines · ${fmtNumber(totals.days)} jour(s) · ${fmtNumber(totals.partitions)} partition(s) dt`}
           tone="success"
-          icon="fa-th-large"
+          icon="▤"
         />
         <StatCard
           label="Mesures en panne"
           value={fmtNumber(totals.failure_measures)}
           hint="Table Parquet partitionnée clean_parquet"
           tone="danger"
-          icon="fa-exclamation-triangle"
+          icon="⚠"
         />
         <StatCard
           label="Compression CSV → Parquet"
           value={`×${Number(storage.compression_ratio_parquet_vs_csv || 0).toFixed(2)}`}
           hint={`${fmtBytes(storage.clean_csv_bytes)} → ${fmtBytes(storage.clean_parquet_bytes)}`}
           tone="purple"
-          icon="fa-gem"
+          icon="◈"
         />
         <StatCard
           label="Requêtes SQL exécutées"
           value={fmtNumber(summary.queries?.length || 0)}
           hint="Hive / Spark SQL sur clean_parquet et machine_daily"
           tone="warning"
-          icon="fa-terminal"
+          icon="⌘"
         />
       </div>
 
@@ -342,8 +342,8 @@ export default function Warehouse() {
               <pre
                 className="mono"
                 style={{
-                  background: "var(--gray-900)",
-                  color: "var(--gray-200)",
+                  background: "#0f172a",
+                  color: "#e2e8f0",
                   padding: 12,
                   borderRadius: 8,
                   overflowX: "auto",
@@ -450,7 +450,7 @@ export default function Warehouse() {
                 <img
                   src={plot.url}
                   alt={plot.title}
-                  style={{ width: "100%", borderRadius: 10, border: "1px solid var(--gray-200)", display: "block" }}
+                  style={{ width: "100%", borderRadius: 10, border: "1px solid #e2e8f0", display: "block" }}
                 />
                 <figcaption className="card-subtitle" style={{ marginTop: 6, textAlign: "center" }}>
                   {plot.title} — <code>{plot.name}</code>

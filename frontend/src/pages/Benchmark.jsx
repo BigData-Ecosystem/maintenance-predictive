@@ -87,7 +87,7 @@ export default function Benchmark() {
   if (!benchmark.formats?.length) {
     return (
       <div className="page">
-        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
+        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
           <strong>Benchmark non exécuté pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez <code>make warehouse</code> puis <code>make bench</code> (ou{" "}
@@ -106,28 +106,28 @@ export default function Benchmark() {
           label="Lignes benchmarkées"
           value={fmtNumber(dataset.rows)}
           hint={`${fmtNumber(dataset.machines)} machines · ${(dataset.days || []).join(", ")} · filtre dt=${dataset.filtered_dt}`}
-          icon="fa-th-large"
+          icon="▤"
         />
         <StatCard
           label="Répétitions"
           value={fmtNumber(benchmark.runs)}
           hint="Mesures après warm-up, médiane retenue"
           tone="purple"
-          icon="fa-exchange-alt"
+          icon="⇄"
         />
         <StatCard
           label="Résultats cohérents"
           value={benchmark.consistent_results ? "Oui" : "Non"}
           hint={`full=${fmtNumber(consistency.full_measures?.[0])} · jour=${fmtNumber(consistency.day_measures?.[0])}`}
           tone={benchmark.consistent_results ? "success" : "danger"}
-          icon="fa-check-circle"
+          icon="✓"
         />
         <StatCard
           label="Durée du run"
           value={`${fmtNumber(benchmark.benchmark_seconds, 1)} s`}
           hint={`validation benchmark_validation.json ${benchmark.valid ? "13/13" : "—"}`}
           tone="warning"
-          icon="fa-stopwatch"
+          icon="⏱"
         />
       </div>
 
@@ -327,7 +327,7 @@ export default function Benchmark() {
                 <img
                   src={plot.url}
                   alt={plot.title}
-                  style={{ width: "100%", borderRadius: 10, border: "1px solid var(--gray-200)", display: "block" }}
+                  style={{ width: "100%", borderRadius: 10, border: "1px solid #e2e8f0", display: "block" }}
                 />
                 <figcaption className="card-subtitle" style={{ marginTop: 6, textAlign: "center" }}>
                   {plot.title} — <code>{plot.name}</code>

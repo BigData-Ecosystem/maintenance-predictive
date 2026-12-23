@@ -62,28 +62,28 @@ export default function Model() {
           value={manifest.schema ? "Présent" : "—"}
           hint={`${manifest.model?.type || "—"} · ${manifest.model?.kind || "—"}`}
           tone="success"
-          icon="fa-cubes"
+          icon="▣"
         />
         <StatCard
           label="Validation du contrat"
           value={validation.valid ? "Valide" : "Invalide"}
           hint={`${validation.checks_passed}/${validation.checks_total} contrôles`}
           tone={validation.valid ? "success" : "danger"}
-          icon="fa-check-circle"
+          icon="✓"
         />
         <StatCard
           label="Parité offline / streaming"
           value={parity.valid ? "Identique" : "Écart détecté"}
           hint={`${fmtNumber(comparison.windows_offline)} fenêtres · écart max ${comparison.max_abs_diff ?? "—"}`}
           tone={parity.valid ? "success" : "danger"}
-          icon="fa-exchange-alt"
+          icon="⇄"
         />
         <StatCard
           label="Seuil de déploiement"
           value={fmtNumber(deployment.default_threshold, 1)}
           hint={`Fenêtre ${deployment.feature_window} · pas ${deployment.feature_slide} · min_count ${contract.min_count}`}
           tone="purple"
-          icon="fa-chart-line"
+          icon="◬"
         />
       </div>
 
@@ -118,7 +118,7 @@ export default function Model() {
                     <td className="mono"><strong>{d.name}</strong></td>
                     <td>{d.sensor}</td>
                     <td>{d.stat}</td>
-                    <td style={{ color: "var(--gray-500)", fontSize: 12 }}>{d.definition}</td>
+                    <td style={{ color: "#64748b", fontSize: 12 }}>{d.definition}</td>
                   </tr>
                 ))}
               </tbody>
@@ -224,7 +224,7 @@ export default function Model() {
                       <td>
                         <StatusBadge status={c.ok ? "ok" : "échec"}>{c.ok ? "ok" : "échec"}</StatusBadge>
                       </td>
-                      <td style={{ color: "var(--gray-500)" }}>{c.detail || ""}</td>
+                      <td style={{ color: "#64748b" }}>{c.detail || ""}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -257,7 +257,7 @@ export default function Model() {
                     <td>
                       <StatusBadge status={c.ok ? "ok" : "échec"}>{c.ok ? "ok" : "échec"}</StatusBadge>
                     </td>
-                    <td style={{ color: "var(--gray-500)" }}>{c.detail || ""}</td>
+                    <td style={{ color: "#64748b" }}>{c.detail || ""}</td>
                   </tr>
                 ))}
               </tbody>

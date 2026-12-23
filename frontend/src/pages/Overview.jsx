@@ -71,21 +71,21 @@ export default function Overview() {
           label="Machines simulées"
           value={fmtNumber(gen.machines)}
           hint={gen.mode === "full" ? "Parc complet · 200 machines cibles" : `Mode ${gen.mode || "sample"} · cible 200 machines`}
-          icon="fa-cogs"
+          icon="⚙"
         />
         <StatCard
           label="Lignes générées"
           value={fmtNumber(rows)}
           hint={`${fmtNumber(gen.expected_base_rows)} mesures + doublons (${fmtNumber(gen.duplicates_injected)})`}
           tone="success"
-          icon="fa-th-large"
+          icon="▤"
         />
         <StatCard
           label="Pannes simulées"
           value={fmtNumber(failures)}
           hint={`${fmtNumber(panneRows)} lignes en panne (${(panneRate * 100).toFixed(2)} %)`}
           tone="danger"
-          icon="fa-exclamation-triangle"
+          icon="⚠"
         />
         <StatCard
           label="Nettoyage Pig"
@@ -96,7 +96,7 @@ export default function Overview() {
               : "Lancer le pipeline batch pour obtenir le taux"
           }
           tone="purple"
-          icon="fa-check-circle"
+          icon="✓"
         />
       </div>
 
@@ -129,7 +129,7 @@ export default function Overview() {
                     <td><strong>{step.name}</strong></td>
                     <td><span className="badge badge-neutral">{step.tool}</span></td>
                     <td>{step.owner}</td>
-                    <td style={{ color: "var(--gray-500)" }}>{step.detail}</td>
+                    <td style={{ color: "#64748b" }}>{step.detail}</td>
                   </tr>
                 ))}
               </tbody>

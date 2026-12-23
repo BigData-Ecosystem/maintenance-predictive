@@ -88,7 +88,7 @@ export default function Predictions() {
   if (!model?.available) {
     return (
       <div className="page">
-        <div className="card" style={{ borderLeft: "4px solid var(--warning-dark)" }}>
+        <div className="card" style={{ borderLeft: "4px solid #d97706" }}>
           <strong>Modèle non entraîné pour le moment.</strong>
           <p className="card-subtitle" style={{ marginTop: 6 }}>
             Lancez le nettoyage (<code>make pig</code>) puis l'entraînement MLlib :{" "}
@@ -107,14 +107,14 @@ export default function Predictions() {
       className="card"
       style={{
         background: tone,
-        border: "1px solid var(--gray-200)",
+        border: "1px solid #e2e8f0",
         padding: "14px 16px",
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: 12, color: "var(--gray-600)", fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: 26, fontWeight: 800, color: "var(--gray-900)", marginTop: 4 }}>{fmtNumber(value)}</div>
-      <div style={{ fontSize: 11, color: "var(--gray-500)" }}>{totalCM ? fmtPct((value || 0) / totalCM) : "—"}</div>
+      <div style={{ fontSize: 12, color: "#475569", fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: 26, fontWeight: 800, color: "#0f172a", marginTop: 4 }}>{fmtNumber(value)}</div>
+      <div style={{ fontSize: 11, color: "#64748b" }}>{totalCM ? fmtPct((value || 0) / totalCM) : "—"}</div>
     </div>
   );
 
@@ -126,28 +126,28 @@ export default function Predictions() {
           value={metrics.auc_roc != null ? Number(metrics.auc_roc).toFixed(3) : "—"}
           hint="Random Forest pondéré · split temporel"
           tone="success"
-          icon="fa-chart-line"
+          icon="◬"
         />
         <StatCard
           label="AUC PR"
           value={metrics.auc_pr != null ? Number(metrics.auc_pr).toFixed(3) : "—"}
           hint="Sensible au déséquilibre (classe panne rare)"
           tone="purple"
-          icon="fa-dot-circle"
+          icon="◎"
         />
         <StatCard
           label="Rappel (seuil 0,5)"
           value={fmtPct(metrics.recall)}
           hint={`Précision ${fmtPct(metrics.precision)} · F1 ${metrics.f1 != null ? Number(metrics.f1).toFixed(3) : "—"}`}
           tone="warning"
-          icon="fa-flag"
+          icon="⚑"
         />
         <StatCard
           label="Exactitude"
           value={fmtPct(metrics.accuracy)}
           hint={`${fmtNumber(dataset.test_rows)} fenêtres de test · ${fmtNumber(dataset.test_positives)} pannes`}
           tone="success"
-          icon="fa-check-circle"
+          icon="✓"
         />
       </div>
 

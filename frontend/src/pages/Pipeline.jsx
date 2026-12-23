@@ -83,28 +83,28 @@ export default function Pipeline() {
           label="Machine-jours"
           value={fmtNumber(stats.total_machine_days ?? data.batch.total_machine_days)}
           hint={`${fmtNumber(stats.machines ?? data.batch.machines)} machines · ${fmtNumber(stats.days ?? data.batch.days)} jour(s)`}
-          icon="fa-cogs"
+          icon="⚙"
         />
         <StatCard
           label="Lignes en panne (batch)"
           value={fmtNumber(stats.panne_count ?? data.batch.panne_count)}
           hint={`Pire machine : ${worst.machine_id || "—"} (${fmtNumber(worst.panne_count)} pannes)`}
           tone="danger"
-          icon="fa-exclamation-triangle"
+          icon="⚠"
         />
         <StatCard
           label="Export artefacts"
           value={summary.files ? "Prêt" : "—"}
           hint={`${fmtNumber(summary.files)} fichiers · ${fmtBytes(summary.bytes)} · SHA-256 vérifiés`}
           tone="success"
-          icon="fa-download"
+          icon="⇩"
         />
         <StatCard
           label="Taux de conservation"
           value={`${(cleanRate * 100).toFixed(1)} %`}
           hint={`${fmtNumber(cleaning.clean_rows)} propres sur ${fmtNumber(cleaning.raw_rows)} brutes`}
           tone="purple"
-          icon="fa-check-circle"
+          icon="✓"
         />
       </div>
 
@@ -133,7 +133,7 @@ export default function Pipeline() {
                     <td><strong>{step.name}</strong></td>
                     <td><span className="badge badge-neutral">{step.tool}</span></td>
                     <td className="mono">{step.owner}</td>
-                    <td style={{ color: "var(--gray-500)" }}>{step.detail}</td>
+                    <td style={{ color: "#64748b" }}>{step.detail}</td>
                   </tr>
                 ))}
               </tbody>
