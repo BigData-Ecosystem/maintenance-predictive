@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22 17:43:50",
+  "generated_at": "2026-12-23 11:43:26",
   "source_rows": 34130,
   "queries": [
     {
@@ -31,16 +31,16 @@
           "2026-12-23 00:00:00",
           17049,
           12,
-          936,
-          63.07,
+          267,
+          61.18,
           104.74,
-          2.51,
-          4.8
+          2.14,
+          4.93
         ]
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 774.1,
+      "elapsed_ms": 1387.8,
       "sql": "SELECT dt,\n       COUNT(*) AS measures,\n       COUNT(DISTINCT machine_id) AS machines,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(MAX(temperature), 2) AS max_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -66,16 +66,16 @@
         ],
         [
           "2026-12-23 00:00:00",
-          994,
-          776,
-          987,
-          1317,
-          936
+          436,
+          267,
+          335,
+          440,
+          267
         ]
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 419.2,
+      "elapsed_ms": 582.2,
       "sql": "SELECT dt,\n       SUM(CASE WHEN temperature > 85 THEN 1 ELSE 0 END) AS high_temperature,\n       SUM(CASE WHEN vibration > 7 THEN 1 ELSE 0 END) AS high_vibration,\n       SUM(CASE WHEN pression < 3.2 THEN 1 ELSE 0 END) AS low_pressure,\n       SUM(CASE WHEN temperature > 85 OR vibration > 7 OR pression < 3.2 THEN 1 ELSE 0 END) AS alert_measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -117,39 +117,6 @@
           1
         ],
         [
-          "M005",
-          2850,
-          114,
-          60.22,
-          96.15,
-          1.96,
-          6.8,
-          4.96,
-          1
-        ],
-        [
-          "M010",
-          2846,
-          113,
-          63.3,
-          87.42,
-          2.19,
-          7.38,
-          4.8,
-          1
-        ],
-        [
-          "M003",
-          2839,
-          105,
-          59.86,
-          87.63,
-          2.2,
-          7.02,
-          4.9,
-          1
-        ],
-        [
           "M012",
           2847,
           101,
@@ -158,61 +125,6 @@
           2.64,
           9.1,
           4.9,
-          1
-        ],
-        [
-          "M008",
-          2840,
-          95,
-          64.7,
-          92.26,
-          2.51,
-          9.36,
-          4.79,
-          1
-        ],
-        [
-          "M009",
-          2840,
-          89,
-          59.45,
-          97.86,
-          2.29,
-          7.66,
-          4.93,
-          1
-        ],
-        [
-          "M011",
-          2849,
-          75,
-          54.08,
-          77.65,
-          2.34,
-          7.38,
-          4.86,
-          1
-        ],
-        [
-          "M007",
-          2854,
-          41,
-          59.32,
-          85.3,
-          2.34,
-          7.11,
-          4.95,
-          1
-        ],
-        [
-          "M004",
-          2843,
-          37,
-          65.39,
-          101.69,
-          2.27,
-          9.63,
-          4.77,
           1
         ],
         [
@@ -225,11 +137,99 @@
           9.53,
           4.89,
           1
+        ],
+        [
+          "M004",
+          2843,
+          0,
+          64.31,
+          68.01,
+          2.03,
+          2.3,
+          4.83,
+          0
+        ],
+        [
+          "M008",
+          2840,
+          0,
+          62.99,
+          67.12,
+          2.07,
+          2.29,
+          4.92,
+          0
+        ],
+        [
+          "M010",
+          2846,
+          0,
+          61.74,
+          65.74,
+          1.85,
+          2.1,
+          4.92,
+          0
+        ],
+        [
+          "M005",
+          2850,
+          0,
+          58.39,
+          63.0,
+          1.7,
+          1.96,
+          5.05,
+          0
+        ],
+        [
+          "M003",
+          2839,
+          0,
+          58.53,
+          62.58,
+          1.96,
+          2.19,
+          5.01,
+          0
+        ],
+        [
+          "M007",
+          2854,
+          0,
+          58.24,
+          62.44,
+          2.12,
+          2.39,
+          5.03,
+          0
+        ],
+        [
+          "M009",
+          2840,
+          0,
+          57.7,
+          62.11,
+          2.04,
+          2.32,
+          5.02,
+          0
+        ],
+        [
+          "M011",
+          2849,
+          0,
+          53.07,
+          57.26,
+          2.11,
+          2.36,
+          4.96,
+          0
         ]
       ],
       "row_count": 12,
       "returned_rows": 12,
-      "elapsed_ms": 471.4,
+      "elapsed_ms": 892.7,
       "sql": "SELECT machine_id,\n       COUNT(*) AS measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(MAX(temperature), 2) AS max_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(MAX(vibration), 2) AS max_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression,\n       COUNT(DISTINCT CASE WHEN panne = 1 THEN dt END) AS failure_days\nFROM clean_parquet\nGROUP BY machine_id\nORDER BY failure_measures DESC, max_temperature DESC, machine_id\nLIMIT 15"
     },
     {
@@ -265,7 +265,7 @@
           2,
           1417,
           0,
-          59.34,
+          59.33,
           1.96,
           4.99
         ],
@@ -273,41 +273,41 @@
           3,
           1420,
           0,
-          59.92,
-          2.09,
-          4.94
+          59.38,
+          1.96,
+          4.99
         ],
         [
           4,
           1422,
           0,
-          63.14,
-          2.7,
-          4.73
+          59.56,
+          1.96,
+          4.99
         ],
         [
           5,
           1425,
-          185,
-          68.41,
-          3.66,
-          4.38
+          0,
+          59.63,
+          1.96,
+          4.98
         ],
         [
           6,
           1423,
-          379,
-          67.45,
-          3.4,
-          4.45
+          0,
+          59.78,
+          1.96,
+          4.99
         ],
         [
           7,
           1421,
-          105,
-          62.11,
-          2.35,
-          4.84
+          0,
+          60.01,
+          1.96,
+          4.99
         ],
         [
           8,
@@ -440,7 +440,7 @@
       ],
       "row_count": 24,
       "returned_rows": 24,
-      "elapsed_ms": 357.8,
+      "elapsed_ms": 536.6,
       "sql": "SELECT HOUR(event_time) AS hour_of_day,\n       COUNT(*) AS measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression\nFROM clean_parquet\nGROUP BY HOUR(event_time)\nORDER BY hour_of_day"
     },
     {
@@ -462,14 +462,14 @@
         ],
         [
           "2026-12-23 00:00:00",
-          0.89,
-          -0.897,
-          -0.971
+          0.815,
+          -0.871,
+          -0.946
         ]
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 330.7,
+      "elapsed_ms": 660.0,
       "sql": "SELECT dt,\n       ROUND(CORR(temperature, vibration), 3) AS corr_temperature_vibration,\n       ROUND(CORR(temperature, pression), 3) AS corr_temperature_pression,\n       ROUND(CORR(vibration, pression), 3) AS corr_vibration_pression\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -505,33 +505,6 @@
           4.82
         ],
         [
-          "M005",
-          "2026-12-23",
-          1424,
-          114,
-          62.048,
-          6.802,
-          4.861
-        ],
-        [
-          "M010",
-          "2026-12-23",
-          1417,
-          113,
-          64.85,
-          7.383,
-          4.686
-        ],
-        [
-          "M003",
-          "2026-12-23",
-          1419,
-          105,
-          61.192,
-          7.015,
-          4.796
-        ],
-        [
           "M012",
           "2026-12-22",
           1429,
@@ -539,51 +512,6 @@
           65.396,
           9.104,
           4.754
-        ],
-        [
-          "M008",
-          "2026-12-23",
-          1418,
-          95,
-          66.45,
-          9.355,
-          4.654
-        ],
-        [
-          "M009",
-          "2026-12-23",
-          1419,
-          89,
-          61.197,
-          7.659,
-          4.836
-        ],
-        [
-          "M011",
-          "2026-12-23",
-          1426,
-          75,
-          55.113,
-          7.381,
-          4.749
-        ],
-        [
-          "M007",
-          "2026-12-23",
-          1427,
-          41,
-          60.406,
-          7.111,
-          4.863
-        ],
-        [
-          "M004",
-          "2026-12-23",
-          1416,
-          37,
-          66.47,
-          9.629,
-          4.711
         ],
         [
           "M006",
@@ -595,9 +523,9 @@
           4.813
         ]
       ],
-      "row_count": 12,
-      "returned_rows": 12,
-      "elapsed_ms": 174.2,
+      "row_count": 4,
+      "returned_rows": 4,
+      "elapsed_ms": 283.5,
       "sql": "SELECT machine_id,\n       dt,\n       rows AS measures,\n       panne_rows AS failure_measures,\n       avg_temperature,\n       max_vibration,\n       avg_pression\nFROM machine_daily\nWHERE panne_rows > 0\nORDER BY panne_rows DESC, avg_temperature DESC\nLIMIT 20"
     }
   ]

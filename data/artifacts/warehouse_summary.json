@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-22 17:43:50",
-  "build_seconds": 14.71,
+  "generated_at": "2026-12-23 11:43:26",
+  "build_seconds": 25.0,
   "source": {
     "input": "/app/data/clean",
     "rows_clean": 34130,
-    "csv_bytes": 1525038
+    "csv_bytes": 1525092
   },
   "totals": {
     "measures": 34130,
     "machines": 12,
     "days": 2,
-    "failure_measures": 1037,
+    "failure_measures": 368,
     "partitions": 2
   },
   "partitions": [
@@ -51,7 +51,7 @@
         "panne",
         "dt"
       ],
-      "size_bytes": 289071,
+      "size_bytes": 254472,
       "path": "data/parquet/clean"
     },
     {
@@ -73,52 +73,52 @@
         "avg_pression",
         "min_pression"
       ],
-      "size_bytes": 4357,
+      "size_bytes": 4343,
       "path": "data/parquet/machine_daily"
     }
   ],
   "storage": {
-    "clean_csv_bytes": 1525038,
-    "clean_parquet_bytes": 289071,
-    "machine_daily_bytes": 4357,
-    "compression_ratio_parquet_vs_csv": 5.28
+    "clean_csv_bytes": 1525092,
+    "clean_parquet_bytes": 254472,
+    "machine_daily_bytes": 4343,
+    "compression_ratio_parquet_vs_csv": 5.99
   },
   "queries": [
     {
       "name": "daily_overview",
       "title": "Vue quotidienne du parc",
       "rows": 2,
-      "elapsed_ms": 774.1
+      "elapsed_ms": 1387.8
     },
     {
       "name": "threshold_exceedance",
       "title": "Dépassements de seuils par jour",
       "rows": 2,
-      "elapsed_ms": 419.2
+      "elapsed_ms": 582.2
     },
     {
       "name": "machine_risk_ranking",
       "title": "Top 15 machines les plus exposées",
       "rows": 12,
-      "elapsed_ms": 471.4
+      "elapsed_ms": 892.7
     },
     {
       "name": "hourly_failure_profile",
       "title": "Profil horaire des pannes et des capteurs",
       "rows": 24,
-      "elapsed_ms": 357.8
+      "elapsed_ms": 536.6
     },
     {
       "name": "sensor_correlations",
       "title": "Corrélations entre capteurs par jour",
       "rows": 2,
-      "elapsed_ms": 330.7
+      "elapsed_ms": 660.0
     },
     {
       "name": "machine_daily_failures",
       "title": "Machines-jours avec panne (table agrégée machine_daily)",
-      "rows": 12,
-      "elapsed_ms": 174.2
+      "rows": 4,
+      "elapsed_ms": 283.5
     }
   ]
 }

@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-23 11:43:27",
+  "valid": true,
+  "checks_total": 31,
+  "checks_passed": 31,
+  "checks": [
+    {
+      "name": "warehouse_summary.present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "totals.positive_measures",
+      "ok": true,
+      "detail": "measures=34130"
+    },
+    {
+      "name": "totals.days_positive",
+      "ok": true,
+      "detail": "days=2"
+    },
+    {
+      "name": "totals.partitions_match_days",
+      "ok": true,
+      "detail": "totals.partitions=2 len(partitions)=2 days=2"
+    },
+    {
+      "name": "partitions.sum_equals_measures",
+      "ok": true,
+      "detail": "34130 == 34130"
+    },
+    {
+      "name": "partitions.unique_dates",
+      "ok": true,
+      "detail": "dates=2"
+    },
+    {
+      "name": "totals.machines_consistent",
+      "ok": true,
+      "detail": "machines=12 failures=368"
+    },
+    {
+      "name": "tables.required_present",
+      "ok": true,
+      "detail": "tables=['clean_parquet', 'machine_daily']"
+    },
+    {
+      "name": "clean_parquet.rows_equal_measures",
+      "ok": true,
+      "detail": "rows=34130 measures=34130"
+    },
+    {
+      "name": "clean_parquet.partitioned_by_dt",
+      "ok": true,
+      "detail": "partitioned_by='dt'"
+    },
+    {
+      "name": "machine_daily.rows_positive",
+      "ok": true,
+      "detail": "rows=24"
+    },
+    {
+      "name": "machine_daily.rows_at_most_machine_days",
+      "ok": true,
+      "detail": "daily_rows=24 machines=12 days=2"
+    },
+    {
+      "name": "storage.bytes_positive",
+      "ok": true,
+      "detail": "clean=254472 daily=4343"
+    },
+    {
+      "name": "storage.compression_ratio_positive",
+      "ok": true,
+      "detail": "ratio=5.99"
+    },
+    {
+      "name": "ddl.required_tables",
+      "ok": true,
+      "detail": "ddl_tables=['clean_csv_ext', 'clean_parquet', 'machine_daily']"
+    },
+    {
+      "name": "ddl.clean_parquet_columns",
+      "ok": true,
+      "detail": "['machine_id', 'event_time', 'temperature', 'vibration', 'pression', 'panne', 'dt']"
+    },
+    {
+      "name": "ddl.clean_parquet_partition_dt",
+      "ok": true,
+      "detail": "['dt']"
+    },
+    {
+      "name": "summary.clean_parquet_columns_match_ddl",
+      "ok": true,
+      "detail": "summary=['machine_id', 'event_time', 'temperature', 'vibration', 'pression', 'panne', 'dt']"
+    },
+    {
+      "name": "ddl.machine_daily_columns",
+      "ok": true,
+      "detail": "['machine_id', 'dt', 'rows', 'panne_rows', 'avg_temperature', 'max_temperature', 'avg_vibration', 'max_vibration', 'avg_pression', 'min_pression']"
+    },
+    {
+      "name": "summary.machine_daily_columns_match_ddl",
+      "ok": true,
+      "detail": "summary=['machine_id', 'dt', 'rows', 'panne_rows', 'avg_temperature', 'max_temperature', 'avg_vibration', 'max_vibration', 'avg_pression', 'min_pression']"
+    },
+    {
+      "name": "queries.present",
+      "ok": true,
+      "detail": "queries=6"
+    },
+    {
+      "name": "queries.source_rows_equal_measures",
+      "ok": true,
+      "detail": "source_rows=34130 measures=34130"
+    },
+    {
+      "name": "queries.names_match_summary",
+      "ok": true,
+      "detail": "['daily_overview', 'threshold_exceedance', 'machine_risk_ranking', 'hourly_failure_profile', 'sensor_correlations', 'machine_daily_failures']"
+    },
+    {
+      "name": "queries.result_shapes",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "benchmark.present",
+      "ok": true,
+      "detail": "benchmark.json"
+    },
+    {
+      "name": "benchmark.required_formats",
+      "ok": true,
+      "detail": "formats=['csv', 'parquet', 'parquet_partitioned']"
+    },
+    {
+      "name": "benchmark.consistent_flag",
+      "ok": true,
+      "detail": "consistent_results"
+    },
+    {
+      "name": "benchmark.full_measures_match_totals",
+      "ok": true,
+      "detail": "full_measures=[34130] measures=34130"
+    },
+    {
+      "name": "benchmark.day_checksums_consistent",
+      "ok": true,
+      "detail": "day_measures=[17081]"
+    },
+    {
+      "name": "benchmark.dataset_rows",
+      "ok": true,
+      "detail": "dataset.rows=34130"
+    },
+    {
+      "name": "disk.partitions_match_summary",
+      "ok": true,
+      "detail": "disk=['2026-12-22', '2026-12-23'] summary=['2026-12-22', '2026-12-23']"
+    }
+  ],
+  "failed": [],
+  "skipped": [
+    {
+      "name": "disk.pyarrow",
+      "reason": "pyarrow indisponible"
+    }
+  ],
+  "summary": {
+    "measures": 34130,
+    "machines": 12,
+    "days": 2,
+    "partitions": 2,
+    "tables": [
+      "clean_parquet",
+      "machine_daily"
+    ]
+  }
+}

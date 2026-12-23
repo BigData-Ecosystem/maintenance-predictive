@@ -1,5 +1,5 @@
 {
-  "mode": "full",
+  "mode": "sample",
   "schema": [
     "machine_id",
     "event_time",
@@ -9,58 +9,37 @@
     "panne"
   ],
   "source_dataset": "ziya07/smart-manufacturing-iot-cloud-monitoring-dataset",
-  "machines": 200,
-  "days": 7,
-  "interval_seconds": 10,
+  "machines": 12,
+  "days": 2,
+  "interval_seconds": 60,
   "start_time": "2026-12-22 00:00:00",
-  "expected_base_rows": 12096000,
-  "rows_total": 12156480,
+  "expected_base_rows": 34560,
+  "rows_total": 34732,
   "target_full_rows": 12096000,
-  "failure_events": 200,
-  "positive_panne_rows": 86299,
-  "duplicates_injected": 60480,
-  "missing_cells_injected": 151108,
+  "failure_events": 4,
+  "positive_panne_rows": 374,
+  "duplicates_injected": 172,
+  "missing_cells_injected": 438,
   "duplicate_rate": 0.005,
   "missing_rate": 0.004,
   "failure_rate_per_machine_day": 0.15,
   "ensure_failures": false,
   "seed": 42,
-  "generation_seconds": 83.58,
+  "generation_seconds": 0.23,
   "files": {
     "raw_01.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79762016,
-      "date": "2026-12-22"
+      "rows_including_duplicates": 17366,
+      "bytes": 797682,
+      "sha256": "4ef59639b979111b063f0c631e6c161106a8b9b38f11445131b9af4a1afdd642",
+      "date": "2026-12-22",
+      "failure_rows": 101
     },
     "raw_02.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79761566,
-      "date": "2026-12-23"
-    },
-    "raw_03.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79762557,
-      "date": "2026-12-24"
-    },
-    "raw_04.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79761332,
-      "date": "2026-12-25"
-    },
-    "raw_05.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79762226,
-      "date": "2026-12-26"
-    },
-    "raw_06.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79761526,
-      "date": "2026-12-27"
-    },
-    "raw_07.csv": {
-      "rows_including_duplicates": 1736640,
-      "bytes": 79761013,
-      "date": "2026-12-28"
+      "rows_including_duplicates": 17366,
+      "bytes": 797693,
+      "sha256": "daca98b9396dddbb0c2bed367880a56107667557d85f8b4d5cd4ecee671dccfb",
+      "date": "2026-12-23",
+      "failure_rows": 273
     }
   },
   "baseline": {
@@ -76,6 +55,155 @@
       "normal_mean_bar": 5.0,
       "noise_std": 0.055
     }
+  },
+  "calibration": {
+    "observed": {
+      "rows": 34732,
+      "failure_rows": 374,
+      "normal": {
+        "temperature": {
+          "count": 34230,
+          "sum": 2070811.85,
+          "min": 49.09,
+          "max": 102.47,
+          "mean": 60.497
+        },
+        "vibration": {
+          "count": 34203,
+          "sum": 69151.893,
+          "min": 1.408,
+          "max": 9.346,
+          "mean": 2.022
+        },
+        "pression": {
+          "count": 34223,
+          "sum": 169946.118,
+          "min": 2.689,
+          "max": 5.271,
+          "mean": 4.966
+        }
+      },
+      "failure": {
+        "temperature": {
+          "count": 371,
+          "sum": 36239.62,
+          "min": 91.49,
+          "max": 104.74,
+          "mean": 97.681
+        },
+        "vibration": {
+          "count": 372,
+          "sum": 3127.639,
+          "min": 6.604,
+          "max": 9.633,
+          "mean": 8.408
+        },
+        "pression": {
+          "count": 374,
+          "sum": 1094.346,
+          "min": 2.522,
+          "max": 3.247,
+          "mean": 2.926
+        }
+      }
+    },
+    "calibrated": true,
+    "checks": [
+      {
+        "name": "normal.temperature.mean",
+        "ok": true,
+        "target": 60.0,
+        "tolerance": 4.0,
+        "observed": 60.497
+      },
+      {
+        "name": "normal.vibration.mean",
+        "ok": true,
+        "target": 2.0,
+        "tolerance": 0.5,
+        "observed": 2.022
+      },
+      {
+        "name": "normal.pression.mean",
+        "ok": true,
+        "target": 5.0,
+        "tolerance": 0.35,
+        "observed": 4.966
+      },
+      {
+        "name": "failure.temperature.delta",
+        "ok": true,
+        "min_required": 10.0,
+        "observed": 37.184
+      },
+      {
+        "name": "failure.vibration.delta",
+        "ok": true,
+        "min_required": 3.0,
+        "observed": 6.386
+      },
+      {
+        "name": "failure.pression.delta",
+        "ok": true,
+        "min_required": 1.0,
+        "observed": 2.04
+      }
+    ],
+    "targets": {
+      "normal": {
+        "temperature": {
+          "mean": 60.0,
+          "tolerance": 4.0
+        },
+        "vibration": {
+          "mean": 2.0,
+          "tolerance": 0.5
+        },
+        "pression": {
+          "mean": 5.0,
+          "tolerance": 0.35
+        }
+      },
+      "degradation_min_delta": {
+        "temperature": 10.0,
+        "vibration": 3.0,
+        "pression": 1.0
+      },
+      "failure_rows_min_for_direction_check": 5
+    },
+    "failure_direction_checked": true,
+    "per_day": [
+      {
+        "date": "2026-12-22",
+        "rows": 17366,
+        "failure_rows": 101,
+        "normal": {
+          "temperature": 60.409,
+          "vibration": 1.999,
+          "pression": 4.972
+        },
+        "failure": {
+          "temperature": 95.01,
+          "vibration": 8.827,
+          "pression": 3.004
+        }
+      },
+      {
+        "date": "2026-12-23",
+        "rows": 17366,
+        "failure_rows": 273,
+        "normal": {
+          "temperature": 60.586,
+          "vibration": 2.045,
+          "pression": 4.959
+        },
+        "failure": {
+          "temperature": 98.68,
+          "vibration": 8.251,
+          "pression": 2.897
+        }
+      }
+    ]
   },
   "degradation": {
     "ramp_duration_seconds": [

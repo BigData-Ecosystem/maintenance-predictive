@@ -64,28 +64,28 @@ Le DDL Hive est dans `warehouse/hive_ddl.sql` (base `maintenance`, tables
 |---|---|
 | Table `clean_parquet` | 34 130 lignes · 2 partitions `dt=2026-12-22` (17 081) / `dt=2026-12-23` (17 049) |
 | Table `machine_daily` | 24 lignes (12 machines × 2 jours) |
-| Taille CSV → Parquet | 1 489,3 Ko → 282,3 Ko (**×5,28**) |
-| `daily_overview` | 2 lignes · 774 ms |
-| `threshold_exceedance` | 2 lignes · 419 ms |
-| `machine_risk_ranking` | 12 lignes · 471 ms |
-| `hourly_failure_profile` | 24 lignes · 358 ms |
-| `sensor_correlations` | 2 lignes · 331 ms |
-| `machine_daily_failures` | 12 lignes · 174 ms |
+| Taille CSV → Parquet | 1 489,3 Ko → 254 Ko (**×5,99**) |
+| `daily_overview` | 2 lignes · 1388 ms |
+| `threshold_exceedance` | 2 lignes · 582 ms |
+| `machine_risk_ranking` | 12 lignes · 893 ms |
+| `hourly_failure_profile` | 24 lignes · 537 ms |
+| `sensor_correlations` | 2 lignes · 660 ms |
+| `machine_daily_failures` | 4 lignes · 284 ms |
 
 Benchmark (3 mesures après warm-up, résultats identiques vérifiés par checksums :
 34 130 mesures et 17 081 mesures pour `dt=2026-12-22`) :
 
 | Format | Taille | Full scan (médiane) | Jour filtré (médiane) | Gain full scan |
 |---|---|---|---|---|
-| CSV brut | 1 489,3 Ko | 275,5 ms | 230,2 ms | ×1,00 |
-| Parquet non partitionné | 201,2 Ko | 204,4 ms | 215,1 ms | ×1,35 |
-| Parquet partitionné `dt` | 282,3 Ko | 169,2 ms | 152,3 ms | ×1,63 |
+| CSV brut | 1 489,3 Ko | 603,8 ms | 484,6 ms | ×1,00 |
+| Parquet non partitionné | 168,0 Ko | 314,5 ms | 361,5 ms | ×1,92 |
+| Parquet partitionné `dt` | 248,5 Ko | 339,4 ms | 297,0 ms | ×1,78 (×1,63 jour) |
 
 > Sur 34 130 lignes, la latence est dominée par l'overhead Spark (~150 ms) ; le
 > gain du partitionnement (pruning d'un seul dossier `dt=`) et de la
 > compression devient bien plus net sur le jeu complet 7 jours (~12,16 M lignes).
-> Le Parquet partitionné ajoute une légère surcharge de fichiers (282 Ko contre
-> 201 Ko pour le Parquet plat) mais accélère les requêtes filtrées par date.
+> Le Parquet partitionné ajoute une légère surcharge de fichiers (248 Ko contre
+> 168 Ko pour le Parquet plat) mais accélère les requêtes filtrées par date.
 
 ## 5. Exécution
 

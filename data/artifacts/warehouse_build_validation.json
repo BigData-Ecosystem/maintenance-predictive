@@ -1,0 +1,121 @@
+{
+  "schema": "maintenance-predictive.warehouse-build-validation/v1",
+  "generated_at": "2026-12-23 11:43:26",
+  "valid": true,
+  "checks_total": 22,
+  "checks_passed": 22,
+  "checks": [
+    {
+      "name": "summary.present",
+      "ok": true,
+      "detail": "warehouse_summary.json"
+    },
+    {
+      "name": "totals.positive",
+      "ok": true,
+      "detail": "measures=34130 machines=12 days=2"
+    },
+    {
+      "name": "totals.partitions_match",
+      "ok": true,
+      "detail": "partitions=2 len=2 days=2"
+    },
+    {
+      "name": "partitions.unique_dates_sum",
+      "ok": true,
+      "detail": "dates=2 sum=34130 measures=34130"
+    },
+    {
+      "name": "tables.required",
+      "ok": true,
+      "detail": "tables=['clean_parquet', 'machine_daily']"
+    },
+    {
+      "name": "tables.clean_parquet",
+      "ok": true,
+      "detail": "rows=34130 partition=dt"
+    },
+    {
+      "name": "tables.machine_daily",
+      "ok": true,
+      "detail": "rows=24 measures=34130"
+    },
+    {
+      "name": "storage.positive",
+      "ok": true,
+      "detail": "csv=1525092 parquet=254472 daily=4343"
+    },
+    {
+      "name": "storage.ratio_consistent",
+      "ok": true,
+      "detail": "stored=5.99 computed=5.99"
+    },
+    {
+      "name": "queries.declared",
+      "ok": true,
+      "detail": "6 requête(s)"
+    },
+    {
+      "name": "queries_results.present",
+      "ok": true,
+      "detail": "queries_results.json"
+    },
+    {
+      "name": "queries_results.names_match",
+      "ok": true,
+      "detail": "results=['daily_overview', 'threshold_exceedance', 'machine_risk_ranking', 'hourly_failure_profile', 'sensor_correlations', 'machine_daily_failures'] summary=['daily_overview', 'threshold_exceedance', 'machine_risk_ranking', 'hourly_failure_profile', 'sensor_correlations', 'machine_daily_failures']"
+    },
+    {
+      "name": "queries_results.source_rows",
+      "ok": true,
+      "detail": "source_rows=34130 measures=34130"
+    },
+    {
+      "name": "queries_results.row_counts",
+      "ok": true,
+      "detail": "results=6"
+    },
+    {
+      "name": "queries_summary_rows_match",
+      "ok": true,
+      "detail": "lignes du résumé = résultats"
+    },
+    {
+      "name": "disk.clean_dir",
+      "ok": true,
+      "detail": "/app/data/warehouse/parquet/clean"
+    },
+    {
+      "name": "disk.clean_partitions",
+      "ok": true,
+      "detail": "disk=['2026-12-22', '2026-12-23'] summary=['2026-12-22', '2026-12-23']"
+    },
+    {
+      "name": "disk.clean_files",
+      "ok": true,
+      "detail": "2 fichier(s) de données"
+    },
+    {
+      "name": "disk.clean_parquet_magic",
+      "ok": true,
+      "detail": "en-tête PAR1 des fichiers Parquet"
+    },
+    {
+      "name": "disk.clean_partitions_non_empty",
+      "ok": true,
+      "detail": "partitions=2"
+    },
+    {
+      "name": "disk.machine_daily_dir",
+      "ok": true,
+      "detail": "/app/data/warehouse/parquet/machine_daily"
+    },
+    {
+      "name": "disk.machine_daily_files",
+      "ok": true,
+      "detail": "1 fichier(s)"
+    }
+  ],
+  "failed": [],
+  "issues": []
+}

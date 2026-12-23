@@ -1,0 +1,112 @@
+{
+  "schema": "maintenance-predictive.batch-scoring/v1",
+  "generated_at": "2026-12-23 11:47:59",
+  "feature_contract": {
+    "features": [
+      "temperature_mean_30m",
+      "temperature_std_30m",
+      "temperature_max_30m",
+      "temperature_range_30m",
+      "vibration_mean_30m",
+      "vibration_std_30m",
+      "vibration_max_30m",
+      "vibration_range_30m",
+      "pression_mean_30m",
+      "pression_std_30m",
+      "pression_max_30m",
+      "pression_range_30m"
+    ],
+    "feature_count": 12
+  },
+  "total": 500,
+  "machines": 12,
+  "machine_ids": [
+    "M001",
+    "M002",
+    "M003",
+    "M004",
+    "M005",
+    "M006",
+    "M007",
+    "M008",
+    "M009",
+    "M010",
+    "M011",
+    "M012"
+  ],
+  "high_risk": 42,
+  "medium_risk": 4,
+  "low_risk": 454,
+  "by_risk": {
+    "élevé": 42,
+    "moyen": 4,
+    "faible": 454
+  },
+  "predicted_positives": 42,
+  "mean_probability": 0.1179,
+  "max_probability": 0.9994,
+  "threshold": 0.5,
+  "top_predictions": [
+    {
+      "machine_id": "M006",
+      "window_end": "2026-12-23 18:30:00",
+      "probability": 0.9994,
+      "risk_level": "élevé"
+    },
+    {
+      "machine_id": "M006",
+      "window_end": "2026-12-23 18:25:00",
+      "probability": 0.9994,
+      "risk_level": "élevé"
+    },
+    {
+      "machine_id": "M006",
+      "window_end": "2026-12-23 18:24:00",
+      "probability": 0.9994,
+      "risk_level": "élevé"
+    },
+    {
+      "machine_id": "M012",
+      "window_end": "2026-12-22 11:52:00",
+      "probability": 0.9994,
+      "risk_level": "élevé"
+    },
+    {
+      "machine_id": "M012",
+      "window_end": "2026-12-22 11:51:00",
+      "probability": 0.9994,
+      "risk_level": "élevé"
+    }
+  ],
+  "top_prediction": {
+    "machine_id": "M006",
+    "window_end": "2026-12-23 18:30:00",
+    "probability": 0.9994,
+    "risk_level": "élevé"
+  },
+  "actual_positives": 120,
+  "confusion_matrix": {
+    "tp": 42,
+    "fp": 0,
+    "fn": 78,
+    "tn": 380
+  },
+  "accuracy": 0.844,
+  "precision": 1.0,
+  "recall": 0.35,
+  "artifacts": {
+    "predictions": "batch_predictions.json",
+    "summary": "batch_scoring_summary.json"
+  },
+  "run": {
+    "input": "/app/data/clean",
+    "model_path": "/app/models/random_forest",
+    "manifest_checked": true,
+    "source_rows_clean": 34130,
+    "feature_windows": 33712,
+    "returned_predictions": 500,
+    "limit": 500,
+    "min_count": 5,
+    "elapsed_seconds": 34.49
+  }
+}
