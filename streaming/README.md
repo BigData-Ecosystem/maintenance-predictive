@@ -37,7 +37,7 @@ RESET_CHECKPOINTS=1 RUN_SECONDS=90 bash deploy/scripts/run_streaming.sh
 ```
 Le script construit l'image `deploy/docker/spark/Dockerfile` (PySpark 3.5 + numpy +
 happybase/thriftpy2) et lance le job en mode `local[2]` avec les données montées
-depuis le dépôt. `make streaming` enchaîne ces étapes.
+depuis le dépôt. `make stream-all` enchaîne ces étapes (tables HBase, flux, job). `make stream` émet seulement le flux.
 Sans HBase, les fichiers `data/artifacts/alerts.json`, `live_state.json` et
 `stream_predictions.json` servent de stockage de secours pour l'API/frontend.
 

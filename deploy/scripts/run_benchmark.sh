@@ -37,8 +37,8 @@ INNER='
     exit "$status"
 '
 
-if docker compose config --services 2>/dev/null | grep -qx "spark-jobs"; then
-  docker compose run --rm -T \
+if docker compose --profile jobs config --services 2>/dev/null | grep -qx "spark-jobs"; then
+  docker compose --profile jobs run --rm -T \
     -e BENCH_INPUT="$BENCH_INPUT" \
     -e BENCH_WAREHOUSE="$BENCH_WAREHOUSE" \
     -e BENCH_ARTIFACTS="$BENCH_ARTIFACTS" \

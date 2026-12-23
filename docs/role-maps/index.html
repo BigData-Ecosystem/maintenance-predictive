@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend role map · overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75;
+  --soft: #7a8399; --rule: rgba(45,49,66,0.12); --rule-strong: rgba(45,49,66,0.22);
+  --accent: #eb6c36; --accent-tint: rgba(235,108,54,0.08); --link: #2e5aa8;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+body {
+  min-height: 100vh; padding: 2.5rem 2rem 3rem; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { width: 100%; max-width: 1160px; margin: 0 auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule);
+  color: var(--soft); font: 500 0.67rem/1.4 var(--mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.topbar a { color: var(--link); text-decoration: none; letter-spacing: 0.12em; }
+.topbar a:hover { text-decoration: underline; }
+.eyebrow {
+  margin-bottom: 0.65rem; color: var(--muted);
+  font: 500 0.66rem/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+}
+h1 {
+  margin-bottom: 1rem; color: var(--ink);
+  font: 400 clamp(2.1rem, 3.4vw + 1rem, 3.45rem)/1.05 var(--serif);
+  letter-spacing: -0.015em; max-width: 22ch;
+}
+h1 em { font-style: italic; }
+.h1-sep { color: var(--soft); }
+.lede { max-width: 72ch; color: var(--muted); font-size: 1.03rem; line-height: 1.65; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+.facts li { padding: 0.95rem 1.25rem 0.95rem 0; }
+.facts li:not(:first-child) { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.fact-k {
+  display: block; margin-bottom: 0.35rem; color: var(--soft);
+  font: 500 0.62rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.fact-v { display: block; color: var(--ink); font-size: 0.84rem; line-height: 1.45; }
+
+.figure { margin-top: 2.25rem; }
+.diagram-scroll { overflow-x: auto; padding: 0.25rem 0 0.5rem; }
+.diagram-scroll svg { display: block; width: 100%; min-width: 980px; height: auto; }
+figcaption {
+  max-width: 88ch; margin-top: 0.85rem; padding-top: 0.75rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.84rem; line-height: 1.6;
+}
+figcaption strong { color: var(--ink); font-weight: 600; }
+.fig-label {
+  display: inline-block; margin-right: 0.5rem; color: var(--soft);
+  font: 500 0.64rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+.section { margin-top: 3.25rem; }
+.section-head { margin-bottom: 1.35rem; }
+.section-head .eyebrow { margin-bottom: 0.45rem; }
+h2 {
+  font: 400 clamp(1.55rem, 1.8vw + 0.8rem, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -0.01em; color: var(--ink); max-width: 34ch;
+}
+.split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
+.prose p { max-width: 68ch; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+.prose p + p { margin-top: 0.8rem; }
+.checklist { margin-top: 1.15rem; list-style: none; border-top: 1px solid var(--rule); }
+.checklist li {
+  position: relative; padding: 0.7rem 0 0.7rem 1.5rem; border-bottom: 1px solid var(--rule);
+  color: var(--ink); font-size: 0.9rem; line-height: 1.55;
+}
+.checklist li::before {
+  content: "—"; position: absolute; left: 0; color: var(--soft); font-family: var(--mono);
+}
+.aside-card {
+  padding: 1.25rem 1.35rem; background: #fff; border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent); border-radius: 6px;
+}
+.aside-card .card-eyebrow {
+  margin-bottom: 0.65rem; color: var(--muted);
+  font: 500 0.64rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.aside-card p:last-child { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); }
+.slice-table, .member-table {
+  width: 100%; min-width: 760px; border-collapse: collapse; text-align: left;
+}
+.slice-table th, .member-table th {
+  padding: 0.6rem 0.9rem 0.6rem 0; color: var(--soft);
+  font: 500 0.62rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  border-bottom: 1px solid var(--rule); vertical-align: bottom;
+}
+.slice-table td, .member-table td {
+  padding: 0.95rem 0.9rem 0.95rem 0; border-bottom: 1px solid var(--rule);
+  vertical-align: top; color: var(--muted); font-size: 0.88rem; line-height: 1.55;
+}
+.slice-table td:first-child { width: 22%; color: var(--ink); font-weight: 500; }
+.area-code {
+  display: block; margin-bottom: 0.25rem; color: var(--soft);
+  font: 500 0.66rem var(--mono); letter-spacing: 0.12em;
+}
+.slice-table td:nth-child(2) { width: 38%; color: var(--ink); }
+.slice-table td:last-child { width: 40%; }
+.tag {
+  display: inline-block; margin-left: 0.25rem; padding: 0.06rem 0.32rem;
+  border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--ink);
+  font: 600 0.58rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.boundary {
+  margin-bottom: 1.25rem; padding: 0.9rem 1rem; border-left: 2px solid var(--ink);
+  background: rgba(45,49,66,0.035); border-radius: 0 4px 4px 0;
+  color: var(--ink); font-size: 0.88rem; line-height: 1.6;
+}
+.rules {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.25rem; border-top: 1px solid var(--rule);
+}
+.rule { padding: 1.05rem 0 1.1rem; border-bottom: 1px solid var(--rule); }
+.rule h3 { margin-bottom: 0.35rem; color: var(--ink); font: 600 0.92rem/1.35 var(--sans); }
+.rule p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+.balance-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.stat { padding: 1.15rem 1.25rem 1.15rem 0; }
+.stat + .stat { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.stat-num { display: block; color: var(--ink); font: 400 2.6rem/1 var(--serif); letter-spacing: -0.02em; }
+.stat h3 { margin-top: 0.4rem; color: var(--ink); font: 600 0.86rem/1.35 var(--sans); }
+.stat p { margin-top: 0.25rem; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+.callout {
+  margin-top: 1.8rem; padding-left: 1.15rem; border-left: 2px solid var(--accent);
+  color: var(--ink); font: italic 400 1.14rem/1.55 var(--serif); max-width: 62ch;
+}
+
+.member-table td:first-child { color: var(--ink); font-weight: 600; }
+.member-table td:nth-child(2) { width: 22%; color: var(--ink); }
+.member-table td:last-child { width: 16%; text-align: right; white-space: nowrap; }
+.member-table a { color: var(--link); text-decoration: none; font: 500 0.74rem var(--mono); letter-spacing: 0.04em; }
+.member-table a:hover { text-decoration: underline; }
+.index-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.25rem; align-items: start; }
+.source-list { list-style: none; border-top: 1px solid var(--rule); }
+.source-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+.source-list strong { display: block; margin-bottom: 0.15rem; color: var(--ink); font-weight: 600; }
+
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+  margin-top: 3.25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--soft); font: 400 0.68rem/1.6 var(--mono); letter-spacing: 0.06em;
+}
+.footer a { color: var(--link); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 880px) {
+  body { padding: 1.75rem 1.25rem 2.5rem; }
+  .topbar { flex-direction: column; gap: 0.4rem; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li { padding: 0.75rem 0; }
+  .facts li:not(:first-child) { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .split, .index-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rules { grid-template-columns: 1fr; }
+  .balance-row { grid-template-columns: 1fr; }
+  .stat { padding: 0.9rem 0; }
+  .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar" aria-label="Role map navigation">
+      <a href="README.md">Read me</a>
+      <span>Maintenance Prédictive · backend scope · overview</span>
+    </nav>
+
+    <header class="header">
+      <p class="eyebrow">Role map · overview · backend scope</p>
+      <h1>Five areas, five people, <em>no handoffs.</em></h1>
+      <p class="lede">Every member owns one backend capability area end-to-end and carries one bounded peer slice in each of the other four. The shape is identical for all five — only the area and the slices change.</p>
+      <ul class="facts" aria-label="Matrix at a glance">
+        <li><span class="fact-k">Members</span><span class="fact-v">5 — Insaf, Alae, Yassmine, Naoufal, Motee</span></li>
+        <li><span class="fact-k">Capability areas</span><span class="fact-v">V1 Data platform · V2 Batch · V3 Warehouse · V4 ML · V5 Streaming</span></li>
+        <li><span class="fact-k">Shape per member</span><span class="fact-v">1 primary area + 4 bounded peer slices = all 5 areas touched</span></li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="diagram-scroll">
+<svg viewBox="0 0 1152 572" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="matrix-title matrix-desc">
+  <title id="matrix-title">Backend role matrix: five members by five capability areas</title>
+  <desc id="matrix-desc">A five by five matrix. Rows are Insaf, Alae, Yassmine, Naoufal and Motee. Columns are V1 Data Platform and Quality, V2 Batch and MapReduce, V3 Warehouse SQL and Performance, V4 Machine Learning, and V5 Streaming and HBase. Each row has one dark primary cell on the diagonal and four white peer-slice cells. Primary owners: Insaf V1, Alae V2, Yassmine V3, Naoufal V4, Motee V5.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.8" fill="rgba(45,49,66,0.10)"/>
+    </pattern>
+  </defs>
+  <style>
+    .m-head-code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.4px; font-weight: 500; letter-spacing: 0.14em; fill: rgba(245,245,245,0.72); }
+    .m-head-name { font-family: 'Geist', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #f5f5f5; }
+    .m-head-sub { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.2px; fill: rgba(245,245,245,0.72); }
+    .m-row-name { font-family: 'Geist', system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: #2d3142; }
+    .m-row-sub { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.2px; fill: #7a8399; }
+    .m-primary-kicker { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 6.8px; font-weight: 600; letter-spacing: 0.14em; fill: rgba(245,245,245,0.62); }
+    .m-primary-title { font-family: 'Geist', system-ui, sans-serif; font-size: 11.4px; font-weight: 600; fill: #f5f5f5; }
+    .m-primary-hint { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.2px; fill: rgba(245,245,245,0.72); }
+    .m-peer-title { font-family: 'Geist', system-ui, sans-serif; font-size: 10px; font-weight: 500; fill: #2d3142; }
+    .m-peer-hint { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.1px; fill: #4f5d75; }
+    .m-legend { font-family: 'Geist', system-ui, sans-serif; font-size: 9.4px; fill: #4f5d75; }
+    .m-legend-mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.8px; font-weight: 600; fill: #2d3142; }
+  </style>
+  <rect width="1152" height="572" fill="#f5f5f5"/>
+  <rect width="1152" height="572" fill="url(#dots)"/>
+
+  <rect x="188" y="20" width="180" height="64" rx="6" fill="#2d3142"/>
+  <text x="202" y="38" class="m-head-code">V1</text>
+  <text x="202" y="56" class="m-head-name">Data Platform &amp; Quality</text>
+  <text x="202" y="72" class="m-head-sub">primary · Insaf</text>
+  <rect x="376" y="20" width="180" height="64" rx="6" fill="#2d3142"/>
+  <text x="390" y="38" class="m-head-code">V2</text>
+  <text x="390" y="56" class="m-head-name">Batch &amp; MapReduce</text>
+  <text x="390" y="72" class="m-head-sub">primary · Alae</text>
+  <rect x="564" y="20" width="180" height="64" rx="6" fill="#2d3142"/>
+  <text x="578" y="38" class="m-head-code">V3</text>
+  <text x="578" y="56" class="m-head-name">Warehouse, SQL &amp; Perf.</text>
+  <text x="578" y="72" class="m-head-sub">primary · Yassmine</text>
+  <rect x="752" y="20" width="180" height="64" rx="6" fill="#2d3142"/>
+  <text x="766" y="38" class="m-head-code">V4</text>
+  <text x="766" y="56" class="m-head-name">Machine Learning</text>
+  <text x="766" y="72" class="m-head-sub">primary · Naoufal</text>
+  <rect x="940" y="20" width="180" height="64" rx="6" fill="#2d3142"/>
+  <text x="954" y="38" class="m-head-code">V5</text>
+  <text x="954" y="56" class="m-head-name">Streaming &amp; HBase</text>
+  <text x="954" y="72" class="m-head-sub">primary · Motee</text>
+  <text x="32" y="47" class="m-row-sub" letter-spacing="0.14em">MEMBER ↓</text>
+  <text x="32" y="62" class="m-row-sub" letter-spacing="0.14em">AREA →</text>
+  <line x1="32" y1="75" x2="140" y2="75" stroke="rgba(45,49,66,0.18)" stroke-width="1"/>
+  <rect x="32" y="96" width="148" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="46" y="127" class="m-row-name">Insaf</text>
+  <text x="46" y="145" class="m-row-sub">V1 primary · 4 peers</text>
+  <rect x="188" y="96" width="180" height="76" rx="4" fill="#2d3142" stroke="#2d3142"/>
+  <text x="278.0" y="118" text-anchor="middle" class="m-primary-kicker">PRIMARY OWNER</text>
+  <text x="278.0" y="137" text-anchor="middle" class="m-primary-title">Owns V1 end-to-end</text>
+  <text x="278.0" y="153" text-anchor="middle" class="m-primary-hint">ingest · contracts · tests</text>
+  <rect x="376" y="96" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="466.0" y="127" text-anchor="middle" class="m-peer-title">Stage orchestrator</text>
+  <text x="466.0" y="146" text-anchor="middle" class="m-peer-hint">tools/pipeline.py (new)</text>
+  <rect x="564" y="96" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="654.0" y="127" text-anchor="middle" class="m-peer-title">Parquet validator</text>
+  <text x="654.0" y="146" text-anchor="middle" class="m-peer-hint">warehouse/validate.py (new)</text>
+  <rect x="752" y="96" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="842.0" y="127" text-anchor="middle" class="m-peer-title">Risk + summary helpers</text>
+  <text x="842.0" y="146" text-anchor="middle" class="m-peer-hint">ml/postprocess.py</text>
+  <rect x="940" y="96" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="1030.0" y="127" text-anchor="middle" class="m-peer-title">HBase persistence</text>
+  <text x="1030.0" y="146" text-anchor="middle" class="m-peer-hint">hbase_setup · writer</text>
+  <rect x="32" y="180" width="148" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="46" y="211" class="m-row-name">Alae</text>
+  <text x="46" y="229" class="m-row-sub">V2 primary · 4 peers</text>
+  <rect x="188" y="180" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="278.0" y="211" text-anchor="middle" class="m-peer-title">Pig ETL + conformance</text>
+  <text x="278.0" y="230" text-anchor="middle" class="m-peer-hint">pig/clean.pig</text>
+  <rect x="376" y="180" width="180" height="76" rx="4" fill="#2d3142" stroke="#2d3142"/>
+  <text x="466.0" y="202" text-anchor="middle" class="m-primary-kicker">PRIMARY OWNER</text>
+  <text x="466.0" y="221" text-anchor="middle" class="m-primary-title">Owns V2 end-to-end</text>
+  <text x="466.0" y="237" text-anchor="middle" class="m-primary-hint">MapReduce · batch API</text>
+  <rect x="564" y="180" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="654.0" y="211" text-anchor="middle" class="m-peer-title">Query parser / runner</text>
+  <text x="654.0" y="230" text-anchor="middle" class="m-peer-hint">warehouse/common.py</text>
+  <rect x="752" y="180" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="842.0" y="211" text-anchor="middle" class="m-peer-title">MLlib Random Forest</text>
+  <text x="842.0" y="230" text-anchor="middle" class="m-peer-hint">ml/spark_ml.py</text>
+  <rect x="940" y="180" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="1030.0" y="211" text-anchor="middle" class="m-peer-title">Stream transforms</text>
+  <text x="1030.0" y="230" text-anchor="middle" class="m-peer-hint">streaming/transforms.py (new)</text>
+  <rect x="32" y="264" width="148" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="46" y="295" class="m-row-name">Yassmine</text>
+  <text x="46" y="313" class="m-row-sub">V3 primary · 4 peers</text>
+  <rect x="188" y="264" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="278.0" y="295" text-anchor="middle" class="m-peer-title">Calibrated generator</text>
+  <text x="278.0" y="314" text-anchor="middle" class="m-peer-hint">generator/generate.py</text>
+  <rect x="376" y="264" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="466.0" y="295" text-anchor="middle" class="m-peer-title">Spark batch scoring</text>
+  <text x="466.0" y="314" text-anchor="middle" class="m-peer-hint">ml/score_batch.py (new)</text>
+  <rect x="564" y="264" width="180" height="76" rx="4" fill="#2d3142" stroke="#2d3142"/>
+  <text x="654.0" y="286" text-anchor="middle" class="m-primary-kicker">PRIMARY OWNER</text>
+  <text x="654.0" y="305" text-anchor="middle" class="m-primary-title">Owns V3 end-to-end</text>
+  <text x="654.0" y="321" text-anchor="middle" class="m-primary-hint">Hive DDL · SQL · API</text>
+  <rect x="752" y="264" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="842.0" y="295" text-anchor="middle" class="m-peer-title">Predictions API</text>
+  <text x="842.0" y="314" text-anchor="middle" class="m-peer-hint">/api/predictions</text>
+  <rect x="940" y="264" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="1030.0" y="295" text-anchor="middle" class="m-peer-title">Alerts + state API</text>
+  <text x="1030.0" y="314" text-anchor="middle" class="m-peer-hint">/api/alerts · /api/state</text>
+  <rect x="32" y="348" width="148" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="46" y="379" class="m-row-name">Naoufal</text>
+  <text x="46" y="397" class="m-row-sub">V4 primary · 4 peers</text>
+  <rect x="188" y="348" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="278.0" y="379" text-anchor="middle" class="m-peer-title">PySpark quality audit</text>
+  <text x="278.0" y="398" text-anchor="middle" class="m-peer-hint">generator/quality_audit.py (new)</text>
+  <rect x="376" y="348" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="466.0" y="379" text-anchor="middle" class="m-peer-title">Parquet warehouse build</text>
+  <text x="466.0" y="398" text-anchor="middle" class="m-peer-hint">warehouse/build_warehouse.py</text>
+  <rect x="564" y="348" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="654.0" y="379" text-anchor="middle" class="m-peer-title">Plots + benchmark API</text>
+  <text x="654.0" y="398" text-anchor="middle" class="m-peer-hint">warehouse/plot_results.py</text>
+  <rect x="752" y="348" width="180" height="76" rx="4" fill="#2d3142" stroke="#2d3142"/>
+  <text x="842.0" y="370" text-anchor="middle" class="m-primary-kicker">PRIMARY OWNER</text>
+  <text x="842.0" y="389" text-anchor="middle" class="m-primary-title">Owns V4 end-to-end</text>
+  <text x="842.0" y="405" text-anchor="middle" class="m-primary-hint">features · model API</text>
+  <rect x="940" y="348" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="1030.0" y="379" text-anchor="middle" class="m-peer-title">Streaming inference</text>
+  <text x="1030.0" y="398" text-anchor="middle" class="m-peer-hint">streaming/inference.py (new)</text>
+  <rect x="32" y="432" width="148" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="46" y="463" class="m-row-name">Motee</text>
+  <text x="46" y="481" class="m-row-sub">V5 primary · 4 peers</text>
+  <rect x="188" y="432" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="278.0" y="463" text-anchor="middle" class="m-peer-title">Live-stream emitter</text>
+  <text x="278.0" y="482" text-anchor="middle" class="m-peer-hint">generator/stream.py</text>
+  <rect x="376" y="432" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="466.0" y="463" text-anchor="middle" class="m-peer-title">HDFS export checks</text>
+  <text x="466.0" y="482" text-anchor="middle" class="m-peer-hint">export_hdfs_batch.py</text>
+  <rect x="564" y="432" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="654.0" y="463" text-anchor="middle" class="m-peer-title">Warehouse benchmark</text>
+  <text x="654.0" y="482" text-anchor="middle" class="m-peer-hint">warehouse/benchmark.py</text>
+  <rect x="752" y="432" width="180" height="76" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.12)"/>
+  <text x="842.0" y="463" text-anchor="middle" class="m-peer-title">Offline/stream parity</text>
+  <text x="842.0" y="482" text-anchor="middle" class="m-peer-hint">ml/parity_check.py (new)</text>
+  <rect x="940" y="432" width="180" height="76" rx="4" fill="#2d3142" stroke="#2d3142"/>
+  <text x="1030.0" y="454" text-anchor="middle" class="m-primary-kicker">PRIMARY OWNER</text>
+  <text x="1030.0" y="473" text-anchor="middle" class="m-primary-title">Owns V5 end-to-end</text>
+  <text x="1030.0" y="489" text-anchor="middle" class="m-primary-hint">streaming · HBase</text>
+  <rect x="32" y="528" width="14" height="12" rx="2" fill="#2d3142"/>
+  <text x="54" y="538" class="m-legend">Primary — end-to-end ownership of one area</text>
+  <rect x="342" y="528" width="14" height="12" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.22)"/>
+  <text x="364" y="538" class="m-legend">Peer slice — bounded work in one of the other four areas</text>
+  <text x="792" y="538" class="m-legend-mono">(new)</text>
+  <text x="830" y="538" class="m-legend">slice to add while rebalancing</text>
+  <text x="32" y="560" class="m-legend" fill="#7a8399">Each row has 1 primary + 4 peers. Each column has 1 primary + 4 peers. No area has a single contributor; no member works in one layer only.</text>
+</svg>
+      </div>
+      <figcaption><span class="fig-label">Map 00 · the 5×5 matrix</span><strong>Dark cells are primary ownership; white cells are peer slices.</strong> The diagonal is the primary assignment. Every row and every column has exactly one primary and four peers, so no member owns a layer alone and no area has a single contributor. <code>(new)</code> marks slices to add while rebalancing from the current branch history; all other modules already exist on <code>main</code>.</figcaption>
+    </figure>
+
+    <section class="section" aria-labelledby="members-h">
+      <div class="section-head">
+        <p class="eyebrow">01 · Member maps</p>
+        <h2 id="members-h">Open a role map</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="member-table">
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">Primary area</th><th scope="col">Peer slices in the other four areas</th><th scope="col">Map</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>Insaf<br><span class="area-code" style="margin:0.15rem 0 0;text-transform:none;letter-spacing:0;">Insaf Saouiki</span></td>
+            <td><span class="area-code">V1</span>Data Platform &amp; Quality</td>
+            <td>orchestrator · warehouse validator · ML summaries · HBase persistence</td>
+            <td><a href="insaf.html">Open map →</a></td>
+          </tr>
+          <tr>
+            <td>Alae<br><span class="area-code" style="margin:0.15rem 0 0;text-transform:none;letter-spacing:0;">Alae Moussalaachiri</span></td>
+            <td><span class="area-code">V2</span>Batch Processing &amp; MapReduce</td>
+            <td>Pig ETL · query runner · Spark MLlib · stream transforms</td>
+            <td><a href="alae.html">Open map →</a></td>
+          </tr>
+          <tr>
+            <td>Yassmine<br><span class="area-code" style="margin:0.15rem 0 0;text-transform:none;letter-spacing:0;">Yassmine Hanjaf</span></td>
+            <td><span class="area-code">V3</span>Warehouse, SQL &amp; Performance</td>
+            <td>calibrated generator · batch scoring · predictions API · alerts/state API</td>
+            <td><a href="yassmine.html">Open map →</a></td>
+          </tr>
+          <tr>
+            <td>Naoufal<br><span class="area-code" style="margin:0.15rem 0 0;text-transform:none;letter-spacing:0;">Naoufal El Ouahabi</span></td>
+            <td><span class="area-code">V4</span>Machine Learning</td>
+            <td>quality audit · Parquet build · plots + benchmark API · streaming inference</td>
+            <td><a href="naoufal.html">Open map →</a></td>
+          </tr>
+          <tr>
+            <td>Motee<br><span class="area-code" style="margin:0.15rem 0 0;text-transform:none;letter-spacing:0;">Motee Ibnmrabet</span></td>
+            <td><span class="area-code">V5</span>Real-time Streaming &amp; HBase</td>
+            <td>stream emitter · HDFS export checks · benchmark suite · parity validator</td>
+            <td><a href="motee.html">Open map →</a></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-h">
+      <div class="section-head">
+        <p class="eyebrow">02 · Design rationale</p>
+        <h2 id="why-h">Why this split holds up</h2>
+      </div>
+      <div class="index-grid">
+        <div>
+          <ul class="source-list">
+            <li><strong>Stream-aligned ownership</strong>Team Topologies argues for teams that own an end-to-end slice, treats cognitive load as a real budget, and keeps the platform as the thinnest viable layer — not a person or a gate.</li>
+            <li><strong>Projects, not tasks</strong>Shape Up (chapters 10 and 12) says to organise by structure rather than by person, avoid grab-bag scopes such as “backend” or “frontend”, and split a backend iceberg into independently completable parts.</li>
+            <li><strong>Who builds it owns it</strong>Google SRE describes how a development/operations split breeds conflict; engineers need ownership of the production shape of what they build.</li>
+            <li><strong>Data engineering is wider than copying</strong>Real data-engineering scope covers pipelines, quality, formats, resilience, scaling and production readiness. Moving files to HDFS is one small slice, not a role pillar.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="boundary" style="margin-top:0"><strong>Refused:</strong> a dedicated frontend owner, a dedicated FastAPI/platform owner, a dedicated data-copying owner, and layer handoffs such as data → batch → warehouse → ML → streaming → API.</p>
+          <p class="boundary"><strong>Accepted:</strong> equal structural load is checkable; identical hours are not. Each primary carries integration weight, each peer slice is bounded, and the allocation is rebalanced from actual tracking after the work exists.</p>
+          <p class="boundary"><strong>Not inflated:</strong> shell wrappers, single endpoints, health checks, KPI cards, filters and compose snippets travel with the capability that needs them. They never become someone's main role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="scope-h">
+      <div class="section-head">
+        <p class="eyebrow">03 · Scope guard</p>
+        <h2 id="scope-h">What is deliberately not in these maps</h2>
+      </div>
+      <div class="rules">
+        <div class="rule"><h3>Backend only, for now</h3><p>The frontend already exists in the repository, but it is excluded from this allocation so the backend contract can be finished and validated first. When the frontend is sliced later, it will be split across all five members — no single frontend lead.</p></div>
+        <div class="rule"><h3>New slices are visible, not hidden</h3><p>Nine planned modules are tagged <code>(new)</code>: two ingest-contract modules in V1 and seven bounded peer-slice modules that close coverage gaps. They are small additions to implement during the rebalance, not code presented as already built.</p></div>
+        <div class="rule"><h3>One shared kernel, no owner</h3><p><code>backend/app/main.py</code>, <code>artifacts.py</code> and shared conventions are maintained collectively. Every member owns the routers, validation and tests for their capabilities; nobody is the API person.</p></div>
+        <div class="rule"><h3>Docker and tests travel with the slice</h3><p>Image changes, run scripts, compose services and smoke tests belong to the capability that needs them. Every slice includes tests; there is no separate test or DevOps owner.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Maintenance Prédictive · backend role map · overview</span>
+      <a href="README.md">Read the map conventions →</a>
+    </footer>
+  </main>
+</body>
+</html>

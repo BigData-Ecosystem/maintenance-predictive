@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naoufal — Machine Learning · Role map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75;
+  --soft: #7a8399; --rule: rgba(45,49,66,0.12); --rule-strong: rgba(45,49,66,0.22);
+  --accent: #eb6c36; --accent-tint: rgba(235,108,54,0.08); --link: #2e5aa8;
+  --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+body {
+  min-height: 100vh; padding: 2.5rem 2rem 3rem; background: var(--paper); color: var(--ink);
+  font-family: var(--sans); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { width: 100%; max-width: 1160px; margin: 0 auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule);
+  color: var(--soft); font: 500 0.67rem/1.4 var(--mono);
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.topbar a { color: var(--link); text-decoration: none; letter-spacing: 0.12em; }
+.topbar a:hover { text-decoration: underline; }
+.eyebrow {
+  margin-bottom: 0.65rem; color: var(--muted);
+  font: 500 0.66rem/1.4 var(--mono); letter-spacing: 0.18em; text-transform: uppercase;
+}
+h1 {
+  margin-bottom: 1rem; color: var(--ink);
+  font: 400 clamp(2.1rem, 3.4vw + 1rem, 3.45rem)/1.05 var(--serif);
+  letter-spacing: -0.015em; max-width: 22ch;
+}
+h1 em { font-style: italic; }
+.h1-sep { color: var(--soft); }
+.lede { max-width: 72ch; color: var(--muted); font-size: 1.03rem; line-height: 1.65; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+.facts li { padding: 0.95rem 1.25rem 0.95rem 0; }
+.facts li:not(:first-child) { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.fact-k {
+  display: block; margin-bottom: 0.35rem; color: var(--soft);
+  font: 500 0.62rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.fact-v { display: block; color: var(--ink); font-size: 0.84rem; line-height: 1.45; }
+
+.figure { margin-top: 2.25rem; }
+.diagram-scroll { overflow-x: auto; padding: 0.25rem 0 0.5rem; }
+.diagram-scroll svg { display: block; width: 100%; min-width: 980px; height: auto; }
+figcaption {
+  max-width: 88ch; margin-top: 0.85rem; padding-top: 0.75rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.84rem; line-height: 1.6;
+}
+figcaption strong { color: var(--ink); font-weight: 600; }
+.fig-label {
+  display: inline-block; margin-right: 0.5rem; color: var(--soft);
+  font: 500 0.64rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+.section { margin-top: 3.25rem; }
+.section-head { margin-bottom: 1.35rem; }
+.section-head .eyebrow { margin-bottom: 0.45rem; }
+h2 {
+  font: 400 clamp(1.55rem, 1.8vw + 0.8rem, 2.15rem)/1.12 var(--serif);
+  letter-spacing: -0.01em; color: var(--ink); max-width: 34ch;
+}
+.split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 2rem; align-items: start; }
+.prose p { max-width: 68ch; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+.prose p + p { margin-top: 0.8rem; }
+.checklist { margin-top: 1.15rem; list-style: none; border-top: 1px solid var(--rule); }
+.checklist li {
+  position: relative; padding: 0.7rem 0 0.7rem 1.5rem; border-bottom: 1px solid var(--rule);
+  color: var(--ink); font-size: 0.9rem; line-height: 1.55;
+}
+.checklist li::before {
+  content: "—"; position: absolute; left: 0; color: var(--soft); font-family: var(--mono);
+}
+.aside-card {
+  padding: 1.25rem 1.35rem; background: #fff; border: 1px solid var(--rule);
+  border-left: 2px solid var(--accent); border-radius: 6px;
+}
+.aside-card .card-eyebrow {
+  margin-bottom: 0.65rem; color: var(--muted);
+  font: 500 0.64rem var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.aside-card p:last-child { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); }
+.slice-table, .member-table {
+  width: 100%; min-width: 760px; border-collapse: collapse; text-align: left;
+}
+.slice-table th, .member-table th {
+  padding: 0.6rem 0.9rem 0.6rem 0; color: var(--soft);
+  font: 500 0.62rem var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
+  border-bottom: 1px solid var(--rule); vertical-align: bottom;
+}
+.slice-table td, .member-table td {
+  padding: 0.95rem 0.9rem 0.95rem 0; border-bottom: 1px solid var(--rule);
+  vertical-align: top; color: var(--muted); font-size: 0.88rem; line-height: 1.55;
+}
+.slice-table td:first-child { width: 22%; color: var(--ink); font-weight: 500; }
+.area-code {
+  display: block; margin-bottom: 0.25rem; color: var(--soft);
+  font: 500 0.66rem var(--mono); letter-spacing: 0.12em;
+}
+.slice-table td:nth-child(2) { width: 38%; color: var(--ink); }
+.slice-table td:last-child { width: 40%; }
+.tag {
+  display: inline-block; margin-left: 0.25rem; padding: 0.06rem 0.32rem;
+  border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--ink);
+  font: 600 0.58rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.boundary {
+  margin-bottom: 1.25rem; padding: 0.9rem 1rem; border-left: 2px solid var(--ink);
+  background: rgba(45,49,66,0.035); border-radius: 0 4px 4px 0;
+  color: var(--ink); font-size: 0.88rem; line-height: 1.6;
+}
+.rules {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.25rem; border-top: 1px solid var(--rule);
+}
+.rule { padding: 1.05rem 0 1.1rem; border-bottom: 1px solid var(--rule); }
+.rule h3 { margin-bottom: 0.35rem; color: var(--ink); font: 600 0.92rem/1.35 var(--sans); }
+.rule p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+.balance-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.stat { padding: 1.15rem 1.25rem 1.15rem 0; }
+.stat + .stat { padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.stat-num { display: block; color: var(--ink); font: 400 2.6rem/1 var(--serif); letter-spacing: -0.02em; }
+.stat h3 { margin-top: 0.4rem; color: var(--ink); font: 600 0.86rem/1.35 var(--sans); }
+.stat p { margin-top: 0.25rem; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+.callout {
+  margin-top: 1.8rem; padding-left: 1.15rem; border-left: 2px solid var(--accent);
+  color: var(--ink); font: italic 400 1.14rem/1.55 var(--serif); max-width: 62ch;
+}
+
+.member-table td:first-child { color: var(--ink); font-weight: 600; }
+.member-table td:nth-child(2) { width: 22%; color: var(--ink); }
+.member-table td:last-child { width: 16%; text-align: right; white-space: nowrap; }
+.member-table a { color: var(--link); text-decoration: none; font: 500 0.74rem var(--mono); letter-spacing: 0.04em; }
+.member-table a:hover { text-decoration: underline; }
+.index-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.25rem; align-items: start; }
+.source-list { list-style: none; border-top: 1px solid var(--rule); }
+.source-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+.source-list strong { display: block; margin-bottom: 0.15rem; color: var(--ink); font-weight: 600; }
+
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+  margin-top: 3.25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--soft); font: 400 0.68rem/1.6 var(--mono); letter-spacing: 0.06em;
+}
+.footer a { color: var(--link); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 880px) {
+  body { padding: 1.75rem 1.25rem 2.5rem; }
+  .topbar { flex-direction: column; gap: 0.4rem; }
+  .facts { grid-template-columns: 1fr; }
+  .facts li { padding: 0.75rem 0; }
+  .facts li:not(:first-child) { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .split, .index-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rules { grid-template-columns: 1fr; }
+  .balance-row { grid-template-columns: 1fr; }
+  .stat { padding: 0.9rem 0; }
+  .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar" aria-label="Role map navigation">
+      <a href="index.html">← All role maps</a>
+      <span>Maintenance Prédictive · backend scope · Naoufal</span>
+    </nav>
+
+    <header class="header">
+      <p class="eyebrow">Role map · backend scope · Naoufal El Ouahabi</p>
+      <h1>Naoufal <span class="h1-sep">—</span> <em>Machine Learning</em></h1>
+      <p class="lede">Naoufal owns the ML contract: 30-minute feature windows, labels, temporal split and class weights, plus the model API and its integration tests. Four peer slices sit in data quality, the Parquet warehouse build, benchmark plots and streaming inference.</p>
+      <ul class="facts" aria-label="Role at a glance">
+      <li><span class="fact-k">Primary</span><span class="fact-v">V4 · Machine Learning</span></li>
+      <li><span class="fact-k">Peer slices</span><span class="fact-v">V1 quality audit · V2 Parquet warehouse build · V3 plots + benchmark API · V5 streaming inference</span></li>
+      <li><span class="fact-k">API surface</span><span class="fact-v"><code>/api/model</code>, <code>/api/quality</code>, <code>/api/warehouse/plots</code>, <code>/api/stream/predictions</code></span></li>
+      </ul>
+    </header>
+
+    <figure class="figure">
+      <div class="diagram-scroll">
+<svg viewBox="0 0 1160 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="naoufal-map-title naoufal-map-desc">
+  <title id="naoufal-map-title">Naoufal&#x27;s backend role map across five capability areas</title>
+  <desc id="naoufal-map-desc">Five backend capability cards from V1 to V5. Naoufal is primary owner of V4 Machine Learning, with bounded peer slices in V1 Data Platform and Quality, V2 Batch Processing and MapReduce, V3 Warehouse SQL and Performance, and V5 Streaming and HBase. Every card connects to a shared API kernel maintained collectively.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="0.8" fill="rgba(45,49,66,0.10)"/>
+    </pattern>
+  </defs>
+  <style>
+    .role-chip { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7px; font-weight: 600; letter-spacing: 0.08em; }
+    .area-code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #2d3142; }
+    .card-title { font-family: 'Geist', system-ui, sans-serif; font-size: 12.5px; font-weight: 600; fill: #2d3142; }
+    .card-label { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 6.8px; font-weight: 500; letter-spacing: 0.11em; }
+    .card-line { font-family: 'Geist', system-ui, sans-serif; font-size: 9.4px; font-weight: 400; fill: #4f5d75; }
+    .card-line-strong { font-family: 'Geist', system-ui, sans-serif; font-size: 9.4px; font-weight: 500; fill: #2d3142; }
+    .file-line { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.6px; fill: #4f5d75; }
+    .file-label { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 6.6px; font-weight: 500; letter-spacing: 0.12em; fill: #7a8399; }
+    .kernel-label { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 7.4px; font-weight: 600; letter-spacing: 0.13em; fill: #4f5d75; }
+    .kernel-main { font-family: 'Geist', system-ui, sans-serif; font-size: 10.6px; font-weight: 500; fill: #2d3142; }
+    .kernel-sub { font-family: 'Geist', system-ui, sans-serif; font-size: 9.4px; fill: #4f5d75; }
+    .legend-text { font-family: 'Geist', system-ui, sans-serif; font-size: 9.4px; fill: #4f5d75; }
+    .legend-mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 8px; fill: #2d3142; }
+  </style>
+  <rect width="1160" height="448" fill="#f5f5f5"/>
+  <rect width="1160" height="448" fill="url(#dots)"/>
+
+  <line x1="132" y1="292" x2="132" y2="324" stroke="rgba(45,49,66,0.26)" stroke-width="1"/>
+  <line x1="348" y1="292" x2="348" y2="324" stroke="rgba(45,49,66,0.26)" stroke-width="1"/>
+  <line x1="564" y1="292" x2="564" y2="324" stroke="rgba(45,49,66,0.26)" stroke-width="1"/>
+  <line x1="780" y1="292" x2="780" y2="324" stroke="rgba(45,49,66,0.26)" stroke-width="1"/>
+  <line x1="996" y1="292" x2="996" y2="324" stroke="rgba(45,49,66,0.26)" stroke-width="1"/>
+  <rect x="32" y="324" width="1064" height="60" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.16)"/>
+  <text x="48" y="349" class="kernel-label">SHARED API KERNEL</text>
+  <text x="48" y="364" class="kernel-sub" font-size="8.6">maintained collectively</text>
+  <line x1="204" y1="336" x2="204" y2="372" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+  <text x="222" y="349" class="kernel-main">Every member owns the routers, validation and tests for their capabilities.</text>
+  <text x="222" y="367" class="kernel-sub">Thin shared kernel (main.py, artifact readers) is maintained collectively — no dedicated API, platform or DevOps owner.</text>
+  <g aria-label="V1 Data Platform &amp; Quality peer slice">
+    <rect x="32" y="28" width="200" height="264" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1"/>
+    <rect x="44" y="40" width="64" height="16" rx="8" fill="rgba(45,49,66,0.08)"/>
+    <text x="76.0" y="51" text-anchor="middle" class="role-chip" fill="#4f5d75">PEER SLICE</text>
+    <text x="220" y="52" text-anchor="end" class="area-code">V1</text>
+    <text x="44" y="78" class="card-title">Data Platform &amp; Quality</text>
+    <line x1="44" y1="92" x2="220" y2="92" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+    <text x="44" y="112" class="card-label" fill="#7a8399">BOUNDED PEER SLICE</text>
+    <text x="44" y="132" class="card-line">PySpark quality audit;</text>
+    <text x="44" y="148" class="card-line">/api/quality report logic</text>
+    <text x="44" y="164" class="card-line">and tests</text>
+    <text x="44" y="222" class="file-label">KEY FILES · SURFACE</text>
+    <text x="44" y="238" class="file-line">generator/quality_audit.py <tspan font-weight="600" fill="#2d3142">(new)</tspan></text>
+    <text x="44" y="252" class="file-line">/api/quality</text>
+  </g>
+  <g aria-label="V2 Batch &amp; MapReduce peer slice">
+    <rect x="248" y="28" width="200" height="264" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1"/>
+    <rect x="260" y="40" width="64" height="16" rx="8" fill="rgba(45,49,66,0.08)"/>
+    <text x="292.0" y="51" text-anchor="middle" class="role-chip" fill="#4f5d75">PEER SLICE</text>
+    <text x="436" y="52" text-anchor="end" class="area-code">V2</text>
+    <text x="260" y="78" class="card-title">Batch &amp; MapReduce</text>
+    <line x1="260" y1="92" x2="436" y2="92" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+    <text x="260" y="112" class="card-label" fill="#7a8399">BOUNDED PEER SLICE</text>
+    <text x="260" y="132" class="card-line">Spark partitioned Parquet build;</text>
+    <text x="260" y="148" class="card-line">machine_daily table;</text>
+    <text x="260" y="164" class="card-line">build tests</text>
+    <text x="260" y="222" class="file-label">KEY FILES · SURFACE</text>
+    <text x="260" y="238" class="file-line">warehouse/build_warehouse.py</text>
+    <text x="260" y="252" class="file-line">deploy/scripts/run_warehouse.sh</text>
+  </g>
+  <g aria-label="V3 Warehouse, SQL &amp; Perf. peer slice">
+    <rect x="464" y="28" width="200" height="264" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1"/>
+    <rect x="476" y="40" width="64" height="16" rx="8" fill="rgba(45,49,66,0.08)"/>
+    <text x="508.0" y="51" text-anchor="middle" class="role-chip" fill="#4f5d75">PEER SLICE</text>
+    <text x="652" y="52" text-anchor="end" class="area-code">V3</text>
+    <text x="476" y="78" class="card-title">Warehouse, SQL &amp; Perf.</text>
+    <line x1="476" y1="92" x2="652" y2="92" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+    <text x="476" y="112" class="card-label" fill="#7a8399">BOUNDED PEER SLICE</text>
+    <text x="476" y="132" class="card-line">Plotting pipeline + plots;</text>
+    <text x="476" y="148" class="card-line">benchmark &amp; plot API logic</text>
+    <text x="476" y="164" class="card-line">+ tests</text>
+    <text x="476" y="222" class="file-label">KEY FILES · SURFACE</text>
+    <text x="476" y="238" class="file-line">warehouse/plot_results.py</text>
+    <text x="476" y="252" class="file-line">/api/warehouse/plots</text>
+  </g>
+  <g aria-label="V4 Machine Learning primary">
+    <rect x="680" y="28" width="200" height="264" rx="6" fill="rgba(235,108,54,0.07)" stroke="#eb6c36" stroke-width="1.2"/>
+    <rect x="692" y="40" width="56" height="16" rx="8" fill="rgba(235,108,54,0.20)"/>
+    <text x="720.0" y="51" text-anchor="middle" class="role-chip" fill="#eb6c36">PRIMARY</text>
+    <text x="868" y="52" text-anchor="end" class="area-code">V4</text>
+    <text x="692" y="78" class="card-title">Machine Learning</text>
+    <line x1="692" y1="92" x2="868" y2="92" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+    <text x="692" y="112" class="card-label" fill="#eb6c36">OWNS END-TO-END · NO HANDOFF</text>
+    <text x="692" y="132" class="card-line-strong">30-min feature contract, labels</text>
+    <text x="692" y="148" class="card-line-strong">Temporal split + class weights</text>
+    <text x="692" y="164" class="card-line-strong">Model API + integration tests</text>
+    <text x="692" y="180" class="card-line-strong">Offline/streaming parity contract</text>
+    <text x="692" y="196" class="card-line-strong">ML artefacts contract</text>
+    <text x="692" y="222" class="file-label">KEY FILES · SURFACE</text>
+    <text x="692" y="238" class="file-line">ml/features.py</text>
+    <text x="692" y="252" class="file-line">/api/model</text>
+    <text x="692" y="266" class="file-line">tests/test_ml.py</text>
+    <text x="692" y="280" class="file-line">ML docs + contracts</text>
+  </g>
+  <g aria-label="V5 Streaming &amp; HBase peer slice">
+    <rect x="896" y="28" width="200" height="264" rx="6" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1"/>
+    <rect x="908" y="40" width="64" height="16" rx="8" fill="rgba(45,49,66,0.08)"/>
+    <text x="940.0" y="51" text-anchor="middle" class="role-chip" fill="#4f5d75">PEER SLICE</text>
+    <text x="1084" y="52" text-anchor="end" class="area-code">V5</text>
+    <text x="908" y="78" class="card-title">Streaming &amp; HBase</text>
+    <line x1="908" y1="92" x2="1084" y2="92" stroke="rgba(45,49,66,0.10)" stroke-width="1"/>
+    <text x="908" y="112" class="card-label" fill="#7a8399">BOUNDED PEER SLICE</text>
+    <text x="908" y="132" class="card-line">Model load, vector assembly,</text>
+    <text x="908" y="148" class="card-line">window scoring, risk levels;</text>
+    <text x="908" y="164" class="card-line">/api/stream/predictions + tests</text>
+    <text x="908" y="222" class="file-label">KEY FILES · SURFACE</text>
+    <text x="908" y="238" class="file-line">streaming/inference.py <tspan font-weight="600" fill="#2d3142">(new)</tspan></text>
+    <text x="908" y="252" class="file-line">/api/stream/predictions</text>
+  </g>
+  <rect x="32" y="402" width="14" height="12" rx="2" fill="rgba(235,108,54,0.10)" stroke="#eb6c36" stroke-width="1"/>
+  <text x="54" y="412" class="legend-text">Primary — end-to-end ownership of one area</text>
+  <rect x="296" y="402" width="14" height="12" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.24)"/>
+  <text x="318" y="412" class="legend-text">Peer — bounded slice in each other area</text>
+  <text x="592" y="412" class="legend-mono" font-weight="600">(new)</text>
+  <text x="630" y="412" class="legend-text">slice to add in the rebalance</text>
+  <line x1="848" y1="402" x2="848" y2="414" stroke="rgba(45,49,66,0.36)" stroke-width="1"/>
+  <text x="860" y="412" class="legend-text">plugs into the shared API kernel</text>
+</svg>
+      </div>
+      <figcaption><span class="fig-label">Map 01 · role coverage</span><strong>Five backend areas, one primary plus four peers.</strong> Accent marks Naoufal's primary area; white cards are bounded peer slices. The shared API kernel below is collective, and <code>(new)</code> marks slices to add while rebalancing from the current branch history.</figcaption>
+    </figure>
+
+    <section class="section" aria-labelledby="primary-h">
+      <div class="section-head">
+        <p class="eyebrow">01 · Primary ownership</p>
+        <h2 id="primary-h">What Naoufal owns end-to-end in V4</h2>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p>V4 is deliberately contract-heavy. The primary owns the meaning of a feature, label, split and weight, the model API and the integration tests. Training, batch scoring, summaries and parity checks are bounded peer contributions around that contract.</p><p>That split protects the project from the usual ML failure: a model that scores well offline and silently disagrees with the streaming job. Feature names, windows and the 30-minute label horizon are defined once and checked on both paths.</p>
+          <ul class="checklist">
+          <li>Feature contract: 30-minute sliding windows (1-minute slide), 12 features (<code>mean</code>, <code>std</code>, <code>max</code>, <code>range</code> per sensor), 30-minute-ahead label and temporal split.</li>
+          <li>Class weighting and the offline/streaming parity contract; definitions live in <code>ml/features.py</code> and are documented for training and inference.</li>
+          <li><code>/api/model</code> and the ML artefact contract: metrics, thresholds, feature importances and prediction summaries.</li>
+          <li>ML integration and tests (<code>tests/test_ml.py</code>, parity fixtures) plus leakage constraints on the temporal split.</li>
+          </ul>
+        </div>
+        <aside class="aside-card" aria-label="Removal test">
+          <p class="card-eyebrow">Removal test</p>
+          <p>Without Naoufal, there is no authoritative definition of a feature window, label horizon, temporal split or class weight. Training and streaming inference drift, the model API exposes undefined semantics, and offline/streaming parity becomes an accident instead of a test.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="peers-h">
+      <div class="section-head">
+        <p class="eyebrow">02 · Peer slices</p>
+        <h2 id="peers-h">One bounded slice in each of the other four areas</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="slice-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Slice Naoufal owns there</th><th scope="col">Contract it protects</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><span class="area-code">V1</span>Data Platform &amp; Quality</td>
+            <td><code>generator/quality_audit.py</code> (new): PySpark audit of generator output; <code>/api/quality</code> report logic and tests.</td>
+            <td>Checks generated data at scale and exposes one consistent quality report.</td>
+          </tr>
+          <tr>
+            <td><span class="area-code">V2</span>Batch Processing &amp; MapReduce</td>
+            <td><code>warehouse/build_warehouse.py</code> and <code>run_warehouse.sh</code>: Spark partitioned Parquet build and <code>machine_daily</code> with tests.</td>
+            <td>Produces the warehouse tables that SQL and benchmarks read.</td>
+          </tr>
+          <tr>
+            <td><span class="area-code">V3</span>Warehouse, SQL &amp; Performance</td>
+            <td><code>warehouse/plot_results.py</code> plus benchmark/plot API logic and tests.</td>
+            <td>Turns benchmark numbers into plots and a stable API response.</td>
+          </tr>
+          <tr>
+            <td><span class="area-code">V5</span>Real-time Streaming &amp; HBase</td>
+            <td><code>streaming/inference.py</code> (new): model load, vector assembly, window scoring and risk levels; <code>/api/stream/predictions</code>; parity tests.</td>
+            <td>Applies the saved model to live windows so online and offline features stay aligned.</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-h">
+      <div class="section-head">
+        <p class="eyebrow">03 · Shared kernel and boundaries</p>
+        <h2 id="rules-h">Cooperation by contract, not by handoff</h2>
+      </div>
+      <p class="boundary"><strong>Primary edge — V4 belongs to Naoufal.</strong> Training (<code>ml/spark_ml.py</code>) is Alae's peer slice; batch scoring is Yassmine's; post-processing is Insaf's; parity tooling is Motee's. Naoufal owns the feature/label contract, <code>/api/model</code> and ML coherence.</p>
+      <div class="rules">
+        <div class="rule"><h3>No dedicated API owner</h3><p>Every member writes the routers, validation and tests for their own capabilities. <code>main.py</code> and <code>artifacts.py</code> are a thin shared kernel maintained collectively — not a service desk.</p></div>
+        <div class="rule"><h3>No layer handoffs</h3><p>A boundary is a contract, not a queue. Peers edit the area's code and tests alongside its primary instead of filing requests across a wall.</p></div>
+        <div class="rule"><h3>Docker travels with the capability</h3><p>The compose service, run script, image change and smoke test for a capability ship with the member who owns that slice. There is no separate DevOps or platform role.</p></div>
+        <div class="rule"><h3>Frontend is out of scope for now</h3><p>These maps cover backend effort only. When the frontend is rebalanced later, it will be sliced across all five members with no single frontend lead.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="balance-h">
+      <div class="section-head">
+        <p class="eyebrow">04 · Balance check</p>
+        <h2 id="balance-h">Same shape for every member</h2>
+      </div>
+      <div class="balance-row">
+        <div class="stat"><span class="stat-num">1</span><h3>Primary area</h3><p>End-to-end ownership of one area — contract, code, API, tests, artefacts and integration.</p></div>
+        <div class="stat"><span class="stat-num">4</span><h3>Peer slices</h3><p>One bounded slice in every other area: real code and tests with an integration surface.</p></div>
+        <div class="stat"><span class="stat-num">5</span><h3>Areas touched</h3><p>Every member works across data, batch, warehouse, ML and streaming. Nobody is parked in a layer.</p></div>
+      </div>
+      <p class="callout">Equality here is structural and comparable, not a claim of identical lines or hours. The primary area carries integration weight; peer slices are deliberately bounded. Track real effort after the rebalance and move a slice if one role starts to drift heavier.</p>
+    </section>
+
+    <footer class="footer">
+      <a href="index.html">← Back to the 5×5 role matrix</a>
+      <span>Naoufal · V4 primary · backend role map</span>
+    </footer>
+  </main>
+</body>
+</html>

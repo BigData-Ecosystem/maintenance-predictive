@@ -5,7 +5,7 @@ set -euo pipefail
 EXPORT_DIR="${EXPORT_DIR:-data/runtime/hdfs_export}"
 mkdir -p "$EXPORT_DIR/counts" "$EXPORT_DIR/stats"
 
-docker compose run --rm -T pig bash -lc "
+docker compose --profile jobs run --rm -T pig bash -lc "
   mkdir -p /app/${EXPORT_DIR}/counts /app/${EXPORT_DIR}/stats
   for k in raw valid clean; do
     hdfs dfs -get -f /projet/counts/\$k/part-* /app/${EXPORT_DIR}/counts/\$k 2>/dev/null || true

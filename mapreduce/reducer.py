@@ -15,23 +15,22 @@ def emit(key: str, acc: dict) -> None:
         return
     machine_id, date = key.split(",", 1)
     print(
-        ",".join(
-            [
-                machine_id,
-                date,
-                str(n),
-                f"{acc['t_min']:.3f}",
-                f"{acc['t_max']:.3f}",
-                f"{acc['t_sum'] / n:.3f}",
-                f"{acc['v_min']:.3f}",
-                f"{acc['v_max']:.3f}",
-                f"{acc['v_sum'] / n:.3f}",
-                f"{acc['p_min']:.3f}",
-                f"{acc['p_max']:.3f}",
-                f"{acc['p_sum'] / n:.3f}",
-                str(acc["panne"]),
-                f"{acc['panne'] / n:.5f}",
-            ]
+        "%s,%s,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%d,%.5f"
+        % (
+            machine_id,
+            date,
+            n,
+            acc["t_min"],
+            acc["t_max"],
+            acc["t_sum"] / n,
+            acc["v_min"],
+            acc["v_max"],
+            acc["v_sum"] / n,
+            acc["p_min"],
+            acc["p_max"],
+            acc["p_sum"] / n,
+            acc["panne"],
+            acc["panne"] / n,
         )
     )
 

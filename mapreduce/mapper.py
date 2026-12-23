@@ -24,7 +24,7 @@ def main() -> None:
         if panne not in (0, 1):
             continue
         date = event_time[:10]
-        print(f"{machine_id},{date}\t{temp:.4f},{vib:.4f},{pres:.4f},{panne}")
+        print("%s,%s\t%.4f,%.4f,%.4f,%d" % (machine_id, date, temp, vib, pres, panne))
 
 
 if __name__ == "__main__":

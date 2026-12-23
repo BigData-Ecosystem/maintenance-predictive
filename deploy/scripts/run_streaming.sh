@@ -14,7 +14,7 @@ RESET="${RESET_CHECKPOINTS:-1}"
 HOST_UID="$(id -u)"
 HOST_GID="$(id -g)"
 
-docker compose run --rm -T \
+docker compose --profile jobs run --rm -T \
   -e RUN_SECONDS="$RUN_SECONDS" \
   -e INPUT_PATH="$INPUT_PATH" \
   -e OUTPUT_DIR="$OUTPUT_DIR" \

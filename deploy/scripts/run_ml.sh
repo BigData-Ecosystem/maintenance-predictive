@@ -24,7 +24,7 @@ DRIVER_MEMORY="${DRIVER_MEMORY:-4g}"
 HOST_UID="$(id -u)"
 HOST_GID="$(id -g)"
 
-docker compose run --rm -T \
+docker compose --profile jobs run --rm -T \
   -e ML_INPUT="$ML_INPUT" \
   -e ML_ARTIFACTS="$ML_ARTIFACTS" \
   -e MODEL_PATH="$MODEL_PATH" \

@@ -71,6 +71,7 @@ def build_spark(app_name: str = "MaintenancePredictiveStreaming") -> SparkSessio
     return (
         SparkSession.builder.appName(app_name)
         .config("spark.sql.shuffle.partitions", "4")
+        .config("spark.sql.session.timeZone", "UTC")
         .config("spark.streaming.backpressure.enabled", "true")
         .config("spark.sql.streaming.forceDeleteTempCheckpointLocation", "true")
         .getOrCreate()
