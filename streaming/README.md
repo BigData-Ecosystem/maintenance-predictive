@@ -21,6 +21,25 @@ puis écrire dans HBase et dans des fichiers JSON de secours pour l'API.
    - `predictions`    clé `machine_id#timestamp_inversé`
    - timestamp inversé = `9999999999999 - epoch_ms` sur 13 chiffres (plus récent en premier).
 
+## Inférence et contrat de features (Naoufal — slice V5)
+`streaming/inference.py` centralise les helpers purs partagés par le job et
+l'API : chargement/validation du manifeste modèle (`model_manifest.json`, seuil
+`deployment.default_threshold`, contrat de 12 features), extraction de la
+probabilité (vecteur Spark, liste, dict), assemblage du vecteur dans l'ordre
+exact de `FEATURE_COLS`, construction des enregistrements de prédiction avec
+clé HBase inversée, filtres/tri/résumé pour `/api/stream/predictions`.
+
+Avant d'activer la requête de prédictions, `spark_streaming.py` valide le
+manifeste (22 contrôles) ; si le modèle ou le manifeste est absent/invalide,
+les alertes et l'état continuent mais les prédictions sont désactivées. Le score
+batch hors-ligne (`ml/score_batch.py`) et le flux utilisent le même contrat de
+features et de niveaux de risque (`élevé` ≥ 0,7, `moyen` ≥ 0,4, `faible` sinon).
+
+`/api/stream/predictions` accepte `machine_id`, `risk_level`, `prediction`,
+`min_probability`, `max_probability`, `window_from`, `window_to`, `sort`,
+`order`, `offset` et `limit` (422 sur paramètre invalide), et renvoie `total`,
+`returned`, `summary`, `filtered_summary` et la page `predictions`.
+
 ## Lancement (Docker)
 ```bash
 # 0) Démarrer HBase + HDFS (+ backend/frontend pour l'UI)

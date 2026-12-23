@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools import contracts  # noqa: E402
+from generator import quality_audit  # noqa: E402
 
 router = APIRouter(prefix="/api", tags=["Données et générateur"])
 
@@ -52,11 +53,24 @@ def get_overview():
 
 @router.get("/quality")
 def get_quality():
+    generator = read_json("generator_summary.json", {})
+    cleaning = read_json("cleaning_summary.json", {})
+    audit = read_json("quality_audit.json", {})
+    warehouse_validation = read_json("warehouse_validation.json", {})
+    report = quality_audit.build_quality_report(
+        audit,
+        generator=generator,
+        cleaning=cleaning,
+        warehouse_validation=warehouse_validation,
+    )
     return {
-        "generator": read_json("generator_summary.json", {}),
-        "cleaning": read_json("cleaning_summary.json", {}),
-        "audit": read_json("quality_audit.json", {}),
-        "warehouse_validation": read_json("warehouse_validation.json", {}),
+        "generator": generator,
+        "cleaning": cleaning,
+        "audit": audit,
+        "warehouse_validation": warehouse_validation,
+        "report": report,
+        "valid": report["valid"],
+        "issues": report["issues"],
     }
 
 

@@ -2,11 +2,20 @@
 from __future__ import annotations
 
 import re
+import sys
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 
 from app.artifacts import read_json
+
+ROOT = Path(__file__).resolve().parents[3]
+for _path in (ROOT, ROOT / "ml"):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
+
+from ml import features as ml_features  # noqa: E402
 
 router = APIRouter(prefix="/api", tags=["Machine learning"])
 
@@ -243,12 +252,37 @@ def _machine_risk(predictions: list[dict[str, Any]], top_n: int = 15) -> list[di
 def model_metrics() -> dict[str, Any]:
     metrics = _load_metrics()
     predictions = _load_predictions()
+    manifest = read_json("model_manifest.json", {})
+    manifest = manifest if isinstance(manifest, dict) else {}
+    contract = ml_features.feature_contract()
+    validation = (
+        ml_features.validate_model_contract(manifest, metrics)
+        if manifest
+        else {
+            "valid": False,
+            "checks_total": 0,
+            "checks_passed": 0,
+            "checks": [],
+            "issues": ["model_manifest.json absent"],
+            "contract": contract,
+        }
+    )
     available = bool(metrics)
     if not available:
-        return {"available": False, **EMPTY_METRICS, "predictions_summary": _summary(predictions, {})}
+        return {
+            "available": False,
+            **EMPTY_METRICS,
+            "predictions_summary": _summary(predictions, {}),
+            "contract": contract,
+            "manifest": manifest,
+            "validation": validation,
+        }
     payload = dict(metrics)
     payload["available"] = True
     payload["predictions_summary"] = _summary(predictions, payload)
+    payload["contract"] = contract
+    payload["manifest"] = manifest
+    payload["validation"] = validation
     return payload
 
 
@@ -259,13 +293,27 @@ def model_features() -> dict[str, Any]:
     label = metrics.get("label") if isinstance(metrics.get("label"), dict) else {}
     params = metrics.get("params") if isinstance(metrics.get("params"), dict) else {}
     features = metrics.get("feature_importance") if isinstance(metrics.get("feature_importance"), list) else []
+    contract = ml_features.feature_contract()
+    manifest = read_json("model_manifest.json", {})
+    manifest = manifest if isinstance(manifest, dict) else {}
+    deployment = (
+        manifest.get("deployment")
+        if isinstance(manifest.get("deployment"), dict)
+        else contract.get("deployment", {})
+    )
     return {
         "available": bool(metrics),
         "features": features,
         "feature_columns": dataset.get("features") or DEFAULT_FEATURES,
-        "label": label,
+        "feature_names": list(ml_features.FEATURE_COLS),
+        "definitions": contract["definitions"],
+        "contract": contract,
+        "deployment": deployment,
+        "min_count": contract["min_count"],
+        "label": label or contract["label"],
         "params": params,
         "split": dataset.get("split") or {},
+        "manifest": manifest,
     }
 
 

@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
 
-.PHONY: help up down logs build backend frontend sample full load-hdfs pig mapreduce warehouse ml score-batch bench stream stream-all test clean
+.PHONY: help up down logs build backend frontend sample full load-hdfs pig mapreduce warehouse ml score-batch bench stream stream-all test clean quality-audit
 
 help:
 	@echo "Maintenance Prédictive — commandes utiles"
@@ -13,6 +13,7 @@ help:
 	@echo "  make pig         : lance le nettoyage Pig vers /projet/clean et data/clean"
 	@echo "  make mapreduce   : lance les statistiques Hadoop Streaming vers /projet/stats"
 	@echo "  make warehouse   : construit les tables Parquet partitionnées et exécute les requêtes SQL"
+	@echo "  make quality-audit : audite la qualité des données générées (résumé + CSV bruts)"
 	@echo "  make ml          : entraîne et évalue le Random Forest MLlib"
 	@echo "  make score-batch : score batch hors-ligne avec le modèle sauvegardé"
 	@echo "  make bench       : benchmark CSV / Parquet / Parquet partitionné + graphiques"
@@ -55,6 +56,9 @@ mapreduce:
 
 warehouse:
 	bash deploy/scripts/run_warehouse.sh
+
+quality-audit:
+	bash deploy/scripts/run_quality_audit.sh
 
 ml:
 	bash deploy/scripts/run_ml.sh

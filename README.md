@@ -53,7 +53,7 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 | **Insaf Saouiki** `insafsaouiki16@gmail.com` | `insaf` | Données & générateur + page Vue d'ensemble | `generator/*`, `deploy/scripts/load_hdfs.sh`, `stream_to_hdfs.sh`, `backend/app/routers/insaf.py` (`/api/overview`, `/api/quality`, `/api/dataset1`), `frontend/src/pages/Overview.jsx`, `data/sample/raw`, artefacts dataset/generator |
 | **Alae Moussalaachiri** `alaemoussalaachiri7@gmail.com` | `alae` | Nettoyage Pig + MapReduce + page Machines | `pig/clean.pig`, `mapreduce/{mapper,reducer,local_pipeline,export_hdfs_batch}.py`, `deploy/scripts/{run_pig,run_mapreduce,export_batch_artifacts}.sh`, `backend/app/routers/alae.py` (`/api/machines`, `/api/machines/{id}`, `/api/batch/*`), `frontend/src/pages/Machines.jsx`, `tests/test_batch_pipeline.py` |
 | **Motee Ibnmrabet** `motee.ibnmrabet1@gmail.com` | `motee` | Spark Structured Streaming + HBase + page Alertes | `streaming/{spark_streaming,hbase_writer,hbase_setup}.py`, `deploy/docker/spark/Dockerfile`, `deploy/scripts/{setup_hbase,stream_demo,run_streaming}.sh`, `docker-compose.yml` (service `spark-jobs`, HBase), `backend/app/routers/motee.py` (`/api/alerts*`, `/api/state`, `/api/stream/predictions`, `/api/realtime`), `frontend/src/pages/Alerts.jsx`, `tests/test_streaming.py` |
-| **Naoufal El Ouahabi** `naoufalelouahabi35@gmail.com` | `naoufal` | Spark MLlib + page Prédictions + intégration | `ml/{features,spark_ml,postprocess}.py`, `ml/README.md`, `deploy/scripts/run_ml.sh`, `backend/app/routers/naoufal.py` (`/api/model*`, `/api/predictions*`), `frontend/src/pages/Predictions.jsx`, `tests/test_ml.py`, artefacts ML |
+| **Naoufal El Ouahabi** `elouahabi.naoufal1@gmail.com` (`elouahabi-naoufal`) | `naoufal` | Spark MLlib + page Prédictions + intégration | `ml/{features,spark_ml,postprocess}.py`, `ml/README.md`, `deploy/scripts/run_ml.sh`, `backend/app/routers/naoufal.py` (`/api/model*`, `/api/predictions*`), `frontend/src/pages/Predictions.jsx`, `tests/test_ml.py`, artefacts ML |
 | **Yassmine Hanjaf** `yassminehanjaf@gmail.com` | `yassmine` | Entrepôt Hive/Parquet + benchmarks + page Entrepôt | `warehouse/{hive_ddl.sql,queries.sql,common,build_warehouse,benchmark,plot_results}.py`, `deploy/scripts/{run_warehouse,run_benchmark}.sh`, `backend/app/routers/yassmine.py` (`/api/warehouse/*`), `frontend/src/pages/Warehouse.jsx`, `tests/test_warehouse.py`, artefacts `warehouse_summary.json`, `queries_results.json`, `benchmark.json`, `plots/*.png` |
 
 ## 3. Données et générateur calibré
@@ -75,6 +75,7 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 - **Échantillon de développement** (`data/sample/raw/raw_01..02.csv`, 12 machines,
   2 jours, 60 s) : 34 732 lignes, utilisé pour les artefacts committés et les
   tests rapides.
+- **Audit de qualité** (`generator/quality_audit.py`) : réconciliation générateur / CSV bruts / empreintes SHA-256 ; contrôles `summary.*`, `raw.*`, `raw.duplicate_rate` et `raw.missing_rate` écrits dans `data/artifacts/quality_audit.json` (`make quality-audit`, moteur `spark` ou `local`).
 - **Flux en direct** (`generator/stream.py`) : fichiers écrits en `.csv.tmp`
   puis renommés atomiquement en `.csv`, avec doublons, valeurs manquantes et
   mesures en retard (> watermark 10 min). Scénario démo : `M001` dégrade puis
@@ -160,10 +161,10 @@ python3 -m pytest -q
 | Groupe | Endpoints |
 |---|---|
 | Santé | `GET /api/health` |
-| Données / qualité (Insaf) | `GET /api/overview`, `/api/quality`, `/api/dataset1` |
+| Données / qualité (Insaf) | `GET /api/overview`, `/api/quality` (artefacts bruts + rapport normalisé `report`/`valid`/`issues`), `/api/dataset1` |
 | Machines / batch (Alae) | `GET /api/machines`, `/api/machines/{machine_id}`, `/api/batch/summary`, `/api/batch/daily` |
 | Temps réel (Motee) | `GET /api/alerts` (filtres `machine_id`, `severity`, `search`, `limit`), `/api/alerts/summary`, `/api/state`, `/api/stream/predictions`, `/api/realtime` |
-| ML (Naoufal) | `GET /api/model`, `/api/model/features`, `/api/predictions` (filtres `machine_id`, `risk_level`, `actual_label`, `min_probability`, `limit`), `/api/predictions/summary` |
+| ML (Naoufal) | `GET /api/model`, `/api/model/features` (contrat de features + déploiement), `/api/predictions` (filtres `machine_id`, `risk_level`, `actual_label`, `prediction`, `min_probability`, `max_probability`, `window_from/to`, tri, pagination), `/api/predictions/summary` |
 | Entrepôt (Yassmine) | `GET /api/warehouse/summary`, `/api/warehouse/queries?name=`, `/api/warehouse/benchmark`, `/api/warehouse/plots`, `/api/warehouse/plots/{fichier}.png` |
 
 L'API lit les artefacts dans `DATA_DIR` (`/data` en Docker, `data/` en local) et
@@ -183,10 +184,20 @@ Le job streaming applique le même PipelineModel (`VectorAssembler` +
 `RandomForestClassifier`) aux fenêtres 30 min et écrit les prédictions dans
 HBase (`predictions`) et `stream_predictions.json`.
 
+Le contrat exécutable est centralisé dans `ml/features.py`
+(`feature_contract()`, `feature_mapping()`, `feature_vector()`,
+`label_for_window()`, `split_plan()`, `leakage_checks()`,
+`class_weight_info()`, `validate_model_contract()`), sans dépendance PySpark pour
+les helpers purs. `ml/spark_ml.py` valide le manifeste après entraînement
+(`model_contract_validation.json`) et `streaming/inference.py` valide le même
+contrat avant d'activer l'inférence en flux. Les tests couvrent la parité
+vecteur hors-ligne / streaming, le manifeste committé (22 contrôles) et les
+filtres/tri/pagination de `/api/stream/predictions`.
+
 ## 8. Tests
 
 ```bash
-python3 -m pytest -q          # 22 tests : generator, batch, streaming, ML, warehouse, API
+python3 -m pytest -q          # suite complète : generator, batch, streaming, ML, warehouse, API
 cd frontend && npm run build  # build Vite de production
 ```
 

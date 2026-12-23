@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from warehouse import contract as warehouse_contract  # noqa: E402
+from warehouse import plot_results as warehouse_plot_results  # noqa: E402
 
 router = APIRouter(prefix="/api", tags=["Entrepôt & benchmarks"])
 
@@ -143,19 +144,40 @@ def warehouse_query(name: str) -> dict[str, Any]:
 def warehouse_benchmark() -> dict[str, Any]:
     raw = read_json("benchmark.json", None)
     if not isinstance(raw, dict):
-        return {"available": False, "formats": [], "dataset": {}, "checksums": {}}
+        return {
+            "available": False,
+            "formats": [],
+            "dataset": {},
+            "checksums": {},
+            "summary": warehouse_plot_results.benchmark_summary(None),
+            "validation": warehouse_plot_results.validate_benchmark(None),
+        }
     payload = dict(raw)
     payload["available"] = True
     payload.setdefault("formats", [])
     payload.setdefault("dataset", {})
     payload.setdefault("checksums", {})
+    payload["summary"] = warehouse_plot_results.benchmark_summary(payload)
+    payload["series"] = warehouse_plot_results.benchmark_series(payload)
+    payload["validation"] = warehouse_plot_results.validate_benchmark(payload)
     return payload
 
 
 @router.get("/warehouse/plots")
 def warehouse_plots() -> dict[str, Any]:
     plots = _list_plots()
-    return {"available": bool(plots), "total": len(plots), "plots": plots}
+    validation = warehouse_plot_results.validate_plots_dir(_plots_dir())
+    return {
+        "available": bool(plots),
+        "total": len(plots),
+        "plots": plots,
+        "validation": validation,
+        "summary": {
+            "valid": validation["valid"],
+            "total": len(plots),
+            "titles": {item["name"]: item["title"] for item in plots},
+        },
+    }
 
 
 @router.get("/warehouse/plots/{filename}")

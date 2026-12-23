@@ -6,6 +6,7 @@ Pipeline :
   2. Watermark 10 minutes + déduplication (machine_id, event_time)
   3. Fenêtres glissantes de 5 min (pas 1 min), mode update → alertes
   4. Fenêtres 30 min (pas 1 min) → variables du modèle → Random Forest
+     (manifeste + contrat de features vérifiés via streaming/inference.py)
   5. Écriture HBase (happybase/Thrift) + fichiers JSON de secours pour l'API
 """
 from __future__ import annotations
@@ -17,11 +18,6 @@ import sys
 import time
 from pathlib import Path
 
-from pyspark.ml import PipelineModel
-from pyspark.sql import SparkSession
-from pyspark.sql import functions as F
-from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from hbase_writer import (  # noqa: E402
     build_alert_record,
@@ -32,12 +28,33 @@ from hbase_writer import (  # noqa: E402
     upsert_predictions,
     write_hbase_rows,
 )
+from inference import (  # noqa: E402
+    FEATURE_COLS,
+    hbase_rows_from_records,
+    load_manifest,
+    manifest_default_threshold,
+    score_batch,
+    validate_manifest,
+)
 
-FEATURE_COLS = [
-    f"{sensor}_{stat}_30m"
-    for sensor in ("temperature", "vibration", "pression")
-    for stat in ("mean", "std", "max", "range")
-]
+try:  # pragma: no cover - exercised in the Spark image
+    from pyspark.ml import PipelineModel
+    from pyspark.sql import SparkSession
+    from pyspark.sql import functions as F
+    from pyspark.sql.types import IntegerType, StringType, StructField, StructType
+
+    _HAS_PYSPARK = True
+except Exception:  # noqa: BLE001 - allow importing helpers without PySpark
+    PipelineModel = None  # type: ignore[assignment]
+    SparkSession = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    IntegerType = StringType = StructField = StructType = None  # type: ignore[assignment]
+    _HAS_PYSPARK = False
+
+
+def _require_spark() -> None:
+    if not _HAS_PYSPARK:
+        raise RuntimeError("PySpark est requis pour le job Structured Streaming")
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,6 +63,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--output-dir", default="data/artifacts")
     p.add_argument("--checkpoint-base", default="data/checkpoints")
     p.add_argument("--model-path", default="models/random_forest")
+    p.add_argument("--manifest", default="", help="model_manifest.json (défaut: <output-dir>/model_manifest.json)")
     p.add_argument("--watermark", default="10 minutes")
     p.add_argument("--alert-window", default="5 minutes")
     p.add_argument("--alert-slide", default="1 minute")
@@ -64,10 +82,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--predictions-table", default="predictions")
     p.add_argument("--use-hbase", type=int, default=1)
     p.add_argument("--min-prediction-count", type=int, default=5)
+    p.add_argument("--prediction-threshold", type=float, default=None,
+                   help="seuil de classe (défaut: deployment.default_threshold du manifeste)")
     return p.parse_args()
 
 
 def build_spark(app_name: str = "MaintenancePredictiveStreaming") -> SparkSession:
+    _require_spark()
     return (
         SparkSession.builder.appName(app_name)
         .config("spark.sql.shuffle.partitions", "4")
@@ -79,6 +100,7 @@ def build_spark(app_name: str = "MaintenancePredictiveStreaming") -> SparkSessio
 
 
 def read_clean_stream(spark: SparkSession, args: argparse.Namespace):
+    _require_spark()
     schema = StructType(
         [
             StructField("machine_id", StringType()),
@@ -208,63 +230,37 @@ def make_alert_writer(args: argparse.Namespace):
     return write_alert_batch
 
 
-def make_prediction_writer(args: argparse.Namespace, model: PipelineModel):
+def make_prediction_writer(
+    args: argparse.Namespace,
+    model: PipelineModel,
+    threshold: float | None = None,
+):
+    if threshold is None:
+        threshold = args.prediction_threshold
+    if threshold is None:
+        threshold = 0.5
+    threshold = float(threshold)
+
     def write_prediction_batch(batch_df, batch_id: int):
         if batch_df.isEmpty():
             return
-        model_input = batch_df.fillna(0.0, subset=FEATURE_COLS)
-        preds = model.transform(model_input)
-        prob_udf = F.udf(lambda v: float(v[1]) if v is not None and len(v) > 1 else 0.0, DoubleType())
-        out_df = preds.select(
-            F.col("machine_id"),
-            F.col("window_start"),
-            F.col("window_end"),
-            F.col("count"),
-            prob_udf(F.col("probability")).alias("probability"),
-            F.col("prediction").cast("int").alias("prediction"),
+        records = score_batch(
+            model,
+            batch_df,
+            threshold=threshold,
+            source="spark-mllib-streaming",
         )
-        records = []
-        hbase_rows = []
-        for r in out_df.collect():
-            prob = round(float(r["probability"]), 4)
-            pred = 1 if prob >= 0.5 else 0
-            if prob >= 0.7:
-                risk = "élevé"
-            elif prob >= 0.4:
-                risk = "moyen"
-            else:
-                risk = "faible"
-            end_ms = int(r["window_end"].timestamp() * 1000)
-            record = {
-                "key": hbase_row_key(r["machine_id"], end_ms),
-                "machine_id": r["machine_id"],
-                "window_start": iso_from_value(r["window_start"]),
-                "window_end": iso_from_value(r["window_end"]),
-                "probability": prob,
-                "prediction": pred,
-                "risk_level": risk,
-                "count": int(r["count"]),
-                "source": "spark-mllib-streaming",
-            }
-            records.append(record)
-            hbase_rows.append(
-                (
-                    record["key"],
-                    {
-                        "machine_id": record["machine_id"],
-                        "window_start": record["window_start"],
-                        "window_end": record["window_end"],
-                        "probability": record["probability"],
-                        "prediction": record["prediction"],
-                        "risk_level": record["risk_level"],
-                    },
-                )
+        if not records:
+            return
+        upsert_predictions(args.output_dir, records)
+        if args.use_hbase:
+            write_hbase_rows(
+                args.hbase_host,
+                args.hbase_port,
+                args.predictions_table,
+                hbase_rows_from_records(records),
             )
-        if records:
-            upsert_predictions(args.output_dir, records)
-            if args.use_hbase:
-                write_hbase_rows(args.hbase_host, args.hbase_port, args.predictions_table, hbase_rows)
-            print(f"[streaming][predictions] batch={batch_id} lignes={len(records)}", flush=True)
+        print(f"[streaming][predictions] batch={batch_id} lignes={len(records)}", flush=True)
 
     return write_prediction_batch
 
@@ -272,12 +268,25 @@ def make_prediction_writer(args: argparse.Namespace, model: PipelineModel):
 def main() -> int:
     args = parse_args()
     Path(args.output_dir).mkdir(parents=True, exist_ok=True)
-    if args.run_seconds and args.run_seconds > 0:
-        pass
     # clean checkpoint dirs for reproducible demo runs if requested via env
     if os.environ.get("RESET_CHECKPOINTS", "0") == "1":
         for name in ("state", "alerts", "predictions"):
             shutil.rmtree(Path(args.checkpoint_base) / name, ignore_errors=True)
+
+    manifest_path = Path(args.manifest) if args.manifest else Path(args.output_dir) / "model_manifest.json"
+    manifest = load_manifest(manifest_path)
+    manifest_validation = validate_manifest(manifest)
+    threshold = (
+        float(args.prediction_threshold)
+        if args.prediction_threshold is not None
+        else manifest_default_threshold(manifest)
+    )
+    if not manifest_validation["valid"]:
+        print(
+            f"[streaming] manifeste absent/invalide ({manifest_path}): "
+            f"{'; '.join(manifest_validation['issues'][:4])}",
+            flush=True,
+        )
 
     spark = build_spark()
     spark.sparkContext.setLogLevel(os.environ.get("SPARK_LOG_LEVEL", "WARN"))
@@ -347,49 +356,59 @@ def main() -> int:
     # 3) Model inference over 30-minute feature windows
     model_path = Path(args.model_path)
     if model_path.exists():
-        try:
-            model = PipelineModel.load(str(model_path))
-            feature_df = (
-                stream.groupBy(
-                    "machine_id",
-                    F.window(F.col("event_ts"), args.feature_window, args.feature_slide),
-                )
-                .agg(
-                    F.avg("temperature").alias("temperature_mean_30m"),
-                    F.stddev_pop("temperature").alias("temperature_std_30m"),
-                    F.max("temperature").alias("temperature_max_30m"),
-                    (F.max("temperature") - F.min("temperature")).alias("temperature_range_30m"),
-                    F.avg("vibration").alias("vibration_mean_30m"),
-                    F.stddev_pop("vibration").alias("vibration_std_30m"),
-                    F.max("vibration").alias("vibration_max_30m"),
-                    (F.max("vibration") - F.min("vibration")).alias("vibration_range_30m"),
-                    F.avg("pression").alias("pression_mean_30m"),
-                    F.stddev_pop("pression").alias("pression_std_30m"),
-                    F.max("pression").alias("pression_max_30m"),
-                    (F.max("pression") - F.min("pression")).alias("pression_range_30m"),
-                    F.count("*").alias("count"),
-                )
-                .filter(F.col("count") >= args.min_prediction_count)
-                .select(
-                    "machine_id",
-                    F.col("window.start").alias("window_start"),
-                    F.col("window.end").alias("window_end"),
-                    "count",
-                    *FEATURE_COLS,
-                )
+        if not manifest_validation["valid"]:
+            print(
+                "[streaming] modèle présent mais manifeste invalide/absent — prédictions désactivées",
+                flush=True,
             )
-            q_pred = (
-                feature_df.writeStream.outputMode("update")
-                .foreachBatch(make_prediction_writer(args, model))
-                .option("checkpointLocation", str(Path(args.checkpoint_base) / "predictions"))
-                .trigger(processingTime=trigger)
-                .queryName("predictions_30m")
-                .start()
-            )
-            queries.append(q_pred)
-            print("[streaming] requête prédictions 30 min démarrée", flush=True)
-        except Exception as exc:
-            print(f"[streaming] modèle indisponible ({exc}) — prédictions désactivées", flush=True)
+        else:
+            try:
+                model = PipelineModel.load(str(model_path))
+                feature_df = (
+                    stream.groupBy(
+                        "machine_id",
+                        F.window(F.col("event_ts"), args.feature_window, args.feature_slide),
+                    )
+                    .agg(
+                        F.avg("temperature").alias("temperature_mean_30m"),
+                        F.stddev_pop("temperature").alias("temperature_std_30m"),
+                        F.max("temperature").alias("temperature_max_30m"),
+                        (F.max("temperature") - F.min("temperature")).alias("temperature_range_30m"),
+                        F.avg("vibration").alias("vibration_mean_30m"),
+                        F.stddev_pop("vibration").alias("vibration_std_30m"),
+                        F.max("vibration").alias("vibration_max_30m"),
+                        (F.max("vibration") - F.min("vibration")).alias("vibration_range_30m"),
+                        F.avg("pression").alias("pression_mean_30m"),
+                        F.stddev_pop("pression").alias("pression_std_30m"),
+                        F.max("pression").alias("pression_max_30m"),
+                        (F.max("pression") - F.min("pression")).alias("pression_range_30m"),
+                        F.count("*").alias("count"),
+                    )
+                    .filter(F.col("count") >= args.min_prediction_count)
+                    .select(
+                        "machine_id",
+                        F.col("window.start").alias("window_start"),
+                        F.col("window.end").alias("window_end"),
+                        "count",
+                        *FEATURE_COLS,
+                    )
+                )
+                q_pred = (
+                    feature_df.writeStream.outputMode("update")
+                    .foreachBatch(make_prediction_writer(args, model, threshold))
+                    .option("checkpointLocation", str(Path(args.checkpoint_base) / "predictions"))
+                    .trigger(processingTime=trigger)
+                    .queryName("predictions_30m")
+                    .start()
+                )
+                queries.append(q_pred)
+                print(
+                    f"[streaming] requête prédictions 30 min démarrée (seuil={threshold}, "
+                    f"manifeste validé {manifest_validation['checks_passed']}/{manifest_validation['checks_total']})",
+                    flush=True,
+                )
+            except Exception as exc:
+                print(f"[streaming] modèle indisponible ({exc}) — prédictions désactivées", flush=True)
     else:
         print(f"[streaming] modèle introuvable à {model_path} — prédictions désactivées", flush=True)
 

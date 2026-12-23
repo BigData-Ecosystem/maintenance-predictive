@@ -1,12 +1,20 @@
 from __future__ import annotations
 
 import re
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 
 from app.artifacts import read_json
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from streaming import inference as stream_inference  # noqa: E402
 
 router = APIRouter(prefix="/api", tags=["Temps réel"])
 
@@ -18,6 +26,8 @@ DEFAULT_THRESHOLDS = {
 ALLOWED_SEVERITIES = ("critique", "avertissement")
 ALLOWED_STATES = ("panne", "alerte", "surveillance", "normal")
 ALLOWED_ALERT_SORTS = ("window_end", "window_start", "severity", "machine_id", "count")
+ALLOWED_STREAM_SORTS = ("probability", "window_end", "window_start", "machine_id", "count")
+ALLOWED_RISK_LEVELS = ("élevé", "moyen", "faible")
 ALERT_BOUND_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?$")
 SEVERITY_RANK = {"critique": 0, "avertissement": 1}
 
@@ -445,9 +455,68 @@ def live_state(
 
 
 @router.get("/stream/predictions")
-def stream_predictions(limit: int = Query(200, ge=1, le=1000)):
-    predictions = _load_predictions()
-    return {"total": len(predictions), "predictions": predictions[:limit]}
+def stream_predictions(
+    machine_id: str = Query("", description="filtre machine_id"),
+    risk_level: str = Query("", description="élevé | moyen | faible"),
+    prediction: int | None = Query(None, ge=0, le=1, description="classe prédite"),
+    min_probability: float = Query(0.0, ge=0.0, le=1.0),
+    max_probability: float = Query(1.0, ge=0.0, le=1.0),
+    window_from: str = Query("", description="borne basse window_end (YYYY-MM-DD [HH:MM:SS])"),
+    window_to: str = Query("", description="borne haute window_end (YYYY-MM-DD [HH:MM:SS])"),
+    sort: str = Query("probability", description="probability | window_end | window_start | machine_id | count"),
+    order: str = Query("desc", description="asc | desc"),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(200, ge=1, le=1000),
+):
+    if min_probability > max_probability:
+        raise HTTPException(status_code=422, detail="min_probability doit être <= max_probability")
+    if risk_level and risk_level not in ALLOWED_RISK_LEVELS:
+        raise HTTPException(status_code=422, detail=f"risk_level invalide: {risk_level}")
+    if sort not in ALLOWED_STREAM_SORTS:
+        raise HTTPException(status_code=422, detail=f"sort invalide: {sort}")
+    if order not in ("asc", "desc"):
+        raise HTTPException(status_code=422, detail=f"order invalide: {order}")
+    w_from = _normalize_bound(window_from, "window_from")
+    w_to = _normalize_bound(window_to, "window_to", end_of_day=True)
+    if w_from and w_to and w_from > w_to:
+        raise HTTPException(status_code=422, detail="window_from doit être <= window_to")
+
+    all_rows = _load_predictions()
+    filtered = stream_inference.filter_predictions(
+        all_rows,
+        machine_id=machine_id,
+        risk_level=risk_level,
+        prediction=prediction,
+        min_probability=min_probability,
+        max_probability=max_probability,
+        window_from=w_from,
+        window_to=w_to,
+    )
+    filtered = stream_inference.sort_predictions(filtered, sort, order)
+    total = len(filtered)
+    page = filtered[offset:offset + limit]
+    return {
+        "total": total,
+        "total_unfiltered": len(all_rows),
+        "returned": len(page),
+        "offset": offset,
+        "limit": limit,
+        "sort": sort,
+        "order": order,
+        "filters": {
+            "machine_id": machine_id,
+            "risk_level": risk_level,
+            "prediction": prediction,
+            "min_probability": min_probability,
+            "max_probability": max_probability,
+            "window_from": w_from,
+            "window_to": w_to,
+        },
+        "available": bool(all_rows),
+        "predictions": page,
+        "summary": stream_inference.summarize_predictions(all_rows),
+        "filtered_summary": stream_inference.summarize_predictions(filtered),
+    }
 
 
 @router.get("/realtime")
