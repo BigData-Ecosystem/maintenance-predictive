@@ -30,6 +30,9 @@ python3 generator/generate.py --machines 12 --days 2 --interval 60 \
 ```
 
 Colonnes CSV : `machine_id, event_time, temperature, vibration, pression, panne`.
+Chaque résumé inclut un bloc `calibration` (moyennes normales/pannes, deltas de
+dégradation, `calibrated` booléen, statistiques par jour) et l'empreinte SHA-256
+de chaque fichier écrit.
 
 ## Flux en direct
 ```bash
@@ -44,4 +47,10 @@ Des doublons, valeurs manquantes et mesures en retard (> watermark 10 min) sont 
 ```bash
 python3 generator/profile_dataset.py /chemin/smart_manufacturing_data.csv \
   --output generator/dataset1_profile.json
+
+# Valider un profil déjà généré (sans CSV source)
+python3 generator/profile_dataset.py --validate data/artifacts/dataset1_profile.json
 ```
+La validation vérifie la structure du profil (lignes/machines, colonnes,
+distribution des libellés, ordre des quantiles capteurs et bloc
+`calibration_for_project`). `--report chemin.json` écrit le rapport détaillé.

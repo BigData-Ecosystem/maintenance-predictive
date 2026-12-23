@@ -1,6 +1,7 @@
 """API Entrepôt Hive/Parquet, requêtes analytiques et benchmarks."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +10,12 @@ from fastapi.responses import FileResponse
 
 from app import artifacts
 from app.artifacts import read_json
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from warehouse import contract as warehouse_contract  # noqa: E402
 
 router = APIRouter(prefix="/api", tags=["Entrepôt & benchmarks"])
 
@@ -50,25 +57,15 @@ def _list_plots() -> list[dict[str, str]]:
 @router.get("/warehouse/summary")
 @router.get("/warehouse")
 def warehouse_summary() -> dict[str, Any]:
+    """Résumé normalisé de l'entrepôt + validation du contrat V3."""
     raw = read_json("warehouse_summary.json", None)
-    if not isinstance(raw, dict):
-        return {
-            "available": False,
-            "totals": {"measures": 0, "machines": 0, "days": 0, "failure_measures": 0, "partitions": 0},
-            "tables": [],
-            "partitions": [],
-            "queries": [],
-            "storage": {},
-            "source": {},
-        }
-    payload = dict(raw)
-    payload["available"] = True
-    payload.setdefault("tables", [])
-    payload.setdefault("partitions", [])
-    payload.setdefault("queries", [])
-    payload.setdefault("totals", {})
-    payload.setdefault("storage", {})
-    return payload
+    queries_doc = read_json("queries_results.json", None)
+    return warehouse_contract.summary_contract_view(raw, queries_doc)
+
+
+@router.get("/warehouse/contract")
+def warehouse_contract_document() -> dict[str, Any]:
+    return warehouse_contract.contract_document()
 
 
 def _query_document() -> dict[str, Any] | None:

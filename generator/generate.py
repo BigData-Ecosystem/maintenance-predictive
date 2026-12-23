@@ -12,6 +12,7 @@ Example (small development sample):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -27,11 +28,22 @@ from simulator import (  # noqa: E402
     RAMP_DURATION_SECONDS,
     FAILURE_DURATION_SECONDS,
     SCHEMA,
+    aggregate_calibration,
     build_machine_profile,
+    calibration_checks,
+    calibration_stats,
     simulate_segment,
 )
 
 ON_TIME_FMT = "%Y-%m-%d %H:%M:%S"
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def parse_args() -> argparse.Namespace:
@@ -91,6 +103,7 @@ def main() -> int:
     positive_panne_rows = 0
     duplicates_injected = 0
     missing_cells_injected = 0
+    daily_calibration = []
     t0 = time.time()
 
     for day in range(days):
@@ -145,14 +158,34 @@ def main() -> int:
         day_file = out_dir / f"raw_{day + 1:02d}.csv"
         df.to_csv(day_file, index=False, columns=SCHEMA, na_rep="", float_format="%.3f")
         size = day_file.stat().st_size
+        day_calibration = calibration_stats(df)
+        daily_calibration.append(day_calibration)
         files_info[day_file.name] = {
             "rows_including_duplicates": int(len(df)),
             "bytes": int(size),
+            "sha256": sha256_file(day_file),
             "date": str(pd.to_datetime(day_start, unit="s").date()),
+            "failure_rows": int(day_calibration["failure_rows"]),
         }
         total_rows += len(df)
         positive_panne_rows += int((df["panne"] == 1).sum())
         print(f"  day {day + 1}/{days}: {len(df):,} rows, {size / 1e6:.1f} MB -> {day_file.name}")
+
+    calibration_observed = aggregate_calibration(daily_calibration)
+    calibration = {
+        "observed": calibration_observed,
+        **calibration_checks(calibration_observed),
+        "per_day": [
+            {
+                "date": str(pd.to_datetime(start_epoch + i * 86400.0, unit="s").date()),
+                "rows": day["rows"],
+                "failure_rows": day["failure_rows"],
+                "normal": {s: v.get("mean") for s, v in day["normal"].items()},
+                "failure": {s: v.get("mean") for s, v in day["failure"].items()},
+            }
+            for i, day in enumerate(daily_calibration)
+        ],
+    }
 
     summary = {
         "mode": args.mode,
@@ -181,6 +214,7 @@ def main() -> int:
             "vibration": {"normal_mean_mm_s": 2.0, "noise_std": NOISE_STD["vibration"]},
             "pression": {"normal_mean_bar": 5.0, "noise_std": NOISE_STD["pression"]},
         },
+        "calibration": calibration,
         "degradation": {
             "ramp_duration_seconds": list(RAMP_DURATION_SECONDS),
             "failure_duration_seconds": list(FAILURE_DURATION_SECONDS),

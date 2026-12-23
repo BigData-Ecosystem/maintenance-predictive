@@ -37,6 +37,23 @@ RAMP_DELTA = {
 RAMP_DURATION_SECONDS = (3600, 4 * 3600)  # 1h - 4h
 FAILURE_DURATION_SECONDS = (1800, 7200)  # 30 min - 2h
 
+SENSOR_COLS = ("temperature", "vibration", "pression")
+
+# Calibration contract used by generator summaries and regression tests.
+CALIBRATION_TARGETS = {
+    "normal": {
+        "temperature": {"mean": 60.0, "tolerance": 4.0},
+        "vibration": {"mean": 2.0, "tolerance": 0.5},
+        "pression": {"mean": 5.0, "tolerance": 0.35},
+    },
+    "degradation_min_delta": {
+        "temperature": 10.0,
+        "vibration": 3.0,
+        "pression": 1.0,
+    },
+    "failure_rows_min_for_direction_check": 5,
+}
+
 
 @dataclass
 class FailureEvent:
@@ -189,3 +206,120 @@ def simulate_segment(
             "panne": panne,
         }
     )
+
+
+def calibration_stats(df: pd.DataFrame) -> dict:
+    """Observed normal/failure sensor statistics for one frame of simulated rows."""
+    out: dict = {
+        "rows": int(len(df)),
+        "failure_rows": int((pd.to_numeric(df["panne"], errors="coerce") == 1).sum()),
+        "normal": {},
+        "failure": {},
+    }
+    panne = pd.to_numeric(df["panne"], errors="coerce")
+    for split, mask in (("normal", panne != 1), ("failure", panne == 1)):
+        for col in SENSOR_COLS:
+            values = pd.to_numeric(df.loc[mask, col], errors="coerce").dropna()
+            if len(values) == 0:
+                continue
+            out[split][col] = {
+                "count": int(len(values)),
+                "sum": float(values.sum()),
+                "mean": round(float(values.mean()), 3),
+                "std": round(float(values.std()), 3),
+                "min": round(float(values.min()), 3),
+                "max": round(float(values.max()), 3),
+                "p05": round(float(values.quantile(0.05)), 3),
+                "p50": round(float(values.quantile(0.50)), 3),
+                "p95": round(float(values.quantile(0.95)), 3),
+            }
+    return out
+
+
+def aggregate_calibration(day_stats: list[dict]) -> dict:
+    """Combine per-day calibration_stats into weighted means/min/max."""
+    out: dict = {"rows": 0, "failure_rows": 0, "normal": {}, "failure": {}}
+    for stats in day_stats:
+        out["rows"] += int(stats.get("rows", 0))
+        out["failure_rows"] += int(stats.get("failure_rows", 0))
+        for split in ("normal", "failure"):
+            for sensor, item in (stats.get(split) or {}).items():
+                acc = out[split].setdefault(
+                    sensor,
+                    {"count": 0, "sum": 0.0, "min": None, "max": None},
+                )
+                acc["count"] += int(item.get("count", 0))
+                acc["sum"] += float(item.get("sum", 0.0))
+                if "min" in item:
+                    acc["min"] = item["min"] if acc["min"] is None else min(acc["min"], item["min"])
+                if "max" in item:
+                    acc["max"] = item["max"] if acc["max"] is None else max(acc["max"], item["max"])
+    for split in ("normal", "failure"):
+        for sensor, acc in out[split].items():
+            count = acc["count"]
+            acc["mean"] = round(acc["sum"] / count, 3) if count else None
+            acc["min"] = round(float(acc["min"]), 3) if acc["min"] is not None else None
+            acc["max"] = round(float(acc["max"]), 3) if acc["max"] is not None else None
+            acc["sum"] = round(acc["sum"], 3)
+    return out
+
+
+def calibration_checks(stats: dict) -> dict:
+    """Compare observed statistics to the project calibration targets."""
+    checks: list[dict] = []
+    normal = stats.get("normal") or {}
+    failure = stats.get("failure") or {}
+    failure_rows = int(stats.get("failure_rows", 0) or 0)
+
+    for sensor, target in CALIBRATION_TARGETS["normal"].items():
+        observed = (normal.get(sensor) or {}).get("mean")
+        tol = float(target["tolerance"])
+        ok = observed is not None and abs(float(observed) - float(target["mean"])) <= tol
+        checks.append(
+            {
+                "name": f"normal.{sensor}.mean",
+                "ok": bool(ok),
+                "target": target["mean"],
+                "tolerance": tol,
+                "observed": observed,
+            }
+        )
+
+    min_rows = int(CALIBRATION_TARGETS["failure_rows_min_for_direction_check"])
+    direction_checked = failure_rows >= min_rows
+    deltas = CALIBRATION_TARGETS["degradation_min_delta"]
+    for sensor in SENSOR_COLS:
+        normal_mean = (normal.get(sensor) or {}).get("mean")
+        failure_mean = (failure.get(sensor) or {}).get("mean")
+        if not direction_checked or normal_mean is None or failure_mean is None:
+            checks.append(
+                {
+                    "name": f"failure.{sensor}.delta",
+                    "ok": True,
+                    "skipped": True,
+                    "reason": "pas assez de lignes en panne",
+                    "observed": None,
+                }
+            )
+            continue
+        if sensor == "pression":
+            delta = float(normal_mean) - float(failure_mean)
+            ok = delta >= float(deltas[sensor])
+        else:
+            delta = float(failure_mean) - float(normal_mean)
+            ok = delta >= float(deltas[sensor])
+        checks.append(
+            {
+                "name": f"failure.{sensor}.delta",
+                "ok": bool(ok),
+                "min_required": deltas[sensor],
+                "observed": round(delta, 3),
+            }
+        )
+
+    return {
+        "calibrated": all(c["ok"] for c in checks),
+        "checks": checks,
+        "targets": CALIBRATION_TARGETS,
+        "failure_direction_checked": direction_checked,
+    }

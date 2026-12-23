@@ -66,6 +66,7 @@ Variables les plus importantes : `temperature_max_30m` (30 %),
 |---|---|
 | `ml/features.py` | lecture CSV propre, fenêtres 30 min, label 30 min, pondération, split temporel |
 | `ml/spark_ml.py` | job Spark MLlib : Pipeline (VectorAssembler + RandomForest), évaluation, artefacts |
+| `ml/score_batch.py` | scoring batch hors-ligne avec le PipelineModel sauvegardé (helpers purs + entrée Spark) → `batch_predictions.json`, `batch_scoring_summary.json` |
 | `ml/postprocess.py` | helpers purs Python (métriques, niveaux de risque, résumé prédictions) |
 | `data/artifacts/model_metrics.json` | métriques, seuils, importances, résumé des prédictions |
 | `data/artifacts/predictions.json` | top 200 fenêtres de test triées par probabilité (avec `actual_label`) |
@@ -95,7 +96,18 @@ propriétaire des fichiers côté hôte.
 
 `make ml` lance ce script. Le modèle sauvegardé est ensuite chargé par
 `streaming/spark_streaming.py --model-path /app/models/random_forest` pour les
-prédictions en flux.
+prédictions en flux, et par `ml/score_batch.py` pour le scoring batch :
+
+```bash
+# Scoring batch (mêmes features 30 min, seuil et limite configurables)
+bash deploy/scripts/run_score_batch.sh
+SCORE_LIMIT=200 SCORE_THRESHOLD=0.5 bash deploy/scripts/run_score_batch.sh
+```
+
+`score_batch.py` vérifie le contrat de features du manifeste modèle
+(`model_manifest.json`), écrit `batch_predictions.json` trié par probabilité et
+`batch_scoring_summary.json` (comptes par niveau de risque, positifs prédits,
+matrice de confusion si `actual_label` est présent).
 
 ## 7. Tests
 
@@ -105,4 +117,5 @@ python3 -m pytest -q tests/test_ml.py
 
 Ils vérifient les helpers de post-traitement, la cohérence des artefacts
 committés (12 variables, matrice de confusion = taille du test, probabilités
-triées) et les 4 endpoints API (cas rempli et cas vide).
+triées), le contrat de features du scoring batch (`score_batch.py`) et les
+endpoints API (cas rempli, filtres/tri/pagination et cas vide).
