@@ -1,0 +1,225 @@
+{
+  "schema": "maintenance-predictive.model-manifest/v1",
+  "generated_at": "2026-12-23 10:19:45",
+  "model": {
+    "type": "RandomForestClassifier (Spark MLlib)",
+    "path": "models/random_forest",
+    "persisted": false,
+    "kind": "absent",
+    "files": []
+  },
+  "feature_contract": {
+    "features": [
+      "temperature_mean_30m",
+      "temperature_std_30m",
+      "temperature_max_30m",
+      "temperature_range_30m",
+      "vibration_mean_30m",
+      "vibration_std_30m",
+      "vibration_max_30m",
+      "vibration_range_30m",
+      "pression_mean_30m",
+      "pression_std_30m",
+      "pression_max_30m",
+      "pression_range_30m"
+    ],
+    "feature_count": 12,
+    "feature_window": "30 minutes",
+    "feature_slide": "1 minute",
+    "min_count": 5
+  },
+  "label": {
+    "name": "panne_30min",
+    "horizon_minutes": 30,
+    "definition": "panne commence dans [window_end, window_end + 30 min)"
+  },
+  "training": {
+    "params": {
+      "numTrees": 100,
+      "maxDepth": 8,
+      "maxBins": 64,
+      "seed": 42,
+      "featureWindow": "30 minutes",
+      "featureSlide": "1 minute",
+      "minCount": 5,
+      "weight": {
+        "strategy": "sqrt_balanced_capped",
+        "counts": {
+          "0": 16760,
+          "1": 30
+        },
+        "positive_rate": 0.001787,
+        "weights": {
+          "0": 1.0009,
+          "1": 23.6573
+        },
+        "max_weight": 30.0
+      }
+    },
+    "source_rows_clean": 34130,
+    "feature_windows": 32802,
+    "feature_positives": 360,
+    "train_rows": 16790,
+    "train_positives": 30,
+    "test_rows": 16012,
+    "test_positives": 330,
+    "split": {
+      "strategy": "temporal_dates",
+      "train_dates": [
+        "2026-12-22"
+      ],
+      "test_dates": [
+        "2026-12-23"
+      ],
+      "requested_train_days": 5
+    }
+  },
+  "evaluation": {
+    "metrics": {
+      "accuracy": 0.985074,
+      "precision": 0.989247,
+      "recall": 0.278788,
+      "f1": 0.434988,
+      "specificity": 0.999936,
+      "auc_roc": 0.880982,
+      "auc_pr": 0.831959,
+      "confusion_matrix": {
+        "tp": 92,
+        "fp": 1,
+        "fn": 238,
+        "tn": 15681
+      }
+    },
+    "confusion_matrix": {
+      "tp": 92,
+      "fp": 1,
+      "fn": 238,
+      "tn": 15681
+    },
+    "thresholds": [
+      {
+        "threshold": 0.2,
+        "tp": 149,
+        "fp": 9,
+        "fn": 181,
+        "tn": 15673,
+        "accuracy": 0.988134,
+        "precision": 0.943038,
+        "recall": 0.451515,
+        "f1": 0.610656,
+        "specificity": 0.999426
+      },
+      {
+        "threshold": 0.3,
+        "tp": 130,
+        "fp": 1,
+        "fn": 200,
+        "tn": 15681,
+        "accuracy": 0.987447,
+        "precision": 0.992366,
+        "recall": 0.393939,
+        "f1": 0.563991,
+        "specificity": 0.999936
+      },
+      {
+        "threshold": 0.5,
+        "tp": 92,
+        "fp": 1,
+        "fn": 238,
+        "tn": 15681,
+        "accuracy": 0.985074,
+        "precision": 0.989247,
+        "recall": 0.278788,
+        "f1": 0.434988,
+        "specificity": 0.999936
+      },
+      {
+        "threshold": 0.7,
+        "tp": 57,
+        "fp": 0,
+        "fn": 273,
+        "tn": 15682,
+        "accuracy": 0.98295,
+        "precision": 1.0,
+        "recall": 0.172727,
+        "f1": 0.294573,
+        "specificity": 1.0
+      }
+    ],
+    "feature_importance": [
+      {
+        "feature": "temperature_max_30m",
+        "importance": 0.287805
+      },
+      {
+        "feature": "vibration_mean_30m",
+        "importance": 0.189483
+      },
+      {
+        "feature": "vibration_max_30m",
+        "importance": 0.150573
+      },
+      {
+        "feature": "pression_mean_30m",
+        "importance": 0.146327
+      },
+      {
+        "feature": "pression_max_30m",
+        "importance": 0.128435
+      },
+      {
+        "feature": "temperature_mean_30m",
+        "importance": 0.077197
+      },
+      {
+        "feature": "vibration_range_30m",
+        "importance": 0.015663
+      },
+      {
+        "feature": "pression_range_30m",
+        "importance": 0.002864
+      },
+      {
+        "feature": "temperature_range_30m",
+        "importance": 0.000956
+      },
+      {
+        "feature": "temperature_std_30m",
+        "importance": 0.000417
+      },
+      {
+        "feature": "pression_std_30m",
+        "importance": 0.000233
+      },
+      {
+        "feature": "vibration_std_30m",
+        "importance": 4.6e-05
+      }
+    ]
+  },
+  "deployment": {
+    "default_threshold": 0.5,
+    "risk_levels": {
+      "élevé": 0.7,
+      "moyen": 0.4,
+      "faible": 0.0
+    },
+    "feature_window": "30 minutes",
+    "feature_slide": "1 minute",
+    "label_horizon_minutes": 30
+  },
+  "artifacts": {
+    "metrics": {
+      "name": "model_metrics.json",
+      "path": "data/artifacts/model_metrics.json",
+      "sha256": "d7d1eda798350be7d647428aa94734af0b704b418b8838c15222b649df034202",
+      "present": true
+    },
+    "predictions": {
+      "name": "predictions.json",
+      "path": "data/artifacts/predictions.json",
+      "sha256": "99d300b601c630a33afc32d26fcb783c55ce52ad78210a2868f9088910cc3293",
+      "present": true
+    }
+  }
+}

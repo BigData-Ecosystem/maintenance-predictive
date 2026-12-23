@@ -71,22 +71,75 @@ def warehouse_summary() -> dict[str, Any]:
     return payload
 
 
-@router.get("/warehouse/queries")
-def warehouse_queries(name: str = Query("", description="nom de requête (optionnel)")) -> dict[str, Any]:
+def _query_document() -> dict[str, Any] | None:
     raw = read_json("queries_results.json", None)
     if not isinstance(raw, dict) or not isinstance(raw.get("queries"), list):
-        return {"available": False, "generated_at": "", "source_rows": 0, "queries": []}
-    queries = [q for q in raw["queries"] if isinstance(q, dict)]
+        return None
+    return raw
+
+
+@router.get("/warehouse/queries")
+def warehouse_queries(
+    name: str = Query("", description="nom exact de requête (optionnel)"),
+    search: str = Query("", description="recherche dans nom/titre/description/SQL"),
+    limit: int | None = Query(None, ge=0, le=500, description="nombre max de requêtes retournées"),
+) -> dict[str, Any]:
+    raw = _query_document()
+    if raw is None:
+        return {
+            "available": False,
+            "generated_at": "",
+            "source_rows": 0,
+            "total": 0,
+            "returned": 0,
+            "names": [],
+            "all_names": [],
+            "queries": [],
+        }
+    all_queries = [q for q in raw["queries"] if isinstance(q, dict)]
+    all_names = [str(q.get("name", "")) for q in all_queries]
+    queries = all_queries
     if name:
         queries = [q for q in queries if q.get("name") == name]
+    if search:
+        needle = search.strip().lower()
+
+        def matches(q: dict[str, Any]) -> bool:
+            haystack = " ".join(
+                str(q.get(k, "")) for k in ("name", "title", "description", "sql")
+            ).lower()
+            return needle in haystack
+
+        queries = [q for q in queries if matches(q)]
+    total = len(queries)
+    if limit is not None:
+        queries = queries[:limit]
     return {
         "available": True,
         "generated_at": raw.get("generated_at", ""),
         "source_rows": raw.get("source_rows", 0),
-        "total": len(queries),
+        "total": total,
+        "returned": len(queries),
         "names": [q.get("name", "") for q in queries],
+        "all_names": all_names,
         "queries": queries,
     }
+
+
+@router.get("/warehouse/queries/{name}")
+def warehouse_query(name: str) -> dict[str, Any]:
+    raw = _query_document()
+    if raw is None:
+        raise HTTPException(status_code=404, detail="Résultats de requêtes indisponibles")
+    for q in raw["queries"]:
+        if isinstance(q, dict) and q.get("name") == name:
+            return {
+                "available": True,
+                "generated_at": raw.get("generated_at", ""),
+                "source_rows": raw.get("source_rows", 0),
+                "query": q,
+            }
+    raise HTTPException(status_code=404, detail=f"Requête {name} introuvable")
 
 
 @router.get("/warehouse/benchmark")

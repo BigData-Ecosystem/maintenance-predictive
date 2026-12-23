@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from typing import Any
 
 META_RE = re.compile(r"^--\s*@(\w+)\s+(.*)$")
@@ -77,3 +78,73 @@ def summarize_tables(tables: list[dict[str, Any]]) -> dict[str, Any]:
     for table in tables:
         out["total_size_bytes"] += int(table.get("size_bytes") or 0)
     return out
+
+def run_named_queries(
+    spark: Any,
+    queries: list[dict[str, str]],
+    max_rows: int = 200,
+) -> list[dict[str, Any]]:
+    """Execute parsed named SQL queries and return JSON-safe result records.
+
+    Temporary views (``clean_parquet``, ``machine_daily``) must already be
+    registered by the caller.  Each result keeps the SQL text, columns,
+    returned rows (capped at ``max_rows``), total ``row_count`` and timing.
+    """
+    results: list[dict[str, Any]] = []
+    for q in queries:
+        started = time.perf_counter()
+        df = spark.sql(q["sql"])
+        rows = df.collect()
+        elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+        columns = [str(c) for c in df.columns]
+        cap = max(0, int(max_rows))
+        data = [[json_safe_value(row[c]) for c in columns] for row in rows[:cap]]
+        results.append(
+            {
+                "name": q.get("name", ""),
+                "title": q.get("title", ""),
+                "description": q.get("description", ""),
+                "columns": columns,
+                "rows": data,
+                "row_count": len(rows),
+                "returned_rows": len(data),
+                "elapsed_ms": elapsed_ms,
+                "sql": q.get("sql", ""),
+            }
+        )
+    return results
+
+
+def filter_query_document(
+    document: Any,
+    name: str = "",
+    search: str = "",
+    limit: int | None = None,
+) -> dict[str, Any]:
+    """Filter a queries_results document by name/search; keeps metadata."""
+    if not isinstance(document, dict) or not isinstance(document.get("queries"), list):
+        return {"available": False, "generated_at": "", "source_rows": 0, "total": 0, "names": [], "queries": []}
+    queries = [q for q in document["queries"] if isinstance(q, dict)]
+    all_names = [str(q.get("name", "")) for q in queries]
+    if name:
+        queries = [q for q in queries if q.get("name") == name]
+    if search:
+        needle = search.strip().lower()
+        def matches(q: dict[str, Any]) -> bool:
+            haystack = " ".join(
+                str(q.get(k, "")) for k in ("name", "title", "description", "sql")
+            ).lower()
+            return needle in haystack
+        queries = [q for q in queries if matches(q)]
+    total = len(queries)
+    if limit is not None and limit >= 0:
+        queries = queries[: int(limit)]
+    return {
+        "available": True,
+        "generated_at": document.get("generated_at", ""),
+        "source_rows": document.get("source_rows", 0),
+        "total": total,
+        "returned": len(queries),
+        "names": all_names if not (name or search) else [str(q.get("name", "")) for q in queries],
+        "queries": queries,
+    }

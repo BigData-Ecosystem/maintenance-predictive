@@ -22,8 +22,9 @@ raw = LOAD '$input' USING PigStorage(',') AS (
 -- 1) Retirer l'entête, les identifiants/temps nuls et le format d'identifiant invalide
 not_header = FILTER raw BY
     machine_id IS NOT NULL AND machine_id != 'machine_id'
-    AND SIZE(machine_id) >= 2
-    AND event_time IS NOT NULL AND SIZE(event_time) >= 19;
+    AND REGEX_EXTRACT(machine_id, '^M[0-9]+$', 0) IS NOT NULL
+    AND event_time IS NOT NULL AND SIZE(event_time) >= 19
+    AND REGEX_EXTRACT(event_time, '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}', 0) IS NOT NULL;
 
 -- 2) Lignes complètes et physiquement plausibles
 typed = FOREACH not_header GENERATE

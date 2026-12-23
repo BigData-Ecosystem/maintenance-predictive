@@ -46,6 +46,7 @@ from features import (  # noqa: E402
     read_clean_csv,
     temporal_split,
 )
+from model_manifest import write_model_manifest  # noqa: E402
 from postprocess import classification_metrics, risk_level, summarize_predictions  # noqa: E402
 
 THRESHOLDS = (0.2, 0.3, 0.5, 0.7)
@@ -289,6 +290,12 @@ def main() -> int:
     )
     (artifacts_dir / "predictions.json").write_text(
         json.dumps(predictions_out, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    manifest, manifest_path = write_model_manifest(metrics, args.model_path, artifacts_dir)
+    print(
+        f"[ml] manifeste modèle persisté: {manifest_path} "
+        f"(model={manifest['model']['kind']}, features={manifest['feature_contract']['feature_count']})",
+        flush=True,
     )
     print(
         f"[ml] terminé en {metrics['training_seconds']}s — AUC ROC={auc_roc:.4f} AUC PR={auc_pr:.4f} "
