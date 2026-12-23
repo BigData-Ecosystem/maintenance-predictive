@@ -37,13 +37,14 @@ Le DDL Hive est dans `warehouse/hive_ddl.sql` (base `maintenance`, tables
 | `warehouse/contract.py` | contrat pur Python du résumé : normalisation des totaux/partitions/tables, validation logique, vue API |
 | `warehouse/common.py` | helpers purs Python : parsing des requêtes nommées, sérialisation JSON, tailles |
 | `warehouse/build_warehouse.py` | job Spark : écrit `data/warehouse/parquet/...`, `warehouse_summary.json`, `queries_results.json` et `warehouse_build_validation.json` (15 contrôles résumé/requêtes + 7 contrôles de présence/entête PAR1 des partitions, code retour 3 si invalide) |
-| `warehouse/benchmark.py` | job Spark : compare CSV, Parquet non partitionné et Parquet partitionné → `benchmark.json` |
+| `warehouse/benchmark.py` | helpers purs (speedups, cohérence des checksums, assemblage/validation) + job Spark (import PySpark paresseux) → `benchmark.json` + `benchmark_validation.json` (13 contrôles, code 3 si invalide) ; `--validate-only` revérifie un benchmark existant |
 | `warehouse/plot_results.py` | helpers purs de synthèse/validation du benchmark et validation du dossier de graphiques ; graphiques PNG (matplotlib importé paresseusement, sans Spark) → `data/artifacts/plots/` |
 | `deploy/scripts/run_warehouse.sh` | lance `build_warehouse.py` puis `validate.py` dans l'image `spark-jobs` (compose ou `docker run`) et propage le code d'échec |
-| `deploy/scripts/run_benchmark.sh` | lance `benchmark.py` puis `plot_results.py` |
+| `deploy/scripts/run_benchmark.sh` | lance `benchmark.py` (ou `--validate-only` via `BENCH_VALIDATE_ONLY=1`) puis `plot_results.py` ; env `BENCH_RUNS`, `BENCH_LOG_LEVEL` |
 | `data/artifacts/warehouse_summary.json` | totaux, partitions, tables, tailles, compression, résumé requêtes |
 | `data/artifacts/queries_results.json` | colonnes, lignes, SQL et temps d'exécution des 6 requêtes |
-| `data/artifacts/benchmark.json` | latences médianes/min/max, tailles disque, speedups, checksums |
+| `data/artifacts/benchmark.json` | latences médianes/min/max, tailles disque, speedups, checksums, cohérence |
+| `data/artifacts/benchmark_validation.json` | rapport de validation du benchmark (13 contrôles : dataset, formats, métriques répétées, checksums, ratios) |
 | `data/artifacts/plots/*.png` | 5 figures : activité quotidienne, seuils, profil horaire, latence, stockage |
 | `backend/app/routers/yassmine.py` | `/api/warehouse/summary`, `/queries`, `/benchmark`, `/plots`, `/plots/{fichier}.png` |
 | `frontend/src/pages/Warehouse.jsx` | tableau de bord : tables, partitions, benchmark, requêtes, graphiques |
@@ -102,7 +103,9 @@ bash deploy/scripts/run_benchmark.sh
 
 # Variantes
 WAREHOUSE_INPUT=hdfs://namenode:9000/projet/clean bash deploy/scripts/run_warehouse.sh
-BENCH_RUNS=5 bash deploy/scripts/run_benchmark.sh
+BENCH_RUNS=5 BENCH_LOG_LEVEL=WARN bash deploy/scripts/run_benchmark.sh
+BENCH_VALIDATE_ONLY=1 bash deploy/scripts/run_benchmark.sh
+python3 warehouse/benchmark.py --validate-only --artifacts data/artifacts
 python3 warehouse/plot_results.py --artifacts data/artifacts --output-dir data/artifacts/plots
 ```
 

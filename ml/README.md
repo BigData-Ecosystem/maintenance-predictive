@@ -67,11 +67,13 @@ Variables les plus importantes : `temperature_max_30m` (30 %),
 | `ml/features.py` | contrat de features partagé (pur Python) : définitions, vecteur, label 30 min, split/anti-fuite, poids de classes, validation de manifeste ; lecture CSV propre, fenêtres 30 min, pondération et split temporel Spark |
 | `ml/spark_ml.py` | job Spark MLlib : Pipeline (VectorAssembler + RandomForest), évaluation, artefacts |
 | `ml/score_batch.py` | scoring batch hors-ligne avec le PipelineModel sauvegardé (helpers purs + entrée Spark) → `batch_predictions.json`, `batch_scoring_summary.json` |
+| `ml/parity_check.py` | validateur de parité features hors-ligne / streaming (Python pur) → `feature_parity.json` (8 contrôles : contrat, manifeste, fenêtres, ordre du vecteur, bornes, valeurs finies) |
 | `ml/postprocess.py` | helpers purs Python (métriques, niveaux de risque, résumé prédictions) |
 | `data/artifacts/model_metrics.json` | métriques, seuils, importances, résumé des prédictions |
+| `data/artifacts/feature_parity.json` | parité hors-ligne / streaming : 16 495 fenêtres, 12 machines, écart max 0,0 (échantillon 5 000 lignes) |
 | `data/artifacts/predictions.json` | top 200 fenêtres de test triées par probabilité (avec `actual_label`) |
 | `models/random_forest/` | PipelineModel sauvegardé (non versionné, créé par `run_ml.sh`) |
-| `backend/app/routers/naoufal.py` | `/api/model` (+ `contract`, `manifest`, `validation`), `/api/model/features` (+ `feature_names`, `definitions`, `deployment`, `min_count`), `/api/predictions` (filtres/tri/pagination), `/api/predictions/summary` |
+| `backend/app/routers/naoufal.py` | `/api/model` (+ `contract`, `manifest`, `validation`), `/api/model/features` (+ `feature_names`, `definitions`, `deployment`, `min_count`, `parity`, `parity_available`), `/api/predictions` (filtres/tri/pagination), `/api/predictions/summary` |
 | `data/artifacts/model_contract_validation.json` | rapport de validation du manifeste contre le contrat (écrit par `spark_ml.py`, 22 contrôles) |
 | `frontend/src/pages/Predictions.jsx` | tableau de bord : métriques, matrice de confusion, seuils, importances, prédictions |
 
@@ -123,5 +125,7 @@ python3 -m pytest -q tests/test_ml.py
 
 Ils vérifient les helpers de post-traitement, la cohérence des artefacts
 committés (12 variables, matrice de confusion = taille du test, probabilités
-triées), le contrat de features du scoring batch (`score_batch.py`) et les
-endpoints API (cas rempli, filtres/tri/pagination et cas vide).
+triées), le contrat de features du scoring batch (`score_batch.py`), la parité
+features hors-ligne / streaming (`parity_check.py` + `feature_parity.json`) et
+les endpoints API (cas rempli, filtres/tri/pagination, `parity_available` et cas
+vide).

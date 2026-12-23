@@ -1,0 +1,43 @@
+{
+  "schema": "maintenance-predictive.batch-export-verification/v1",
+  "generated_at": "2026-12-23 11:09:14",
+  "valid": true,
+  "checks_total": 5,
+  "checks_passed": 5,
+  "checks": [
+    {
+      "name": "manifest.present",
+      "ok": true,
+      "detail": "data/artifacts/batch_export_manifest.json"
+    },
+    {
+      "name": "manifest.schema",
+      "ok": true,
+      "detail": "schema=maintenance-predictive.batch-export/v1"
+    },
+    {
+      "name": "manifest.files_match",
+      "ok": true,
+      "detail": "4 fichiers"
+    },
+    {
+      "name": "manifest.counts_consistent",
+      "ok": true,
+      "detail": "recalcul=17/17"
+    },
+    {
+      "name": "manifest.digest_matches_recomputed",
+      "ok": true,
+      "detail": "SHA-256 des artefacts"
+    }
+  ],
+  "failed": [],
+  "issues": [],
+  "manifest_path": "data/artifacts/batch_export_manifest.json",
+  "counts": {
+    "raw_rows": 34732,
+    "valid_rows": 34297,
+    "clean_rows": 34130
+  },
+  "stats_rows": 24
+}

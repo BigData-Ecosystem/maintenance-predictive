@@ -52,7 +52,7 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 |---|---|---|---|
 | **Insaf Saouiki** `insafsaouiki16@gmail.com` | `insaf` | Données & générateur + page Vue d'ensemble | `generator/*`, `deploy/scripts/load_hdfs.sh`, `stream_to_hdfs.sh`, `backend/app/routers/insaf.py` (`/api/overview`, `/api/quality`, `/api/dataset1`), `frontend/src/pages/Overview.jsx`, `data/sample/raw`, artefacts dataset/generator |
 | **Alae Moussalaachiri** `alaemoussalaachiri7@gmail.com` | `alae` | Nettoyage Pig + MapReduce + page Machines | `pig/clean.pig`, `mapreduce/{mapper,reducer,local_pipeline,export_hdfs_batch}.py`, `deploy/scripts/{run_pig,run_mapreduce,export_batch_artifacts}.sh`, `backend/app/routers/alae.py` (`/api/machines`, `/api/machines/{id}`, `/api/batch/*`), `frontend/src/pages/Machines.jsx`, `tests/test_batch_pipeline.py` |
-| **Motee Ibnmrabet** `motee.ibnmrabet1@gmail.com` | `motee` | Spark Structured Streaming + HBase + page Alertes | `streaming/{spark_streaming,hbase_writer,hbase_setup}.py`, `deploy/docker/spark/Dockerfile`, `deploy/scripts/{setup_hbase,stream_demo,run_streaming}.sh`, `docker-compose.yml` (service `spark-jobs`, HBase), `backend/app/routers/motee.py` (`/api/alerts*`, `/api/state`, `/api/stream/predictions`, `/api/realtime`), `frontend/src/pages/Alerts.jsx`, `tests/test_streaming.py` |
+| **Motee Ibnmrabet** `motee.ibnmrabet1@gmail.com` | `motee` | Spark Structured Streaming + HBase + page Alertes | `streaming/{spark_streaming,hbase_writer,hbase_setup,inference,transforms}.py`, `ml/parity_check.py`, `mapreduce/export_hdfs_batch.py`, `warehouse/benchmark.py`, `generator/{stream,quality_audit}.py`, `deploy/docker/spark/Dockerfile`, `deploy/scripts/{setup_hbase,stream_demo,run_streaming,run_benchmark,export_batch_artifacts}.sh`, `docker-compose.yml` (service `spark-jobs`, HBase), `backend/app/routers/motee.py` (`/api/alerts*`, `/api/state`, `/api/stream/predictions`, `/api/realtime`), `frontend/src/pages/Alerts.jsx`, `tests/test_streaming.py`, `tests/test_motee_slice.py`, artefacts `feature_parity.json`, `batch_export_manifest.json`, `batch_export_verification.json`, `benchmark_validation.json` |
 | **Naoufal El Ouahabi** `elouahabi.naoufal1@gmail.com` (`elouahabi-naoufal`) | `naoufal` | Spark MLlib + page Prédictions + intégration | `ml/{features,spark_ml,postprocess}.py`, `ml/README.md`, `deploy/scripts/run_ml.sh`, `backend/app/routers/naoufal.py` (`/api/model*`, `/api/predictions*`), `frontend/src/pages/Predictions.jsx`, `tests/test_ml.py`, artefacts ML |
 | **Yassmine Hanjaf** `yassminehanjaf@gmail.com` | `yassmine` | Entrepôt Hive/Parquet + benchmarks + page Entrepôt | `warehouse/{hive_ddl.sql,queries.sql,common,build_warehouse,benchmark,plot_results}.py`, `deploy/scripts/{run_warehouse,run_benchmark}.sh`, `backend/app/routers/yassmine.py` (`/api/warehouse/*`), `frontend/src/pages/Warehouse.jsx`, `tests/test_warehouse.py`, artefacts `warehouse_summary.json`, `queries_results.json`, `benchmark.json`, `plots/*.png` |
 
@@ -79,7 +79,23 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 - **Flux en direct** (`generator/stream.py`) : fichiers écrits en `.csv.tmp`
   puis renommés atomiquement en `.csv`, avec doublons, valeurs manquantes et
   mesures en retard (> watermark 10 min). Scénario démo : `M001` dégrade puis
-  tombe en panne.
+  tombe en panne. Le résumé JSON est écrit atomiquement avec compteurs
+  d'injection (`duplicates_injected`, `missing_cells_injected`,
+  `late_events_injected`, `failure_rows`), `files_detail` (lignes, octets,
+  SHA-256 par fichier) et validation `--validate-dir` (20 contrôles, code 0/3).
+- **Export batch vérifié** (`mapreduce/export_hdfs_batch.py`) : chaque export
+  écrit `batch_export_manifest.json` (17 contrôles : comptages, cohérence
+  logique, SHA-256, résumé recalculé) puis `batch_export_verification.json`
+  (5 contrôles) ; `EXPORT_VERIFY_ONLY=1 bash deploy/scripts/export_batch_artifacts.sh`
+  revérifie sans relancer HDFS.
+- **Benchmark validé** (`warehouse/benchmark.py`) : helpers purs de speedups et
+  cohérence des checksums, `benchmark_validation.json` (13 contrôles), mode
+  `--validate-only` et code retour 3 si incohérent.
+- **Parité features hors-ligne / streaming** (`ml/parity_check.py`) : recalcule
+  les fenêtres 30 min en Python pur et compare les deux chemins de vecteurs
+  (`ml.features` et `streaming.inference`) → `feature_parity.json` (8 contrôles,
+  0 écart sur l'échantillon), exposé par `/api/model/features` (`parity`,
+  `parity_available`).
 
 ## 4. Pipeline batch et résultats (échantillon 2 jours)
 
@@ -89,11 +105,11 @@ page React + tests + artefacts) sur sa branche, puis tout a été fusionné dans
 | Chargement HDFS | `make load-hdfs` | `/projet/raw`, arborescence `/projet/{clean,stats,warehouse,model,stream,checkpoint}` |
 | Nettoyage Pig | `make pig` | brut 34 732 → valides 34 297 → propres 34 130 (435 invalides, 167 doublons retirés, taux 98,27 %) + `data/clean/clean.csv` |
 | MapReduce | `make mapreduce` | 24 machine-jours, 12 machines, 2 jours, 1 037 lignes en panne, pire machine M002 |
-| Export artefacts | `bash deploy/scripts/export_batch_artifacts.sh` | `cleaning_summary.json`, `daily_stats.json/csv`, `batch_summary.json` |
+| Export artefacts | `bash deploy/scripts/export_batch_artifacts.sh` | `cleaning_summary.json`, `daily_stats.json/csv`, `batch_summary.json` + `batch_export_manifest.json` (17 contrôles) + `batch_export_verification.json` (5 contrôles) |
 | Entrepôt Parquet | `make warehouse` | `clean_parquet` 34 130 lignes / 2 partitions `dt` + `machine_daily` 24 lignes ; CSV 1 489 Ko → Parquet 282 Ko (**×5,28**) ; 6 requêtes SQL |
-| Benchmark | `make bench` | CSV 275,5 ms / Parquet 204,4 ms / Parquet partitionné 169,2 ms (full scan) ; jour filtré 230,2 → 215,1 → 152,3 ms ; 5 graphiques PNG |
+| Benchmark | `make bench` | CSV 275,5 ms / Parquet 204,4 ms / Parquet partitionné 169,2 ms (full scan) ; jour filtré 230,2 → 215,1 → 152,3 ms ; `benchmark_validation.json` 13/13 ; 5 graphiques PNG |
 | MLlib Random Forest | `make ml` | 32 802 fenêtres 30 min (360 positives), split jour 1 / jour 2 : AUC ROC **0,881**, AUC PR **0,832**, exactitude 0,985, précision 0,989, rappel 0,279 (seuil 0,5) |
-| Temps réel | `make stream-all` | 45 fichiers / 5 machines : 9 alertes (8 critiques, 1 avertissement), M001 en panne dans HBase, prédictions 30 min si modèle présent |
+| Temps réel | `make stream-all` | 45 fichiers / 5 machines : 9 alertes (8 critiques, 1 avertissement), M001 en panne dans HBase, prédictions 30 min si modèle présent ; `stream_manifest_validation.json` + `stream_validation.json` |
 
 Détails par package : `generator/README.md`, `pig/README.md`,
 `streaming/README.md`, `ml/README.md`, `warehouse/README.md`.
@@ -190,14 +206,19 @@ Le contrat exécutable est centralisé dans `ml/features.py`
 `class_weight_info()`, `validate_model_contract()`), sans dépendance PySpark pour
 les helpers purs. `ml/spark_ml.py` valide le manifeste après entraînement
 (`model_contract_validation.json`) et `streaming/inference.py` valide le même
-contrat avant d'activer l'inférence en flux. Les tests couvrent la parité
-vecteur hors-ligne / streaming, le manifeste committé (22 contrôles) et les
-filtres/tri/pagination de `/api/stream/predictions`.
+contrat avant d'activer l'inférence en flux. `ml/parity_check.py` vérifie la
+parité complète des fenêtres et des vecteurs hors-ligne / streaming
+(`data/artifacts/feature_parity.json`, 8 contrôles, 16 495 fenêtres, écart max
+0,0 sur 5 000 lignes) et `/api/model/features` expose `parity` et
+`parity_available`. Les tests couvrent la parité vecteur hors-ligne / streaming,
+le manifeste committé (22 contrôles) et les filtres/tri/pagination de
+`/api/stream/predictions`.
 
 ## 8. Tests
 
 ```bash
-python3 -m pytest -q          # suite complète : generator, batch, streaming, ML, warehouse, API
+# 98 tests : generator, batch, streaming, ML, warehouse, API, slices des 5 membres
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider
 cd frontend && npm run build  # build Vite de production
 ```
 
