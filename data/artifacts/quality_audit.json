@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.quality-audit/v1",
-  "generated_at": "2026-12-23 11:48:19",
+  "generated_at": "2026-12-29 15:05:57",
   "mode": "sample",
   "engine": "local",
   "valid": true,
@@ -185,7 +185,7 @@
     "failure_rate_per_machine_day": 0.15,
     "ensure_failures": false,
     "seed": 42,
-    "generation_seconds": 0.23,
+    "generation_seconds": 0.19,
     "files": {
       "raw_01.csv": {
         "rows_including_duplicates": 17366,

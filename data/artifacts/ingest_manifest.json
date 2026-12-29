@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 11:38:44",
+  "generated_at": "2026-12-29 15:02:45",
   "schema": [
     "machine_id",
     "event_time",
@@ -75,7 +75,7 @@
     "machines": 12
   },
   "upload": {
-    "finished_at": "2026-12-23 11:39:09",
+    "finished_at": "2026-12-29 15:03:02",
     "ok": true,
     "files": 2,
     "bytes": 1595375,

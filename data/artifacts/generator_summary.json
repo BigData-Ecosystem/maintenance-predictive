@@ -25,7 +25,7 @@
   "failure_rate_per_machine_day": 0.15,
   "ensure_failures": false,
   "seed": 42,
-  "generation_seconds": 0.23,
+  "generation_seconds": 0.19,
   "files": {
     "raw_01.csv": {
       "rows_including_duplicates": 17366,

@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.batch-export/v1",
-  "generated_at": "2026-12-23 11:42:46",
+  "generated_at": "2026-12-29 15:04:08",
   "export_dir": "data/runtime/hdfs_export",
   "counts": {
     "raw_rows": 34717,

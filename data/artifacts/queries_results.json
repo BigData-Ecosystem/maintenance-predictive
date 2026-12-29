@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 11:43:26",
+  "generated_at": "2026-12-29 15:04:41",
   "source_rows": 34130,
   "queries": [
     {
@@ -40,7 +40,7 @@
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 1387.8,
+      "elapsed_ms": 844.8,
       "sql": "SELECT dt,\n       COUNT(*) AS measures,\n       COUNT(DISTINCT machine_id) AS machines,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(MAX(temperature), 2) AS max_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -75,7 +75,7 @@
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 582.2,
+      "elapsed_ms": 486.0,
       "sql": "SELECT dt,\n       SUM(CASE WHEN temperature > 85 THEN 1 ELSE 0 END) AS high_temperature,\n       SUM(CASE WHEN vibration > 7 THEN 1 ELSE 0 END) AS high_vibration,\n       SUM(CASE WHEN pression < 3.2 THEN 1 ELSE 0 END) AS low_pressure,\n       SUM(CASE WHEN temperature > 85 OR vibration > 7 OR pression < 3.2 THEN 1 ELSE 0 END) AS alert_measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -229,7 +229,7 @@
       ],
       "row_count": 12,
       "returned_rows": 12,
-      "elapsed_ms": 892.7,
+      "elapsed_ms": 677.0,
       "sql": "SELECT machine_id,\n       COUNT(*) AS measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(MAX(temperature), 2) AS max_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(MAX(vibration), 2) AS max_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression,\n       COUNT(DISTINCT CASE WHEN panne = 1 THEN dt END) AS failure_days\nFROM clean_parquet\nGROUP BY machine_id\nORDER BY failure_measures DESC, max_temperature DESC, machine_id\nLIMIT 15"
     },
     {
@@ -440,7 +440,7 @@
       ],
       "row_count": 24,
       "returned_rows": 24,
-      "elapsed_ms": 536.6,
+      "elapsed_ms": 314.5,
       "sql": "SELECT HOUR(event_time) AS hour_of_day,\n       COUNT(*) AS measures,\n       SUM(CASE WHEN panne = 1 THEN 1 ELSE 0 END) AS failure_measures,\n       ROUND(AVG(temperature), 2) AS avg_temperature,\n       ROUND(AVG(vibration), 2) AS avg_vibration,\n       ROUND(AVG(pression), 2) AS avg_pression\nFROM clean_parquet\nGROUP BY HOUR(event_time)\nORDER BY hour_of_day"
     },
     {
@@ -469,7 +469,7 @@
       ],
       "row_count": 2,
       "returned_rows": 2,
-      "elapsed_ms": 660.0,
+      "elapsed_ms": 433.8,
       "sql": "SELECT dt,\n       ROUND(CORR(temperature, vibration), 3) AS corr_temperature_vibration,\n       ROUND(CORR(temperature, pression), 3) AS corr_temperature_pression,\n       ROUND(CORR(vibration, pression), 3) AS corr_vibration_pression\nFROM clean_parquet\nGROUP BY dt\nORDER BY dt"
     },
     {
@@ -525,7 +525,7 @@
       ],
       "row_count": 4,
       "returned_rows": 4,
-      "elapsed_ms": 283.5,
+      "elapsed_ms": 178.0,
       "sql": "SELECT machine_id,\n       dt,\n       rows AS measures,\n       panne_rows AS failure_measures,\n       avg_temperature,\n       max_vibration,\n       avg_pression\nFROM machine_daily\nWHERE panne_rows > 0\nORDER BY panne_rows DESC, avg_temperature DESC\nLIMIT 20"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.batch-scoring/v1",
-  "generated_at": "2026-12-23 11:47:59",
+  "generated_at": "2026-12-29 15:05:41",
   "feature_contract": {
     "features": [
       "temperature_mean_30m",
@@ -107,6 +107,6 @@
     "returned_predictions": 500,
     "limit": 500,
     "min_count": 5,
-    "elapsed_seconds": 34.49
+    "elapsed_seconds": 23.15
   }
 }

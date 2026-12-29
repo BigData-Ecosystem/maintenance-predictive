@@ -1,7 +1,7 @@
 {
   "schema": "maintenance-predictive.benchmark/v1",
-  "generated_at": "2026-12-23 11:49:00",
-  "benchmark_seconds": 28.16,
+  "generated_at": "2026-12-29 15:06:18",
+  "benchmark_seconds": 17.91,
   "dataset": {
     "source": "/app/data/clean",
     "rows": 34130,
@@ -21,26 +21,26 @@
       "storage_kb": 1489.3,
       "full_scan": {
         "runs_ms": [
-          656.4,
-          603.8,
-          504.9
+          424.9,
+          456.1,
+          428.4
         ],
-        "min_ms": 504.9,
-        "median_ms": 603.8,
-        "max_ms": 656.4,
-        "mean_ms": 588.4
+        "min_ms": 424.9,
+        "median_ms": 428.4,
+        "max_ms": 456.1,
+        "mean_ms": 436.5
       },
       "full_scan_days": 2,
       "filtered_day": {
         "runs_ms": [
-          607.1,
-          484.6,
-          417.9
+          560.7,
+          406.1,
+          308.7
         ],
-        "min_ms": 417.9,
-        "median_ms": 484.6,
-        "max_ms": 607.1,
-        "mean_ms": 503.2
+        "min_ms": 308.7,
+        "median_ms": 406.1,
+        "max_ms": 560.7,
+        "mean_ms": 425.2
       },
       "filtered_day_machines": 12,
       "filtered_dt": "2026-12-22",
@@ -55,31 +55,31 @@
       "storage_kb": 168.0,
       "full_scan": {
         "runs_ms": [
-          315.7,
-          314.5,
-          301.8
+          242.6,
+          240.7,
+          230.5
         ],
-        "min_ms": 301.8,
-        "median_ms": 314.5,
-        "max_ms": 315.7,
-        "mean_ms": 310.7
+        "min_ms": 230.5,
+        "median_ms": 240.7,
+        "max_ms": 242.6,
+        "mean_ms": 237.9
       },
       "full_scan_days": 2,
       "filtered_day": {
         "runs_ms": [
-          330.5,
-          361.5,
-          369.9
+          318.8,
+          236.2,
+          202.4
         ],
-        "min_ms": 330.5,
-        "median_ms": 361.5,
-        "max_ms": 369.9,
-        "mean_ms": 354.0
+        "min_ms": 202.4,
+        "median_ms": 236.2,
+        "max_ms": 318.8,
+        "mean_ms": 252.5
       },
       "filtered_day_machines": 12,
       "filtered_dt": "2026-12-22",
-      "speedup_full_scan_vs_csv": 1.92,
-      "speedup_filtered_vs_csv": 1.34,
+      "speedup_full_scan_vs_csv": 1.78,
+      "speedup_filtered_vs_csv": 1.72,
       "storage_ratio_vs_csv": 0.113
     },
     {
@@ -89,31 +89,31 @@
       "storage_kb": 248.5,
       "full_scan": {
         "runs_ms": [
-          323.3,
-          399.4,
-          339.4
+          205.3,
+          185.6,
+          172.8
         ],
-        "min_ms": 323.3,
-        "median_ms": 339.4,
-        "max_ms": 399.4,
-        "mean_ms": 354.0
+        "min_ms": 172.8,
+        "median_ms": 185.6,
+        "max_ms": 205.3,
+        "mean_ms": 187.9
       },
       "full_scan_days": 2,
       "filtered_day": {
         "runs_ms": [
-          303.8,
-          259.2,
-          297.0
+          223.3,
+          174.5,
+          197.6
         ],
-        "min_ms": 259.2,
-        "median_ms": 297.0,
-        "max_ms": 303.8,
-        "mean_ms": 286.7
+        "min_ms": 174.5,
+        "median_ms": 197.6,
+        "max_ms": 223.3,
+        "mean_ms": 198.5
       },
       "filtered_day_machines": 12,
       "filtered_dt": "2026-12-22",
-      "speedup_full_scan_vs_csv": 1.78,
-      "speedup_filtered_vs_csv": 1.63,
+      "speedup_full_scan_vs_csv": 2.31,
+      "speedup_filtered_vs_csv": 2.06,
       "storage_ratio_vs_csv": 0.167
     }
   ],

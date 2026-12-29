@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.stream-manifest-validation/v1",
-  "generated_at": "2026-12-23 12:01:58",
+  "generated_at": "2026-12-29 15:14:05",
   "manifest_path": "/app/data/artifacts/model_manifest.json",
   "model_path": "/app/models/random_forest",
   "model_present": true,

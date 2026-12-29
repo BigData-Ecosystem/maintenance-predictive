@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23 11:43:26",
-  "build_seconds": 25.0,
+  "generated_at": "2026-12-29 15:04:41",
+  "build_seconds": 17.37,
   "source": {
     "input": "/app/data/clean",
     "rows_clean": 34130,
@@ -88,37 +88,37 @@
       "name": "daily_overview",
       "title": "Vue quotidienne du parc",
       "rows": 2,
-      "elapsed_ms": 1387.8
+      "elapsed_ms": 844.8
     },
     {
       "name": "threshold_exceedance",
       "title": "Dépassements de seuils par jour",
       "rows": 2,
-      "elapsed_ms": 582.2
+      "elapsed_ms": 486.0
     },
     {
       "name": "machine_risk_ranking",
       "title": "Top 15 machines les plus exposées",
       "rows": 12,
-      "elapsed_ms": 892.7
+      "elapsed_ms": 677.0
     },
     {
       "name": "hourly_failure_profile",
       "title": "Profil horaire des pannes et des capteurs",
       "rows": 24,
-      "elapsed_ms": 536.6
+      "elapsed_ms": 314.5
     },
     {
       "name": "sensor_correlations",
       "title": "Corrélations entre capteurs par jour",
       "rows": 2,
-      "elapsed_ms": 660.0
+      "elapsed_ms": 433.8
     },
     {
       "name": "machine_daily_failures",
       "title": "Machines-jours avec panne (table agrégée machine_daily)",
       "rows": 4,
-      "elapsed_ms": 283.5
+      "elapsed_ms": 178.0
     }
   ]
 }

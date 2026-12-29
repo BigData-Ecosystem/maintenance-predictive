@@ -1,6 +1,6 @@
 {
   "schema": "maintenance-predictive.model-manifest/v1",
-  "generated_at": "2026-12-23 11:47:08",
+  "generated_at": "2026-12-29 15:05:13",
   "model": {
     "type": "RandomForestClassifier (Spark MLlib)",
     "path": "/app/models/random_forest",
@@ -11,22 +11,22 @@
       "metadata/.part-00000.crc",
       "metadata/_SUCCESS",
       "metadata/part-00000",
-      "stages/0_VectorAssembler_8c498738b218/metadata/._SUCCESS.crc",
-      "stages/0_VectorAssembler_8c498738b218/metadata/.part-00000.crc",
-      "stages/0_VectorAssembler_8c498738b218/metadata/_SUCCESS",
-      "stages/0_VectorAssembler_8c498738b218/metadata/part-00000",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/data/._SUCCESS.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/data/.part-00000-90faf380-71fe-45bd-a85f-49ac9bded0e5-c000.snappy.parquet.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/data/_SUCCESS",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/data/part-00000-90faf380-71fe-45bd-a85f-49ac9bded0e5-c000.snappy.parquet",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/._SUCCESS.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/.part-00000.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/_SUCCESS",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/metadata/part-00000",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/._SUCCESS.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/.part-00000-45c8e28b-44ab-4a5b-b95d-e27438d631a9-c000.snappy.parquet.crc",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/_SUCCESS",
-      "stages/1_RandomForestClassifier_a9c76969fdfe/treesMetadata/part-00000-45c8e28b-44ab-4a5b-b95d-e27438d631a9-c000.snappy.parquet"
+      "stages/0_VectorAssembler_b24ca60ae438/metadata/._SUCCESS.crc",
+      "stages/0_VectorAssembler_b24ca60ae438/metadata/.part-00000.crc",
+      "stages/0_VectorAssembler_b24ca60ae438/metadata/_SUCCESS",
+      "stages/0_VectorAssembler_b24ca60ae438/metadata/part-00000",
+      "stages/1_RandomForestClassifier_8a3d017034ae/data/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/data/.part-00000-a4cc78e3-6428-4f33-99d7-07e7c6e11f77-c000.snappy.parquet.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/data/_SUCCESS",
+      "stages/1_RandomForestClassifier_8a3d017034ae/data/part-00000-a4cc78e3-6428-4f33-99d7-07e7c6e11f77-c000.snappy.parquet",
+      "stages/1_RandomForestClassifier_8a3d017034ae/metadata/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/metadata/.part-00000.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/metadata/_SUCCESS",
+      "stages/1_RandomForestClassifier_8a3d017034ae/metadata/part-00000",
+      "stages/1_RandomForestClassifier_8a3d017034ae/treesMetadata/._SUCCESS.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/treesMetadata/.part-00000-6b0425ce-aef1-41f3-ba7e-aeec5191fe42-c000.snappy.parquet.crc",
+      "stages/1_RandomForestClassifier_8a3d017034ae/treesMetadata/_SUCCESS",
+      "stages/1_RandomForestClassifier_8a3d017034ae/treesMetadata/part-00000-6b0425ce-aef1-41f3-ba7e-aeec5191fe42-c000.snappy.parquet"
     ]
   },
   "feature_contract": {
@@ -234,7 +234,7 @@
     "metrics": {
       "name": "model_metrics.json",
       "path": "/app/data/artifacts/model_metrics.json",
-      "sha256": "0cef1eede1067658bba1370e2712347fb673bc8a7fc8bbaedd6843a341a6bf31",
+      "sha256": "999b1e7f620bbe9974a462926fb5b6b6415429fd3e8d962b581306115c050ed9",
       "present": true
     },
     "predictions": {
