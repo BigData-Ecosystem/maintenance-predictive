@@ -1,0 +1,37 @@
+# Compose de déploiement web (Dokploy) — Maintenance Prédictive.
+# Expose l'API FastAPI (backend) et le dashboard React (frontend, nginx qui
+# proxifie /api → backend). Les artefacts de démonstration (data/artifacts)
+# sont montés en lecture seule pour l'API.
+name: maintenance-predictive-web
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    image: maintenance-predictive/backend:web
+    environment:
+      - DATA_DIR=/data
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../../data:/data:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile
+    image: maintenance-predictive/frontend:web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
