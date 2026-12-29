@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from typing import Any, Callable, Iterable
 
 TABLES = {
@@ -76,31 +77,48 @@ def setup_hbase(
     connection_factory: Callable[..., Any] | None = None,
     timeout_ms: int = DEFAULT_TIMEOUT_MS,
     tables: dict[str, dict[str, dict[str, Any]]] | None = None,
+    retries: int = 1,
+    retry_delay: float = 0.0,
 ) -> dict[str, Any]:
-    """Connect over Thrift, create missing tables and optionally preview them."""
+    """Connect over Thrift, create missing tables and optionally preview them.
+
+    ``retries``/``retry_delay`` permettent d'attendre que le serveur Thrift
+    HBase soit prêt (son démarrage peut dépasser le simple test TCP du port).
+    """
     if connection_factory is None:
         try:
             import happybase  # type: ignore
         except ImportError as exc:
             raise RuntimeError("happybase manquant : pip install happybase") from exc
         connection_factory = happybase.Connection
-    connection = connection_factory(host, port=int(port), timeout=int(timeout_ms))
-    opener = getattr(connection, "open", None)
-    if callable(opener):
-        opener()
-    try:
-        result = ensure_tables(connection, tables=tables)
-        result.update({"host": host, "port": int(port)})
-        if list_tables:
-            result["preview"] = preview_tables(connection, result["present"])
-        return result
-    finally:
+    attempts = max(1, int(retries))
+    last_exc: Exception | None = None
+    for attempt in range(attempts):
+        connection = connection_factory(host, port=int(port), timeout=int(timeout_ms))
         closer = getattr(connection, "close", None)
-        if callable(closer):
-            try:
-                closer()
-            except Exception:  # noqa: BLE001 - close should not mask setup result
-                pass
+        try:
+            opener = getattr(connection, "open", None)
+            if callable(opener):
+                opener()
+            result = ensure_tables(connection, tables=tables)
+            result.update({"host": host, "port": int(port)})
+            if list_tables:
+                result["preview"] = preview_tables(connection, result["present"])
+            return result
+        except Exception as exc:  # noqa: BLE001 - Thrift peut être encore en démarrage
+            last_exc = exc
+            if attempt + 1 >= attempts:
+                raise
+            if retry_delay > 0:
+                time.sleep(retry_delay)
+        finally:
+            if callable(closer):
+                try:
+                    closer()
+                except Exception:  # noqa: BLE001 - close should not mask setup result
+                    pass
+    assert last_exc is not None
+    raise last_exc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -108,10 +126,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--host", default=DEFAULT_HOST)
     ap.add_argument("--port", type=int, default=DEFAULT_PORT)
     ap.add_argument("--timeout-ms", type=int, default=DEFAULT_TIMEOUT_MS)
+    ap.add_argument("--retries", type=int, default=1, help="tentatives de connexion Thrift")
+    ap.add_argument("--retry-delay", type=float, default=0.0, help="délai entre tentatives (s)")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args(argv)
     try:
-        result = setup_hbase(args.host, args.port, list_tables=args.list, timeout_ms=args.timeout_ms)
+        result = setup_hbase(
+            args.host,
+            args.port,
+            list_tables=args.list,
+            timeout_ms=args.timeout_ms,
+            retries=args.retries,
+            retry_delay=args.retry_delay,
+        )
     except Exception as exc:  # noqa: BLE001 - CLI reports actionable error code
         print(f"[hbase] ERREUR: {exc}", file=sys.stderr)
         return 2
