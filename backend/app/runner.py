@@ -354,7 +354,7 @@ class Runner:
                 self._mode = None
 
     def start_pipeline(self, mode: str = "sample") -> bool:
-        mode = "full" if mode == "full" else "sample"
+        mode = mode if mode in ("full", "upload") else "sample"
         with self._lock:
             if self._running:
                 return False

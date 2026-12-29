@@ -33,6 +33,25 @@ export async function apiPost(path) {
   return response.json();
 }
 
+// Envoi d'un fichier CSV brut vers la console pipeline (corps = fichier).
+export async function apiPostFile(path, file) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "text/csv" },
+    body: file,
+  });
+  if (!response.ok) {
+    let detail = "";
+    try {
+      detail = (await response.json()).detail || "";
+    } catch {
+      detail = "";
+    }
+    throw new Error(detail || `Erreur API ${response.status} sur ${path}`);
+  }
+  return response.json();
+}
+
 export function fmtNumber(value, digits = 0) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toLocaleString("fr-FR", {

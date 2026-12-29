@@ -1397,3 +1397,141 @@ table.data-table {
 .console-log-global {
   max-height: 260px;
 }
+
+/* Import CSV dans la console pipeline */
+.console-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.console-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1.5px dashed var(--teal);
+  border-radius: var(--radius-sm);
+  background: var(--teal-bg);
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  flex-wrap: wrap;
+}
+
+.console-dropzone > i {
+  font-size: 26px;
+  color: var(--teal);
+}
+
+.console-dropzone-over {
+  background: var(--teal-soft);
+  border-color: var(--teal-dark);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+}
+
+.console-dropzone-busy {
+  opacity: 0.75;
+}
+
+.console-dropzone-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.console-dropzone-text strong {
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.console-dropzone-text span {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.console-upload-msg {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+.console-upload-warnings {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--warning-200);
+  background: var(--warning-soft);
+  color: var(--warning-dark);
+  border-radius: 9px;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.console-upload-result {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.console-upload-result-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.console-upload-result-head .card-subtitle {
+  margin: 0;
+}
+
+.console-upload-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.console-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--teal-bg);
+  color: var(--teal-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.console-dataset-bar {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--gray-50);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 11px;
+  color: var(--gray-600);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.console-dataset-bar strong {
+  color: var(--text);
+}
+
+.console-run-upload {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: var(--purple-soft);
+}
+
+.console-run-upload:hover:not(:disabled) {
+  background: #ddd6fe;
+}

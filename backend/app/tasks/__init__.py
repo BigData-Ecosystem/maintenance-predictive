@@ -33,6 +33,15 @@ FULL_PIPELINE = [
 
 FULL_PIPELINE_FULL = ["generate_full"] + FULL_PIPELINE[1:]
 
+# Jeu importé depuis la console : pas de génération, audit qualité en premier.
+UPLOAD_PIPELINE = ["quality_audit"] + [
+    step for step in FULL_PIPELINE[1:] if step != "quality_audit"
+]
+
 
 def pipeline_steps(mode: str = "sample") -> list[str]:
-    return list(FULL_PIPELINE_FULL if mode == "full" else FULL_PIPELINE)
+    if mode == "full":
+        return list(FULL_PIPELINE_FULL)
+    if mode == "upload":
+        return list(UPLOAD_PIPELINE)
+    return list(FULL_PIPELINE)
