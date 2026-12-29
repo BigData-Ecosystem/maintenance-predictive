@@ -198,8 +198,8 @@ export default function Machines() {
                       <Legend wrapperStyle={{ fontSize: 12 }} />
                       <Line yAxisId="temp" type="monotone" dataKey="temp_mean" name="Temp. moy (°C)" stroke="#f97316" strokeWidth={2} dot={false} />
                       <Line yAxisId="temp" type="monotone" dataKey="temp_max" name="Temp. max (°C)" stroke="#dc2626" strokeDasharray="4 3" strokeWidth={2} dot={false} />
-                      <Line yAxisId="vib" type="monotone" dataKey="vib_mean" name="Vib. moy (mm/s)" stroke="#7c3aed" strokeWidth={2} dot={false} />
-                      <Line yAxisId="vib" type="monotone" dataKey="vib_max" name="Vib. max (mm/s)" stroke="#2563eb" strokeDasharray="4 3" strokeWidth={2} dot={false} />
+                      <Line yAxisId="vib" type="monotone" dataKey="vib_mean" name="Vib. moy (mm/s)" stroke="#0F766E" strokeWidth={2} dot={false} />
+                      <Line yAxisId="vib" type="monotone" dataKey="vib_max" name="Vib. max (mm/s)" stroke="#0D9488" strokeDasharray="4 3" strokeWidth={2} dot={false} />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
@@ -226,7 +226,7 @@ export default function Machines() {
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
                       <Bar yAxisId="panne" dataKey="panne_count" name="Pannes (lignes)" fill="#fca5a5" radius={[4, 4, 0, 0]} />
-                      <Line yAxisId="press" type="monotone" dataKey="pressure_mean" name="Pression moy (bar)" stroke="#0ea5e9" strokeWidth={2.5} dot={{ r: 3 }} />
+                      <Line yAxisId="press" type="monotone" dataKey="pressure_mean" name="Pression moy (bar)" stroke="#14B8A6" strokeWidth={2.5} dot={{ r: 3 }} />
                       <Line yAxisId="press" type="monotone" dataKey="pressure_min" name="Pression min (bar)" stroke="#0369a1" strokeDasharray="4 3" strokeWidth={2} dot={false} />
                     </ComposedChart>
                   </ResponsiveContainer>

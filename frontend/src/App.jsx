@@ -122,6 +122,7 @@ export default function App() {
       <main className="main-panel">
         <header className="topbar">
           <div>
+            <div className="eyebrow">Maintenance Prédictive · Big Data</div>
             <h1>{current.title}</h1>
             <p>{current.subtitle}</p>
           </div>

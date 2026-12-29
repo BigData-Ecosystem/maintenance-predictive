@@ -15,7 +15,7 @@ import StatCard from "../components/StatCard.jsx";
 import StatusBadge from "../components/StatusBadge.jsx";
 
 const RISK_TONE = { élevé: "danger", moyen: "warning", faible: "success" };
-const COLORS = ["#2563eb", "#0ea5e9", "#14b8a6", "#22c55e", "#84cc16", "#eab308", "#f97316", "#ef4444", "#dc2626", "#9333ea", "#6366f1", "#0891b2"];
+const COLORS = ["#0D9488", "#14B8A6", "#14b8a6", "#22c55e", "#84cc16", "#eab308", "#f97316", "#ef4444", "#dc2626", "#9333ea", "#14B8A6", "#0D9488"];
 
 function fmtPct(value, digits = 1) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";

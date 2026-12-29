@@ -146,7 +146,7 @@ export default function Benchmark() {
                 <YAxis tick={{ fontSize: 10 }} label={{ value: "ms", angle: -90, position: "insideLeft", fontSize: 10 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="full_median" name="Full scan" fill="#2563eb" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="full_median" name="Full scan" fill="#0D9488" radius={[5, 5, 0, 0]} />
                 <Bar dataKey="day_median" name={`Jour filtré (${dataset.filtered_dt})`} fill="#14b8a6" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -172,7 +172,7 @@ export default function Benchmark() {
                     key={f.format}
                     type="monotone"
                     dataKey={f.label}
-                    stroke={["#2563eb", "#7c3aed", "#14b8a6"][idx % 3]}
+                    stroke={["#0D9488", "#0F766E", "#14b8a6"][idx % 3]}
                     strokeWidth={2}
                     dot={{ r: 3 }}
                   />
@@ -257,7 +257,7 @@ export default function Benchmark() {
                 <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(v) => `${fmtNumber(v, 1)} Ko`} />
-                <Bar dataKey="ko" name="Taille (Ko)" fill="#7c3aed" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="ko" name="Taille (Ko)" fill="#0F766E" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

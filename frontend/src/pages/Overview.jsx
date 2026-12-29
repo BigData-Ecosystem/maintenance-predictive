@@ -13,7 +13,7 @@ import { apiGet, fmtNumber } from "../api.js";
 import PageState from "../components/PageState.jsx";
 import StatCard from "../components/StatCard.jsx";
 
-const COLORS = ["#2563eb", "#0ea5e9", "#7c3aed", "#f59e0b", "#ef4444", "#10b981"];
+const COLORS = ["#0D9488", "#14B8A6", "#0F766E", "#f59e0b", "#ef4444", "#10b981"];
 
 const FALLBACK = {
   generator: {},

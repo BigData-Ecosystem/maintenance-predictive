@@ -237,7 +237,7 @@ export default function Warehouse() {
                 <YAxis tick={{ fontSize: 10 }} label={{ value: "ms", angle: -90, position: "insideLeft", fontSize: 10 }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="plein" name="Full scan" fill="#2563eb" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="plein" name="Full scan" fill="#0D9488" radius={[5, 5, 0, 0]} />
                 <Bar dataKey="jour" name={`Jour filtré (${benchDataset.filtered_dt || "dt"})`} fill="#14b8a6" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -374,7 +374,7 @@ export default function Warehouse() {
                 <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                 <YAxis tick={{ fontSize: 10 }} />
                 <Tooltip formatter={(v) => `${fmtNumber(v, 1)} Ko`} />
-                <Bar dataKey="ko" name="Taille (Ko)" fill="#7c3aed" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="ko" name="Taille (Ko)" fill="#0F766E" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
