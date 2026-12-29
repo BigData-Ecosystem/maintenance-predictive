@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apiGet } from "./api.js";
 import Dashboard from "./pages/Dashboard.jsx";
 import Overview from "./pages/Overview.jsx";
@@ -64,6 +64,7 @@ export default function App() {
   const [active, setActive] = useState("dashboard");
   const [visited, setVisited] = useState(() => new Set([FLAT[0].id]));
   const [apiStatus, setApiStatus] = useState("checking");
+  const pageContentRef = useRef(null);
   const current = FLAT.find((item) => item.id === active) || FLAT[0];
 
   const select = (id) => {
@@ -75,8 +76,11 @@ export default function App() {
       next.add(id);
       return next;
     });
-    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    pageContentRef.current?.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     let mounted = true;
@@ -138,7 +142,7 @@ export default function App() {
             <span className="date-pill">Projet Big Data 5.1</span>
           </div>
         </header>
-        <section className="page-content">
+        <section className="page-content" ref={pageContentRef}>
           {FLAT.map((item) => {
             const PageComponent = item.component;
             const isActive = item.id === active;
