@@ -23,8 +23,8 @@ TEMP_THRESHOLD="${TEMP_THRESHOLD:-85.0}"
 VIB_THRESHOLD="${VIB_THRESHOLD:-7.0}"
 PRESSURE_THRESHOLD="${PRESSURE_THRESHOLD:-3.2}"
 SPARK_LOG_LEVEL="${SPARK_LOG_LEVEL:-WARN}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 
 docker compose --profile jobs run --rm -T \
   -e RUN_SECONDS="$RUN_SECONDS" \

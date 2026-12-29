@@ -6,8 +6,8 @@ set -euo pipefail
 SRC="${CLEAN_HDFS:-/projet/clean}"
 PARTS_DIR="${CLEAN_PARTS_DIR:-data/runtime/hdfs_clean}"
 OUT="${CLEAN_OUT:-data/clean/clean.csv}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 
 mkdir -p "$PARTS_DIR" "$(dirname "$OUT")"
 rm -f "$PARTS_DIR"/part-* 2>/dev/null || true

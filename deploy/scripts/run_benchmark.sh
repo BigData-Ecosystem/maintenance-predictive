@@ -20,8 +20,8 @@ BENCH_ARTIFACTS="${BENCH_ARTIFACTS:-/app/data/artifacts}"
 BENCH_RUNS="${BENCH_RUNS:-3}"
 BENCH_VALIDATE_ONLY="${BENCH_VALIDATE_ONLY:-0}"
 BENCH_LOG_LEVEL="${BENCH_LOG_LEVEL:-WARN}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 IMAGE="${SPARK_JOBS_IMAGE:-maintenance-predictive/spark-jobs:latest}"
 
 INNER='

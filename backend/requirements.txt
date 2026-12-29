@@ -1,2 +1,5 @@
 fastapi==0.115.12
 uvicorn[standard]==0.34.0
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.8.4

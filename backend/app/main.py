@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.artifacts import ARTIFACTS_DIR, DATA_DIR
-from app.routers import alae, insaf, motee, naoufal, yassmine
+from app.routers import alae, insaf, motee, naoufal, pipeline, yassmine
 
 app = FastAPI(
     title="Maintenance Prédictive API",
@@ -29,5 +29,5 @@ def health():
     }
 
 
-for module in (insaf, alae, motee, naoufal, yassmine):
+for module in (insaf, alae, motee, naoufal, yassmine, pipeline):
     app.include_router(module.router)

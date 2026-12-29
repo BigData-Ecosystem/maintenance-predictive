@@ -17,8 +17,8 @@ QUALITY_INPUT="${QUALITY_INPUT:-/app/data/raw}"
 QUALITY_SUMMARY="${QUALITY_SUMMARY:-/app/data/artifacts/generator_summary.json}"
 QUALITY_OUTPUT="${QUALITY_OUTPUT:-/app/data/artifacts/quality_audit.json}"
 QUALITY_ENGINE="${QUALITY_ENGINE:-spark}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 IMAGE="${SPARK_JOBS_IMAGE:-maintenance-predictive/spark-jobs:latest}"
 
 INNER='

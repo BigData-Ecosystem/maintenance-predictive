@@ -11,11 +11,15 @@ import Predictions from "./pages/Predictions.jsx";
 import Model from "./pages/Model.jsx";
 import Alerts from "./pages/Alerts.jsx";
 import Realtime from "./pages/Realtime.jsx";
+import Console from "./pages/Console.jsx";
 
 const NAV_GROUPS = [
   {
     label: "Pilotage",
-    items: [{ id: "dashboard", label: "Tableau de bord", icon: "◈", title: "Tableau de bord", subtitle: "Poste de pilotage global — 5 domaines", component: Dashboard }],
+    items: [
+      { id: "dashboard", label: "Tableau de bord", icon: "◈", title: "Tableau de bord", subtitle: "Poste de pilotage global — 5 domaines", component: Dashboard },
+      { id: "console", label: "Console pipeline", icon: "▶", title: "Console pipeline", subtitle: "Ajouter des données et exécuter tout le pipeline par rôle", component: Console },
+    ],
   },
   {
     label: "Données & Qualité",

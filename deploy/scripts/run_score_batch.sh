@@ -18,8 +18,8 @@ SCORE_ARTIFACTS="${SCORE_ARTIFACTS:-/app/data/artifacts}"
 SCORE_LIMIT="${SCORE_LIMIT:-500}"
 SCORE_THRESHOLD="${SCORE_THRESHOLD:-0.5}"
 SCORE_MIN_COUNT="${SCORE_MIN_COUNT:-5}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 IMAGE="${SPARK_JOBS_IMAGE:-maintenance-predictive/spark-jobs:latest}"
 
 INNER='

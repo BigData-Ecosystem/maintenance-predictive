@@ -15,6 +15,24 @@ export async function apiGet(path) {
   return response.json();
 }
 
+// POST sans corps pour déclencher une action d'administration (console pipeline).
+export async function apiPost(path) {
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) {
+    let detail = "";
+    try {
+      detail = (await response.json()).detail || "";
+    } catch {
+      detail = "";
+    }
+    throw new Error(detail || `Erreur API ${response.status} sur ${path}`);
+  }
+  return response.json();
+}
+
 export function fmtNumber(value, digits = 0) {
   if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toLocaleString("fr-FR", {

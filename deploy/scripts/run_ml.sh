@@ -21,8 +21,8 @@ TREES="${TREES:-100}"
 MAX_DEPTH="${MAX_DEPTH:-8}"
 MAX_WEIGHT="${MAX_WEIGHT:-30}"
 DRIVER_MEMORY="${DRIVER_MEMORY:-4g}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 
 docker compose --profile jobs run --rm -T \
   -e ML_INPUT="$ML_INPUT" \

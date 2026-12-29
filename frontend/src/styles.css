@@ -1242,3 +1242,116 @@ table.data-table {
     grid-template-columns: 66px minmax(0, 1fr) 72px;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Console pipeline (exécution des tâches par rôle)                    */
+/* ------------------------------------------------------------------ */
+
+.console-grid {
+  align-items: start;
+}
+
+.console-group-active {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.08), var(--shadow);
+}
+
+.console-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.console-task {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--bg);
+}
+
+.console-task.task-running {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+}
+
+.console-task.task-error {
+  border-color: var(--danger-200);
+  background: #fef2f2;
+}
+
+.console-task.task-success {
+  border-color: var(--success-200);
+}
+
+.console-task-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.console-task-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.console-task-desc {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.console-task-meta {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--gray-400);
+}
+
+.console-task-error {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--danger-dark);
+}
+
+.console-run {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.console-details {
+  margin-top: 8px;
+}
+
+.console-details summary {
+  cursor: pointer;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.console-log {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 9px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.55;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.console-log-global {
+  max-height: 260px;
+}

@@ -11,8 +11,13 @@ services:
       dockerfile: backend/Dockerfile
     image: maintenance-predictive/backend:web
     environment:
-      - DATA_DIR=/data
+      - DATA_DIR=/project/data
       - PYTHONUNBUFFERED=1
+    volumes:
+      # Le dépôt cloné par Dokploy + le socket Docker permettent à la console
+      # web de lancer le pipeline complet (Pig, MapReduce, Spark, streaming).
+      - ../../:/project
+      - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
     healthcheck:
       test:

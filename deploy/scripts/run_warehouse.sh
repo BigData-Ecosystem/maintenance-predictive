@@ -16,8 +16,8 @@ WAREHOUSE_INPUT="${WAREHOUSE_INPUT:-/app/data/clean}"
 WAREHOUSE_DIR="${WAREHOUSE_DIR:-/app/data/warehouse}"
 WAREHOUSE_ARTIFACTS="${WAREHOUSE_ARTIFACTS:-/app/data/artifacts}"
 WAREHOUSE_QUERIES="${WAREHOUSE_QUERIES:-/app/warehouse/queries.sql}"
-HOST_UID="$(id -u)"
-HOST_GID="$(id -g)"
+HOST_UID="${HOST_UID:-$(id -u)}"
+HOST_GID="${HOST_GID:-$(id -g)}"
 IMAGE="${SPARK_JOBS_IMAGE:-maintenance-predictive/spark-jobs:latest}"
 
 INNER='

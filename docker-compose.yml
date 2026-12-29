@@ -159,12 +159,15 @@ services:
       dockerfile: backend/Dockerfile
     container_name: mp-backend
     environment:
-      - DATA_DIR=/data
+      - DATA_DIR=/project/data
       - PYTHONUNBUFFERED=1
     ports:
       - "${BACKEND_PORT:-8100}:8000"
     volumes:
-      - ./data:/data:ro
+      # Dépôt complet monté pour la console pipeline (scripts + artefacts) et
+      # socket Docker pour déclencher les jobs (Pig, MapReduce, Spark, streaming).
+      - ./:/project
+      - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
 
   frontend:
