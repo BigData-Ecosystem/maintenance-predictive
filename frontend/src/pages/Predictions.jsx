@@ -120,7 +120,7 @@ export default function Predictions() {
 
   return (
     <div className="page">
-      <div className="grid grid-4">
+      <div className="grid grid-4" data-tour="predictions-kpis">
         <StatCard
           label="AUC ROC"
           value={metrics.auc_roc != null ? Number(metrics.auc_roc).toFixed(3) : "—"}

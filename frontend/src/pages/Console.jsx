@@ -224,7 +224,7 @@ export default function Console({ active = true }) {
         />
       </div>
 
-      <div className="card console-upload-card">
+      <div className="card console-upload-card" data-tour="console-upload">
         <div className="card-header">
           <div>
             <h2 className="card-title">Importer votre jeu de données CSV</h2>
@@ -339,7 +339,7 @@ export default function Console({ active = true }) {
         ) : null}
       </div>
 
-      <div className="card console-runall-card">
+      <div className="card console-runall-card" data-tour="console-runall">
         <div className="card-header">
           <div>
             <h2 className="card-title">Ajouter des données & lancer le pipeline complet</h2>
@@ -404,7 +404,7 @@ export default function Console({ active = true }) {
         </div>
       )}
 
-      <div className="grid grid-2 console-grid">
+      <div className="grid grid-2 console-grid" data-tour="console-groups">
         {OWNER_GROUPS.map(([ownerId, Group]) => (
           <Group
             key={ownerId}

@@ -49,7 +49,7 @@ export default function Quality() {
 
   return (
     <div className="page">
-      <div className="grid grid-4">
+      <div className="grid grid-4" data-tour="quality-kpis">
         <StatCard
           label="Audit de qualité"
           value={report.valid ? "Valide" : "Invalide"}

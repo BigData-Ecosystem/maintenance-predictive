@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { apiGet } from "./api.js";
+import Tour from "./tour/Tour.jsx";
+import { TOUR_STORAGE_KEY } from "./tour/steps.js";
 import Dashboard from "./pages/Dashboard.jsx";
 import Overview from "./pages/Overview.jsx";
 import Quality from "./pages/Quality.jsx";
@@ -64,19 +66,53 @@ export default function App() {
   const [active, setActive] = useState("dashboard");
   const [visited, setVisited] = useState(() => new Set([FLAT[0].id]));
   const [apiStatus, setApiStatus] = useState("checking");
+  const [tourOpen, setTourOpen] = useState(false);
+  const [tourKey, setTourKey] = useState(0);
   const pageContentRef = useRef(null);
   const current = FLAT.find((item) => item.id === active) || FLAT[0];
 
-  const select = (id) => {
-    if (id === active) return;
-    setActive(id);
-    setVisited((prev) => {
-      if (prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-  };
+  const select = useCallback(
+    (id) => {
+      setActive((prev) => (prev === id ? prev : id));
+      setVisited((prev) => {
+        if (prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.add(id);
+        return next;
+      });
+    },
+    []
+  );
+
+  const openTour = useCallback(() => {
+    setTourKey((k) => k + 1);
+    setTourOpen(true);
+  }, []);
+
+  const closeTour = useCallback(() => {
+    setTourOpen(false);
+    try {
+      window.localStorage.setItem(TOUR_STORAGE_KEY, "done");
+    } catch {
+      /* stockage indisponible : la visite se relancera à la prochaine ouverture */
+    }
+  }, []);
+
+  // Lance la visite guidée à la première ouverture de l'application.
+  useEffect(() => {
+    let alreadyDone = false;
+    try {
+      alreadyDone = window.localStorage.getItem(TOUR_STORAGE_KEY) === "done";
+    } catch {
+      alreadyDone = false;
+    }
+    if (alreadyDone) return undefined;
+    const id = setTimeout(() => {
+      setTourKey((k) => k + 1);
+      setTourOpen(true);
+    }, 1100);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     pageContentRef.current?.scrollTo({ top: 0, left: 0, behavior: "smooth" });
@@ -93,16 +129,17 @@ export default function App() {
   }, []);
 
   return (
+    <>
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand">
+        <div className="brand" data-tour="brand">
           <div className="brand-mark">MP</div>
           <div>
             <div className="brand-title">Maintenance Prédictive</div>
             <div className="brand-subtitle">Usine · 200 machines</div>
           </div>
         </div>
-        <nav className="nav">
+        <nav className="nav" data-tour="nav">
           {NAV_GROUPS.map((group) => (
             <div key={group.label} className="nav-group">
               <div className="nav-group-label">{group.label}</div>
@@ -112,6 +149,7 @@ export default function App() {
                   type="button"
                   className={`nav-item ${item.id === active ? "active" : ""}`}
                   onClick={() => select(item.id)}
+                  data-tour={`nav-${item.id}`}
                   aria-current={item.id === active ? "page" : undefined}
                 >
                   <span className="nav-icon">{item.icon}</span>
@@ -135,6 +173,15 @@ export default function App() {
             <p>{current.subtitle}</p>
           </div>
           <div className="topbar-right">
+            <button
+              type="button"
+              className="tour-trigger"
+              onClick={openTour}
+              data-tour="tour-button"
+              title="Rejouer la visite guidée de l'application"
+            >
+              <i className="fas fa-compass" /> Visite guidée
+            </button>
             <span className={`api-pill api-${apiStatus}`}>
               <span className="dot" />
               API {apiStatus === "online" ? "connectée" : apiStatus === "offline" ? "hors ligne" : "…"}
@@ -160,5 +207,9 @@ export default function App() {
         </section>
       </main>
     </div>
+    {tourOpen ? (
+      <Tour key={tourKey} activePage={active} onNavigate={select} onClose={closeTour} />
+    ) : null}
+    </>
   );
 }

@@ -140,7 +140,7 @@ export default function Alerts({ active = true }) {
         </div>
       )}
 
-      <div className="grid grid-4">
+      <div className="grid grid-4" data-tour="alerts-kpis">
         <StatCard
           label="Alertes fenêtres 5 min"
           value={fmtNumber(summary.total_alerts ?? (data.alerts || []).length)}

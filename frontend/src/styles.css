@@ -1535,3 +1535,242 @@ table.data-table {
 .console-run-upload:hover:not(:disabled) {
   background: #ddd6fe;
 }
+
+/* ------------------------------------------------------------------ */
+/* Visite guidée (onboarding pas à pas)                                */
+/* ------------------------------------------------------------------ */
+
+.tour-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--teal-soft);
+  background: var(--teal-bg);
+  color: var(--teal-dark);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tour-trigger:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.tour-trigger:active {
+  transform: translateY(1px);
+}
+
+.tour-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.tour-blocker {
+  position: fixed;
+  z-index: 1100;
+  background: rgba(15, 23, 42, 0.68);
+  pointer-events: auto;
+}
+
+.tour-blocker-full {
+  inset: 0;
+}
+
+.tour-spotlight {
+  position: fixed;
+  z-index: 1101;
+  pointer-events: none;
+  border-radius: 14px;
+  border: 2px solid var(--teal);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+  transition: top 0.16s ease, left 0.16s ease, width 0.16s ease, height 0.16s ease;
+}
+
+.tour-click-catcher {
+  position: fixed;
+  z-index: 1102;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 14px;
+}
+
+.tour-click-catcher:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.tour-card {
+  position: fixed;
+  z-index: 1200;
+  pointer-events: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28), 0 2px 8px rgba(15, 23, 42, 0.08);
+  padding: 18px 20px 16px;
+  max-width: calc(100vw - 24px);
+  animation: tour-pop 0.22s ease;
+}
+
+.tour-card-center {
+  top: 50%;
+  left: 50%;
+  width: min(430px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+}
+
+@keyframes tour-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tour-card-center {
+  animation: tour-pop-center 0.24s ease;
+}
+
+@keyframes tour-pop-center {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.tour-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.tour-step-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-bg);
+  color: var(--teal-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.tour-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tour-close:hover {
+  background: var(--gray-100);
+  color: var(--text);
+}
+
+.tour-title {
+  margin: 0 0 7px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+  color: var(--text);
+}
+
+.tour-body {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.62;
+  color: var(--gray-600);
+}
+
+.tour-progress {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0 12px;
+}
+
+.tour-dot {
+  height: 5px;
+  flex: 1 1 auto;
+  border-radius: 999px;
+  background: var(--gray-200);
+  transition: background 0.2s ease;
+}
+
+.tour-dot-active {
+  background: var(--teal);
+}
+
+.tour-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tour-skip {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+
+.tour-skip:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.tour-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tour-nav-buttons .btn {
+  padding: 8px 14px;
+  font-size: 11.5px;
+}
+
+@media (max-width: 760px) {
+  .tour-card {
+    padding: 15px 16px 13px;
+  }
+
+  .tour-body {
+    font-size: 11.5px;
+  }
+}

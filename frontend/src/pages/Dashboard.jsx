@@ -49,7 +49,7 @@ export default function Dashboard() {
 
   return (
     <div className="page">
-      <div className="card hero-card">
+      <div className="card hero-card" data-tour="dashboard-hero">
         <div className="hero-row">
           <div>
             <div className="hero-kicker">
@@ -78,7 +78,7 @@ export default function Dashboard() {
         )}
       </div>
 
-      <div className="grid grid-4">
+      <div className="grid grid-4" data-tour="dashboard-kpis">
         <StatCard
           label="Lignes générées"
           value={fmtNumber(gen.rows_total)}
@@ -125,7 +125,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="card">
+      <div className="card" data-tour="dashboard-flow">
         <div className="card-header">
           <div>
             <h2 className="card-title">Parcours de la donnée</h2>
