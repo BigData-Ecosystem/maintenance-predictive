@@ -1,5 +1,6 @@
 .git
-data
+data/*
+!data/artifacts
 models
 frontend/node_modules
 frontend/dist

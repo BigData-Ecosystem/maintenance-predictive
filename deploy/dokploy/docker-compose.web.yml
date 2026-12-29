@@ -13,8 +13,6 @@ services:
     environment:
       - DATA_DIR=/data
       - PYTHONUNBUFFERED=1
-    volumes:
-      - ../../data:/data:ro
     restart: unless-stopped
     healthcheck:
       test:

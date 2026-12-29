@@ -14,6 +14,9 @@ COPY generator /srv/generator
 COPY streaming /srv/streaming
 COPY warehouse /srv/warehouse
 COPY ml /srv/ml
+# Artefacts de démonstration (données de référence pour l'API) intégrés à
+# l'image : l'API les lit dans /data/artifacts sans dépendre d'un montage.
+COPY data/artifacts /data/artifacts
 WORKDIR /srv/backend
 
 EXPOSE 8000
