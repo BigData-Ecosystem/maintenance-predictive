@@ -26,6 +26,23 @@ SPARK_LOG_LEVEL="${SPARK_LOG_LEVEL:-WARN}"
 HOST_UID="${HOST_UID:-$(id -u)}"
 HOST_GID="${HOST_GID:-$(id -g)}"
 
+# Le push HDFS (stream_to_hdfs.sh) archive data/stream vers data/runtime/stream_sent.
+# Si le job est relancé seul après ce push, on restaure les derniers fichiers
+# archivés pour que le streaming produise bien alertes et prédictions.
+if [ "${STREAM_AUTOSEED:-1}" = "1" ]; then
+  shopt -s nullglob
+  existing=(data/stream/*.csv)
+  archived=(data/runtime/stream_sent/*.csv)
+  if [ "${#existing[@]}" -eq 0 ] && [ "${#archived[@]}" -gt 0 ]; then
+    mkdir -p data/stream
+    seed_count="${STREAM_SEED_FILES:-60}"
+    ls -1t data/runtime/stream_sent/*.csv | head -n "$seed_count" | while IFS= read -r f; do
+      cp -p "$f" data/stream/
+    done
+    echo "[streaming] data/stream vide — ${seed_count} fichiers max restaurés depuis stream_sent"
+  fi
+fi
+
 docker compose --profile jobs run --rm -T \
   -e RUN_SECONDS="$RUN_SECONDS" \
   -e INPUT_PATH="$INPUT_PATH" \

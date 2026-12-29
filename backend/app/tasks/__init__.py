@@ -26,9 +26,9 @@ FULL_PIPELINE = [
     "benchmark",
     "parity_check",
     "stream_demo",
-    "stream_hdfs",
     "hbase_setup",
     "streaming_job",
+    "stream_hdfs",
 ]
 
 FULL_PIPELINE_FULL = ["generate_full"] + FULL_PIPELINE[1:]
