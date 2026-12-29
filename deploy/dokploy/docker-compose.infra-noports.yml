@@ -1,0 +1,20 @@
+# Override utilisé par la console web (Dokploy) pour démarrer l'infrastructure
+# (HDFS, Spark, Hive, HBase) sans publier de ports sur l'hôte : les jobs et les
+# scripts communiquent par le réseau interne Docker et les ports hôte peuvent
+# déjà être occupés par d'autres applications.
+#
+# Activé par MP_STRIP_INFRA_PORTS=1 (positionné sur le backend Dokploy) et
+# injecté par backend/app/runner.py (commande directe + wrapper `docker`).
+services:
+  namenode:
+    ports: !reset []
+  datanode:
+    ports: !reset []
+  spark-master:
+    ports: !reset []
+  spark-worker:
+    ports: !reset []
+  hiveserver2:
+    ports: !reset []
+  hbase:
+    ports: !reset []

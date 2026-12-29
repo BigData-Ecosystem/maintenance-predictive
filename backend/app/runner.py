@@ -177,12 +177,19 @@ class Runner:
             '    [ "$a" = "--project-directory" ] && has_pd=1\n'
             "  done\n"
             '  CF="${PROJECT_DIR:-/project}/docker-compose.yml"\n'
+            '  NP="${PROJECT_DIR:-/project}/deploy/dokploy/docker-compose.infra-noports.yml"\n'
+            '  strip=0\n'
+            '  if [ "${MP_STRIP_INFRA_PORTS:-0}" = "1" ] && [ -f "$NP" ]; then strip=1; fi\n'
             '  if [ "$has_f" = "1" ]; then\n'
             '    if [ "$has_pd" = "1" ]; then exec ' + f'"{docker_bin}"' + ' compose "$@"; fi\n'
             '    exec ' + f'"{docker_bin}"' + ' compose --project-directory "$HOST_PROJECT_DIR" "$@";\n'
             "  fi\n"
             '  if [ "$has_pd" = "1" ]; then\n'
+            '    if [ "$strip" = "1" ]; then exec ' + f'"{docker_bin}"' + ' compose -f "$CF" -f "$NP" "$@"; fi\n'
             '    exec ' + f'"{docker_bin}"' + ' compose -f "$CF" "$@";\n'
+            "  fi\n"
+            '  if [ "$strip" = "1" ]; then\n'
+            '    exec ' + f'"{docker_bin}"' + ' compose -f "$CF" -f "$NP" --project-directory "$HOST_PROJECT_DIR" "$@";\n'
             "  fi\n"
             '  exec ' + f'"{docker_bin}"' + ' compose -f "$CF" --project-directory "$HOST_PROJECT_DIR" "$@";\n'
             "fi\n"
@@ -226,9 +233,11 @@ class Runner:
         return proc.wait()
 
     def _compose(self, args: list[str], env: dict[str, str], target: list[str]) -> int:
-        argv = [
-            "docker", "compose",
-            "-f", str(repo_root() / "docker-compose.yml"),
+        argv = ["docker", "compose", "-f", str(repo_root() / "docker-compose.yml")]
+        override = repo_root() / "deploy/dokploy/docker-compose.infra-noports.yml"
+        if os.environ.get("MP_STRIP_INFRA_PORTS") == "1" and override.is_file():
+            argv += ["-f", str(override)]
+        argv += [
             "--project-directory", host_project_dir(),
             "-p", "maintenance-predictive",
             *args,

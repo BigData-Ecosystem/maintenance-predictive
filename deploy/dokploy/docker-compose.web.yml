@@ -13,6 +13,9 @@ services:
     environment:
       - DATA_DIR=/project/data
       - PYTHONUNBUFFERED=1
+      # L'hôte Dokploy peut déjà occuper 9870/9000/7077/10000/9090… ; les
+      # services d'infrastructure lancés par la console ne publient aucun port.
+      - MP_STRIP_INFRA_PORTS=1
     volumes:
       # Le dépôt cloné par Dokploy + le socket Docker permettent à la console
       # web de lancer le pipeline complet (Pig, MapReduce, Spark, streaming).
